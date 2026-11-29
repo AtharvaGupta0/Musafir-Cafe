@@ -173,10 +173,15 @@ describe("Musafir Café Unified App — Security & Integration", () => {
     expect(bestsellers.bestsellers[0].units_sold).toBe(2);
   });
 
-  it("verifies live musafir_cafe.db has 85 real items and zero fictional demo items", () => {
+  it("verifies live musafir_cafe.db has 90 real items with images and zero fictional demo items", () => {
     const liveDb = new DatabaseSync(resolve(__dirname, "../musafir_cafe.db"), { readOnly: true });
     const countRow = liveDb.prepare("SELECT COUNT(*) AS cnt FROM products").get() as { cnt: number };
-    expect(countRow.cnt).toBe(85);
+    expect(countRow.cnt).toBe(90);
+
+    const missingImg = liveDb
+      .prepare("SELECT COUNT(*) AS cnt FROM products WHERE image_url = '' OR image_url IS NULL")
+      .get() as { cnt: number };
+    expect(missingImg.cnt).toBe(0);
 
     const demoRow = liveDb
       .prepare("SELECT COUNT(*) AS cnt FROM products WHERE name IN ('Veg Samosa', 'Paneer Tikka Wrap', 'Aloo Tikki Burger')")
