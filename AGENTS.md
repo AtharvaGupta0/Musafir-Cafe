@@ -26,6 +26,7 @@ exactly one top-level directory and must not modify the other team's directory.
    `chore`, `refactor`, `security`, `perf`).
 7. Do not push to GitHub without explicit authorisation.
 8. Use Indian Ruppes (INR)
+9. Commit after every meaningful change, and push only after user verification
 
 ## Running the chatbot
 
