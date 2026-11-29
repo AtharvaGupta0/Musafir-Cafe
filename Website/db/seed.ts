@@ -17,6 +17,7 @@ interface SeedItem {
   tags: string;
   is_featured?: number;
   sort_order: number;
+  image_url?: string;
   dietary?: string;
 }
 
@@ -44,6 +45,8 @@ const categories = [
 
 const catalog: Record<string, SeedItem[]> = {
   coffee: [
+    { name: "Bidholi Oakwood Smoked Cold Brew", description: "Smoked over charred local oak embers with hints of wild Doon forest honey.", priceInr: 280, badge: "20-HR STEEP", tags: "coffee,cold-brew,iced,vegan", is_featured: 1, sort_order: 1 },
+    { name: "Buransh Flower Spiced Flat White", description: "Rhododendron petal reduction with double ristretto and silky oat microfoam.", priceInr: 260, badge: "LOCAL FLORA", tags: "coffee,espresso,oat-milk,hot,plant-based", is_featured: 1, sort_order: 2 },
     { name: "Atelier Signature Cortado", description: "Double ristretto, textured oat milk, Madagascar vanilla dust.", priceInr: 295, badge: "House Hero", tags: "coffee,espresso,oat-milk,hot", is_featured: 1, sort_order: 1 },
     { name: "Smoked Brown Butter Flat White", description: "House brown butter reduction, single-origin Ethiopian beans.", priceInr: 365, badge: "Micro Batch", tags: "coffee,espresso,flat-white,hot", is_featured: 1, sort_order: 2 },
     { name: "Salted Caramel Macadamia Latte", description: "Cold foam, crushed toasted macadamia, Hawaiian sea salt.", priceInr: 395, badge: "Cold Foam", tags: "coffee,iced,latte", is_featured: 0, sort_order: 3 },
@@ -63,6 +66,7 @@ const catalog: Record<string, SeedItem[]> = {
     { name: "Cold Brew Concentrate", description: "24-hour cold steep, served over black ice, full-bodied and smooth.", priceInr: 275, badge: "", tags: "coffee,cold-brew,iced,vegan", is_featured: 0, sort_order: 17 },
   ],
   teas: [
+    { name: "Kashmiri Kahwa Saffron Latte", description: "Pampore saffron, green tea botanicals, steamed milk, and crushed Mamra almonds.", priceInr: 290, badge: "SAFFRON GOLD", tags: "tea,kahwa,saffron,hot", is_featured: 1, sort_order: 1 },
     { name: "Himalayan White Silver Needle", description: "Hand-picked buds from Darjeeling, delicate honey-floral notes, brewed at 75°C.", priceInr: 325, badge: "Estate Reserve", tags: "tea,white-tea,himalayan,vegan,hot", is_featured: 1, sort_order: 1 },
     { name: "Wild Mountain Kawakawa Chai", description: "Foothills herbs, wild ginger, black pepper, cinnamon, whole spices simmered 15 min.", priceInr: 275, badge: "Wild Foraged", tags: "tea,chai,spiced,hot", is_featured: 1, sort_order: 2 },
     { name: "Osmanthus Oolong Cold Brew", description: "High mountain oolong, osmanthus flowers, cold-steeped 12 hours over ice.", priceInr: 295, badge: "Cold Steep", tags: "tea,oolong,iced,cold-brew,vegan", is_featured: 0, sort_order: 3 },
@@ -73,6 +77,7 @@ const catalog: Record<string, SeedItem[]> = {
     { name: "Moringa Lemongrass Cooler", description: "Moringa powder, fresh lemongrass, house coconut water, mint.", priceInr: 265, badge: "Wellness", tags: "tea,herbal,wellness,caffeine-free,vegan,iced", is_featured: 0, sort_order: 8 },
   ],
   "veg-bites": [
+    { name: "Pahadi Truffle & Wild Mushroom Toast", description: "Locally foraged Guchhi morels sautéed in hill butter atop crusty wood-fired sourdough toast.", priceInr: 340, badge: "SOURDOUGH", tags: "veg,mushroom,toast,sourdough", is_featured: 1, sort_order: 1 },
     { name: "Whipped Fig Ricotta Crostini", description: "Sheep ricotta, charred heirloom figs, crushed pistachios, wildflower thyme honey on wood-fired sourdough.", priceInr: 345, badge: "Bestseller", tags: "veg,crostini,starter", is_featured: 1, sort_order: 1 },
     { name: "Truffle Wild Rice Arancini", description: "Carnaroli rice, porcini truffle paste, Pecorino core, saffron aioli.", priceInr: 395, badge: "Truffle", tags: "veg,arancini,fried", is_featured: 1, sort_order: 2 },
     { name: "Heirloom Burrata & Peach", description: "Creamy burrata, roasted white peach, basil oil, smoked Maldon sea salt.", priceInr: 425, badge: "Summer Edition", tags: "veg,burrata,salad", is_featured: 1, sort_order: 3 },
@@ -85,6 +90,7 @@ const catalog: Record<string, SeedItem[]> = {
     { name: "Crispy Paneer Tikka Skewers", description: "Marinated paneer, wood-fired, smoky yoghurt dip, chaat masala.", priceInr: 325, badge: "Desi Special", tags: "veg,paneer,indian,skewers", is_featured: 1, sort_order: 10 },
   ],
   "veg-mains": [
+    { name: "Doon Valley Wood-Fired Margherita", description: "72-hour fermented dough, smoked fresh mozzarella, mountain basil, and garlic oil.", priceInr: 460, badge: "CLAY OVEN", tags: "veg,pizza,wood-fired,margherita", is_featured: 1, sort_order: 1 },
     { name: "Forest Chanterelle Pappardelle", description: "Hand-rolled pasta, foraged chanterelle & porcini, brown butter sage, shaved truffle, Pecorino.", priceInr: 545, badge: "Chef Signature", tags: "veg,pasta,truffle,featured", is_featured: 1, sort_order: 1 },
     { name: "Saffron Milanese Risotto", description: "Carnaroli rice, Acquerello 24-month aged Parmigiano-Reggiano, saffron reduction.", priceInr: 525, badge: "Classic", tags: "veg,risotto,saffron", is_featured: 1, sort_order: 2 },
     { name: "Wood-Fired Romesco Flatbread", description: "Hand-stretched flatbread, smoked romesco, roasted peppers, manchego, fresh basil.", priceInr: 445, badge: "Wood-Fired", tags: "veg,flatbread,pizza", is_featured: 0, sort_order: 3 },
@@ -173,6 +179,202 @@ const baseAllergens = [
   "Shellfish",
 ];
 
+const poolsMap: Record<string, string[]> = {
+  "coffee": [
+    "/images/menu/coffee-001.jpg",
+    "/images/menu/coffee-002.jpg",
+    "/images/menu/coffee-003.jpg",
+    "/images/menu/coffee-004.jpg",
+    "/images/menu/coffee-005.jpg",
+    "/images/menu/coffee-006.jpg",
+    "/images/menu/coffee-008.jpg",
+    "/images/menu/coffee-009.jpg"
+  ],
+  "teas": [
+    "/images/menu/teas-010.jpg",
+    "/images/menu/teas-011.jpg",
+    "/images/menu/teas-012.jpg",
+    "/images/menu/teas-013.jpg",
+    "/images/menu/teas-014.jpg",
+    "/images/menu/teas-015.jpg",
+    "/images/menu/teas-016.jpg",
+    "/images/menu/teas-017.jpg",
+    "/images/menu/teas-018.jpg",
+    "/images/menu/teas-019.jpg",
+    "/images/menu/teas-020.jpg",
+    "/images/menu/teas-021.jpg",
+    "/images/menu/teas-022.jpg",
+    "/images/menu/teas-023.jpg",
+    "/images/menu/teas-024.jpg",
+    "/images/menu/teas-025.jpg",
+    "/images/menu/teas-026.jpg",
+    "/images/menu/teas-027.jpg",
+    "/images/menu/teas-028.jpg",
+    "/images/menu/teas-029.jpg",
+    "/images/menu/teas-030.jpg",
+    "/images/menu/teas-031.jpg",
+    "/images/menu/teas-032.jpg",
+    "/images/menu/teas-033.jpg",
+    "/images/menu/teas-034.jpg",
+    "/images/menu/teas-035.jpg",
+    "/images/menu/teas-036.jpg",
+    "/images/menu/teas-037.jpg",
+    "/images/menu/teas-038.jpg"
+  ],
+  "veg-bites": [
+    "/images/menu/veg-bites-039.jpg",
+    "/images/menu/veg-bites-040.jpg",
+    "/images/menu/veg-bites-041.jpg",
+    "/images/menu/veg-bites-042.jpg",
+    "/images/menu/veg-bites-043.jpg",
+    "/images/menu/veg-bites-044.jpg",
+    "/images/menu/veg-bites-045.jpg",
+    "/images/menu/veg-bites-046.jpg",
+    "/images/menu/veg-bites-047.jpg",
+    "/images/menu/veg-bites-048.jpg",
+    "/images/menu/veg-bites-049.jpg",
+    "/images/menu/veg-bites-050.jpg",
+    "/images/menu/veg-bites-051.jpg",
+    "/images/menu/veg-bites-052.jpg",
+    "/images/menu/veg-bites-053.jpg",
+    "/images/menu/veg-bites-054.jpg",
+    "/images/menu/veg-bites-055.jpg",
+    "/images/menu/veg-bites-056.jpg",
+    "/images/menu/veg-bites-057.jpg",
+    "/images/menu/veg-bites-058.jpg",
+    "/images/menu/veg-bites-059.jpg",
+    "/images/menu/veg-bites-060.jpg",
+    "/images/menu/veg-bites-061.jpg",
+    "/images/menu/veg-bites-062.jpg",
+    "/images/menu/veg-bites-063.jpg",
+    "/images/menu/veg-bites-064.jpg",
+    "/images/menu/veg-bites-065.jpg",
+    "/images/menu/veg-bites-066.jpg",
+    "/images/menu/veg-bites-067.jpg"
+  ],
+  "veg-mains": [
+    "/images/menu/veg-mains-068.jpg",
+    "/images/menu/veg-mains-069.jpg",
+    "/images/menu/veg-mains-070.jpg",
+    "/images/menu/veg-mains-071.jpg",
+    "/images/menu/veg-mains-072.jpg",
+    "/images/menu/veg-mains-073.jpg",
+    "/images/menu/veg-mains-074.jpg",
+    "/images/menu/veg-mains-075.jpg",
+    "/images/menu/veg-mains-076.jpg",
+    "/images/menu/veg-mains-077.jpg",
+    "/images/menu/veg-mains-078.jpg",
+    "/images/menu/veg-mains-079.jpg",
+    "/images/menu/veg-mains-080.jpg"
+  ],
+  "non-veg": [
+    "/images/menu/non-veg-081.jpg",
+    "/images/menu/non-veg-082.jpg",
+    "/images/menu/non-veg-083.jpg",
+    "/images/menu/non-veg-084.jpg",
+    "/images/menu/non-veg-085.jpg",
+    "/images/menu/non-veg-086.jpg",
+    "/images/menu/non-veg-087.jpg",
+    "/images/menu/non-veg-088.jpg",
+    "/images/menu/non-veg-089.jpg",
+    "/images/menu/non-veg-090.jpg",
+    "/images/menu/non-veg-091.jpg",
+    "/images/menu/non-veg-092.jpg",
+    "/images/menu/non-veg-093.jpg",
+    "/images/menu/non-veg-094.jpg",
+    "/images/menu/non-veg-095.jpg",
+    "/images/menu/non-veg-096.jpg",
+    "/images/menu/non-veg-097.jpg",
+    "/images/menu/non-veg-098.jpg",
+    "/images/menu/non-veg-099.jpg",
+    "/images/menu/non-veg-100.jpg",
+    "/images/menu/non-veg-101.jpg",
+    "/images/menu/non-veg-102.jpg",
+    "/images/menu/non-veg-103.jpg",
+    "/images/menu/non-veg-104.jpg",
+    "/images/menu/non-veg-105.jpg",
+    "/images/menu/non-veg-106.jpg",
+    "/images/menu/non-veg-107.jpg",
+    "/images/menu/non-veg-108.jpg"
+  ],
+  "bar": [
+    "/images/menu/bar-109.jpg",
+    "/images/menu/bar-110.jpg",
+    "/images/menu/bar-111.jpg",
+    "/images/menu/bar-112.jpg",
+    "/images/menu/bar-113.jpg",
+    "/images/menu/bar-114.jpg",
+    "/images/menu/bar-115.jpg",
+    "/images/menu/bar-116.jpg",
+    "/images/menu/bar-117.jpg",
+    "/images/menu/bar-118.jpg"
+  ],
+  "desserts": [
+    "/images/menu/desserts-119.jpg",
+    "/images/menu/desserts-120.jpg",
+    "/images/menu/desserts-121.jpg",
+    "/images/menu/desserts-122.jpg",
+    "/images/menu/desserts-123.jpg",
+    "/images/menu/desserts-124.jpg",
+    "/images/menu/desserts-125.jpg",
+    "/images/menu/desserts-126.jpg",
+    "/images/menu/desserts-127.jpg",
+    "/images/menu/desserts-128.jpg",
+    "/images/menu/desserts-129.jpg",
+    "/images/menu/desserts-130.jpg",
+    "/images/menu/desserts-131.jpg",
+    "/images/menu/desserts-132.jpg",
+    "/images/menu/desserts-133.jpg",
+    "/images/menu/desserts-134.jpg",
+    "/images/menu/desserts-135.jpg",
+    "/images/menu/desserts-136.jpg",
+    "/images/menu/desserts-137.jpg",
+    "/images/menu/desserts-138.jpg",
+    "/images/menu/desserts-139.jpg",
+    "/images/menu/desserts-140.jpg",
+    "/images/menu/desserts-141.jpg",
+    "/images/menu/desserts-142.jpg",
+    "/images/menu/desserts-143.jpg",
+    "/images/menu/desserts-144.jpg",
+    "/images/menu/desserts-145.jpg",
+    "/images/menu/desserts-146.jpg",
+    "/images/menu/desserts-147.jpg",
+    "/images/menu/desserts-148.jpg",
+    "/images/menu/desserts-149.jpg",
+    "/images/menu/desserts-150.jpg",
+    "/images/menu/desserts-151.jpg",
+    "/images/menu/desserts-152.jpg",
+    "/images/menu/desserts-153.jpg",
+    "/images/menu/desserts-154.jpg",
+    "/images/menu/desserts-155.jpg"
+  ],
+  "bakery": [
+    "/images/menu/bakery-156.jpg",
+    "/images/menu/bakery-157.jpg",
+    "/images/menu/bakery-158.jpg",
+    "/images/menu/bakery-159.jpg",
+    "/images/menu/bakery-160.jpg",
+    "/images/menu/bakery-161.jpg",
+    "/images/menu/bakery-162.jpg",
+    "/images/menu/bakery-163.jpg",
+    "/images/menu/bakery-164.jpg",
+    "/images/menu/bakery-165.jpg",
+    "/images/menu/bakery-166.jpg",
+    "/images/menu/bakery-167.jpg",
+    "/images/menu/bakery-168.jpg",
+    "/images/menu/bakery-169.jpg",
+    "/images/menu/bakery-170.jpg",
+    "/images/menu/bakery-171.jpg",
+    "/images/menu/bakery-172.jpg",
+    "/images/menu/bakery-173.jpg",
+    "/images/menu/bakery-174.jpg",
+    "/images/menu/bakery-175.jpg",
+    "/images/menu/bakery-176.jpg",
+    "/images/menu/bakery-177.jpg"
+  ]
+};
+const slugCounters: Record<string, number> = Object.fromEntries(Object.keys(poolsMap).map((k) => [k, 0]));
+
 db.exec("BEGIN");
 try {
   db.exec(`
@@ -194,7 +396,7 @@ try {
   const insertProduct = db.prepare(`
     INSERT INTO products
       (category_id, name, description, price_cents, badge, tags, image_url, available, is_featured, dietary_classification, sort_order)
-    VALUES (?, ?, ?, ?, ?, ?, '', 1, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
   `);
 
   const catIds: Record<string, number> = {};
@@ -208,6 +410,8 @@ try {
     const categoryId = catIds[slug];
     for (const item of items) {
       const dietary = item.dietary ?? inferDietary(slug, item.tags);
+      const pool = poolsMap[slug] || [];
+      const imgUrl = item.image_url || (pool.length ? pool[slugCounters[slug]++ % pool.length] : "");
       insertProduct.run(
         categoryId,
         item.name,
@@ -215,6 +419,7 @@ try {
         item.priceInr * 100,
         item.badge ?? "",
         item.tags,
+        imgUrl,
         item.is_featured ?? 0,
         dietary,
         item.sort_order
