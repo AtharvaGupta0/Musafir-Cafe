@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Musafir Café · Order Online & Checkout</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#120e0b",
+            surface: "#1a1410",
+            "surface-container": "#241d18",
+            "surface-container-high": "#2f2620",
+            "surface-container-low": "#18130f",
+            primary: "#ffbf70",
+            "primary-container": "#e0a458",
+            "on-primary": "#472a00",
+            secondary: "#c86d51",
+            "on-surface": "#f5ece6",
+            "on-surface-variant": "#d4c3b7",
+            outline: "#8a7b70"
+          },
+          fontFamily: {
+            headline: ["EB Garamond", "serif"],
+            sans: ["DM Sans", "sans-serif"],
+            mono: ["Plus Jakarta Sans", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #120e0b;
+      color: #f5ece6;
+      font-family: 'DM Sans', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #18130f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a2e26;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffbf70;
+    }
+    .custom-input {
+      background: #18130f;
+      border: 1px solid #382c23;
+      color: #f5ece6;
+      border-radius: 0.6rem;
+      padding: 0.75rem 1rem;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+    .custom-input:focus {
+      outline: none;
+      border-color: #ffbf70;
+      box-shadow: 0 0 0 2px rgba(255, 191, 112, 0.2);
+      background: #201a15;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-50 bg-[#120e0b]/95 backdrop-blur-md border-b border-[#33261c]">
+    <div class="h-20 w-full px-4 md:px-8 max-w-7xl mx-auto flex items-center justify-between gap-4">
+      
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3 group" title="Back to Musafir Café Home">
+        <div class="w-10 h-10 rounded-lg border border-dashed border-primary/60 flex items-center justify-center bg-surface-container-low rotate-[-2deg] shrink-0 shadow-[0_2px_12px_rgba(255,191,112,0.15)] group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined text-primary text-[22px]">local_cafe</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-2xl text-on-surface group-hover:text-primary transition-colors leading-none tracking-tight">Musafir Café</span>
+          <span class="text-[10px] uppercase tracking-widest text-primary/80 mt-1 font-mono">Bidholi · Foothills of Mussoorie</span>
+        </div>
+      </a>
+
+      <!-- Navigation shortcuts -->
+      <div class="flex items-center gap-2 md:gap-4">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]">home</span> Home
+        </a>
+        <a href="menu.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-primary bg-surface-container hover:bg-surface-container-high font-medium transition-colors border border-primary/30">
+          <span class="material-symbols-outlined text-[18px]">menu_book</span> Explore Menu
+        </a>
+        <a href="reserve.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]">table_restaurant</span> Dining
+        </a>
+        <div class="h-6 w-px bg-[#33261c] hidden sm:block"></div>
+        <a href="tel:+919119882669" class="hidden md:inline-flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-[16px] text-emerald-400">call</span>
+          <span>Help: 9119882669</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN ORDER INTERFACE -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+
+    <!-- Page Title / Stepper Banner -->
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#33261c] pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full text-xs text-primary font-mono mb-2 border border-primary/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Online Ordering &amp; WhatsApp Dispatch Active</span>
+        </div>
+        <h1 class="font-headline text-3xl md:text-5xl text-on-surface font-normal tracking-tight">Review Order &amp; Place Request</h1>
+        <p class="text-sm md:text-base text-on-surface-variant mt-1.5 max-w-2xl">
+          Review your added dishes, provide your delivery or table details, scan the PhonePe QR to pay, and tap place order to send your receipt directly to our kitchen on WhatsApp.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="clear-cart-btn" class="text-xs text-stone-400 hover:text-rose-400 flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#33261c] bg-surface-container hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-[16px]">delete_sweep</span> Clear Cart
+        </button>
+        <a href="menu.html" class="text-xs text-primary hover:text-amber-300 flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-primary/40 bg-primary/10 hover:bg-primary/20 transition-colors font-medium">
+          <span class="material-symbols-outlined text-[16px]">add_circle</span> Add More Items
+        </a>
+      </div>
+    </div>
+
+    <!-- Two-Column Grid: Left (Items & Customer Info) | Right (Bill & Payment QR) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT COLUMN (Span 7): Dishes List & Customer Details -->
+      <div class="lg:col-span-7 flex flex-col gap-8">
+
+        <!-- 1. CART ITEMS CARD -->
+        <section class="bg-surface rounded-2xl p-5 md:p-6 border border-[#33261c] shadow-xl">
+          <div class="flex items-center justify-between pb-4 border-b border-[#2d221a] mb-4">
+            <h2 class="font-headline text-2xl text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span>
+              <span>Your Selected Dishes</span>
+            </h2>
+            <span id="items-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-primary/20 text-primary border border-primary/30">
+              3 Items
+            </span>
+          </div>
+
+          <!-- Items Container -->
+          <div id="cart-items-list" class="flex flex-col divide-y divide-[#261d16]">
+            <!-- Dynamic Items Injected Here -->
+          </div>
+
+          <!-- Add Note or Custom Request to Kitchen -->
+          <div class="mt-4 pt-4 border-t border-[#2d221a]">
+            <label class="block text-xs uppercase tracking-wider text-on-surface-variant font-mono mb-1.5">
+              Cooking / Preparation Notes
+            </label>
+            <input type="text" id="order-notes" placeholder="e.g. Less spicy, oat milk preferred, extra napkins, cutlery required..." class="custom-input text-sm">
+          </div>
+        </section>
+
+        <!-- 2. CUSTOMER INFORMATION FORM -->
+        <section class="bg-surface rounded-2xl p-5 md:p-6 border border-[#33261c] shadow-xl">
+          <div class="pb-4 border-b border-[#2d221a] mb-5">
+            <h2 class="font-headline text-2xl text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[24px]">person_pin</span>
+              <span>Customer &amp; Delivery Details</span>
+            </h2>
+            <p class="text-xs text-on-surface-variant mt-1">
+              Please enter your details so our kitchen and courier team can reach you.
+            </p>
+          </div>
+
+          <!-- Order Mode Tabs: Delivery vs Dine-in Table -->
+          <div class="flex rounded-xl bg-surface-container-low p-1.5 border border-[#33261c] mb-6">
+            <button type="button" id="tab-delivery" class="flex-1 py-2 rounded-lg text-xs md:text-sm font-medium flex items-center justify-center gap-2 transition-all bg-primary text-on-primary font-semibold shadow-sm">
+              <span class="material-symbols-outlined text-[18px]">moped</span> Doorstep Delivery
+            </button>
+            <button type="button" id="tab-dinein" class="flex-1 py-2 rounded-lg text-xs md:text-sm font-medium flex items-center justify-center gap-2 transition-all text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]">table_restaurant</span> Dine-in Table Order
+            </button>
+          </div>
+
+          <form id="order-form" class="flex flex-col gap-4">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-on-surface-variant font-mono mb-1">
+                  Full Name <span class="text-rose-400">*</span>
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-stone-500 absolute left-3 top-3 text-[18px]">person</span>
+                  <input type="text" id="cust-name" required placeholder="Arnav Sharma" class="custom-input pl-10 text-sm">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-on-surface-variant font-mono mb-1">
+                  Phone / WhatsApp Number <span class="text-rose-400">*</span>
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-stone-500 absolute left-3 top-3 text-[18px]">phone</span>
+                  <input type="tel" id="cust-phone" required placeholder="9876543210" class="custom-input pl-10 text-sm">
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery Address Section -->
+            <div id="delivery-fields" class="flex flex-col gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-on-surface-variant font-mono mb-1">
+                  Delivery Address / Hostel / Flat <span class="text-rose-400">*</span>
+                </label>
+                <textarea id="cust-address" rows="2" placeholder="e.g. Room 302, Mandakini Hostel / Flat 4B, Pinecrest Residency, Bidholi, Dehradun" class="custom-input text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-on-surface-variant font-mono mb-1">
+                  Nearby Landmark / Area
+                </label>
+                <input type="text" id="cust-landmark" placeholder="e.g. Near UPES Gate 1 / Behind Forest View Teak Post" class="custom-input text-sm">
+              </div>
+            </div>
+
+            <!-- Dine-in Table Field (hidden by default) -->
+            <div id="dinein-fields" class="hidden flex flex-col gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-on-surface-variant font-mono mb-1">
+                  Your Table Number <span class="text-rose-400">*</span>
+                </label>
+                <select id="cust-table" class="custom-input text-sm">
+                  <option value="Table 1 (Terrace View)">Table 1 (Terrace Himalayan View)</option>
+                  <option value="Table 2 (Terrace View)">Table 2 (Terrace Himalayan View)</option>
+                  <option value="Table 3 (Fireplace Hearth)">Table 3 (Fireplace Hearth Corner)</option>
+                  <option value="Table 4 (Fireplace Hearth)">Table 4 (Fireplace Hearth Corner)</option>
+                  <option value="Table 5 (Pine Wood Alcove)">Table 5 (Pine Wood Alcove)</option>
+                  <option value="Table 6 (Reading Sanctuary)">Table 6 (Reading Sanctuary)</option>
+                  <option value="Table 7 (Garden Courtyard)">Table 7 (Garden Courtyard)</option>
+                  <option value="Table 8 (Garden Courtyard)">Table 8 (Garden Courtyard)</option>
+                  <option value="Counter / Bar Stool">Counter / Bar Stool</option>
+                </select>
+              </div>
+            </div>
+
+          </form>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN (Span 5): Bill Summary & Payment QR Code -->
+      <div class="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-24">
+
+        <!-- 3. BILL SUMMARY CARD -->
+        <section class="bg-surface rounded-2xl p-5 md:p-6 border border-[#33261c] shadow-xl">
+          <h2 class="font-headline text-2xl text-on-surface pb-3 border-b border-[#2d221a] flex items-center justify-between">
+            <span>Bill Breakdown</span>
+            <span class="text-xs font-mono uppercase text-secondary font-semibold">INR (₹)</span>
+          </h2>
+
+          <div class="py-4 flex flex-col gap-2.5 text-sm">
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span>Items Subtotal</span>
+              <span id="bill-subtotal" class="font-mono text-on-surface font-medium">₹0</span>
+            </div>
+
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span class="flex items-center gap-1">
+                <span>Delivery &amp; Packaging</span>
+                <span class="text-[10px] text-primary/80 uppercase font-mono">(Free &gt; ₹500)</span>
+              </span>
+              <span id="bill-delivery" class="font-mono text-on-surface">₹30</span>
+            </div>
+
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span>Restaurant GST (5%)</span>
+              <span id="bill-tax" class="font-mono text-on-surface">₹0</span>
+            </div>
+
+            <div id="discount-row" class="hidden flex items-center justify-between text-emerald-400">
+              <span class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_offer</span>
+                <span>Promotional Discount (10%)</span>
+              </span>
+              <span id="bill-discount" class="font-mono">-₹0</span>
+            </div>
+
+            <!-- Promo Voucher Code -->
+            <div class="mt-2 pt-3 border-t border-[#261d16] flex gap-2">
+              <input type="text" id="coupon-input" placeholder="Coupon (try: MUSAFIR10)" class="custom-input py-1.5 px-3 text-xs uppercase font-mono tracking-wider">
+              <button type="button" id="apply-coupon-btn" class="px-3.5 py-1.5 bg-surface-container hover:bg-surface-container-high text-xs text-primary font-semibold rounded-lg border border-primary/30 transition-colors shrink-0">
+                Apply
+              </button>
+            </div>
+            <p id="coupon-message" class="text-xs font-mono mt-0.5 hidden"></p>
+
+            <div class="mt-3 pt-3 border-t-2 border-[#382c23] flex items-baseline justify-between">
+              <div>
+                <span class="text-base font-semibold text-on-surface block">Grand Total</span>
+                <span class="text-[10px] text-stone-400 uppercase font-mono">Includes all taxes</span>
+              </div>
+              <span id="bill-total" class="font-headline text-3xl text-primary font-bold tracking-tight">₹0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. SCAN & PAY PHONEPE QR CODE CARD -->
+        <section class="bg-surface rounded-2xl p-5 md:p-6 border border-[#33261c] shadow-xl text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-purple-950/60 rounded-full text-xs text-purple-300 font-mono mb-3 border border-purple-500/30">
+            <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+            <span>PhonePe &amp; Instant UPI Payment</span>
+          </div>
+
+          <h3 class="font-headline text-2xl text-on-surface">Scan &amp; Pay via UPI</h3>
+          <p class="text-xs text-on-surface-variant mt-1 max-w-sm mx-auto">
+            Scan using PhonePe, GPay, Paytm, or any UPI app. The merchant name will show as <strong class="text-primary font-medium">ARNAV SRIVASTAVA</strong>.
+          </p>
+
+          <!-- QR Code Display Box -->
+          <div class="mt-4 p-3 bg-black rounded-2xl border-2 border-primary/30 inline-block shadow-2xl relative group">
+            <img src="payment-qr.jpg" alt="PhonePe QR Code - Arnav Srivastava" class="w-60 h-auto max-w-full rounded-xl mx-auto block">
+            
+            <div class="mt-2 pt-2 border-t border-stone-800 text-center">
+              <span class="text-xs font-mono text-stone-300 uppercase tracking-widest block font-bold">ARNAV SRIVASTAVA</span>
+              <span class="text-[11px] font-mono text-primary/80 mt-0.5 block">Accepted Here · 9119882669</span>
+            </div>
+          </div>
+
+          <!-- Deep-link button for mobile users -->
+          <div class="mt-4">
+            <a id="upi-pay-link" href="#" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-purple-900/60 hover:bg-purple-800/80 text-purple-200 border border-purple-500/40 text-xs font-mono font-semibold uppercase tracking-wider transition-colors">
+              <span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+              <span>Tap to Pay Directly with UPI App</span>
+            </a>
+          </div>
+
+          <!-- Payment status toggle -->
+          <div class="mt-4 pt-3 border-t border-[#261d16] text-left flex flex-col gap-2">
+            <label class="flex items-start gap-2.5 cursor-pointer text-xs text-on-surface-variant hover:text-on-surface">
+              <input type="radio" name="payment-method" value="upi-qr" checked class="mt-0.5 accent-primary">
+              <div>
+                <span class="font-semibold text-primary block">Paid Online via PhonePe QR Code</span>
+                <span class="text-[11px] text-stone-400">Attach payment screenshot or UTR when WhatsApp chat opens</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer text-xs text-on-surface-variant hover:text-on-surface">
+              <input type="radio" name="payment-method" value="cod" class="mt-0.5 accent-primary">
+              <div>
+                <span class="font-semibold text-stone-200 block">Cash on Delivery / Pay at Counter</span>
+                <span class="text-[11px] text-stone-400">Pay cash upon delivery arrival or at the cafe counter</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Optional UTR / Reference ID -->
+          <div class="mt-3">
+            <input type="text" id="payment-utr" placeholder="Transaction ID / UTR (optional if paid via UPI)" class="custom-input text-xs font-mono">
+          </div>
+        </section>
+
+        <!-- 5. PLACE ORDER VIA WHATSAPP BUTTON -->
+        <div class="flex flex-col gap-2">
+          <button id="place-order-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-semibold text-base md:text-lg shadow-[0_10px_30px_rgba(16,185,129,0.3)] hover:shadow-[0_14px_40px_rgba(16,185,129,0.45)] transition-all flex items-center justify-center gap-3 active:scale-98">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.571 4.183 1.571 5.928l-1.666 6.088 6.27-1.644c1.706.924 3.659 1.455 5.736 1.455 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <span>Place Order via WhatsApp</span>
+          </button>
+          
+          <div class="text-center text-xs text-stone-400 flex items-center justify-center gap-1.5 mt-1 font-mono">
+            <span class="material-symbols-outlined text-emerald-400 text-[15px]">verified</span>
+            <span>Direct WhatsApp transmission to +91 9119882669</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- CONFIRMATION MODAL (Hidden by default) -->
+  <div id="order-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-surface border border-primary/30 rounded-2xl max-w-lg w-full p-6 text-center shadow-2xl relative">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto mb-4">
+        <span class="material-symbols-outlined text-[36px]">check_circle</span>
+      </div>
+
+      <h3 class="font-headline text-3xl text-on-surface">Order Dispatched to WhatsApp!</h3>
+      <p class="text-sm text-on-surface-variant mt-2">
+        Your complete order details have been prepared and sent to WhatsApp chat with Musafir Café (+91 9119882669).
+      </p>
+
+      <div class="mt-4 p-3 bg-surface-container rounded-xl text-left text-xs font-mono text-stone-300">
+        <div class="flex justify-between py-1 border-b border-[#382c23]">
+          <span>Order Reference:</span>
+          <span id="modal-order-id" class="text-primary font-bold">#MUS-2026</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-[#382c23]">
+          <span>Customer:</span>
+          <span id="modal-cust-name">-</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-[#382c23]">
+          <span>Amount Payable:</span>
+          <span id="modal-amount" class="text-emerald-400 font-bold">-</span>
+        </div>
+        <div class="flex justify-between py-1">
+          <span>Delivery / Table:</span>
+          <span id="modal-type">-</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button id="modal-close-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-surface-container text-xs font-mono uppercase tracking-wider text-on-surface transition-colors">
+          Back to Order
+        </button>
+        <a href="index.html" class="flex-1 py-2.5 px-4 rounded-xl bg-primary text-on-primary hover:bg-primary-container text-xs font-mono uppercase tracking-wider font-semibold transition-colors flex items-center justify-center gap-1">
+          <span>Return Home</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 py-8 border-t border-[#261d16] bg-surface-container-low text-center text-xs text-on-surface-variant">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-headline text-lg text-primary">Musafir Café</span>
+        <span class="text-stone-500">·</span>
+        <span>Bidholi, Foothills of Mussoorie, Dehradun</span>
+      </div>
+      <div>
+        <span>Order Desk &amp; Inquiries: <a href="tel:+919119882669" class="text-primary hover:underline font-mono">+91 91198 82669</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART ENGINE & WHATSAPP LOGIC -->
+  <script src="cart.js"></script>
+  <script>
+    (function() {
+      function getCart() {
+        if (window.MusafirCart) return window.MusafirCart.getCart();
+        try {
+          const stored = localStorage.getItem('musafir_cart');
+          return stored ? JSON.parse(stored) : [];
+        } catch(e) {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        if (window.MusafirCart) {
+          window.MusafirCart.saveCart(cart);
+        } else {
+          localStorage.setItem('musafir_cart', JSON.stringify(cart));
+        }
+        renderCart();
+      }
+
+      // Listen for cart changes from other tabs or actions
+      window.addEventListener('musafir_cart_change', () => {
+        renderCart();
+      });
+
+      let currentOrderMode = 'delivery'; // 'delivery' or 'dinein'
+      let activeDiscount = 0; // percentage
+      const WHATSAPP_NUMBER = '919119882669'; // Owner WhatsApp
+
+      // DOM Elements
+      const itemsContainer = document.getElementById('cart-items-list');
+      const itemsBadge = document.getElementById('items-count-badge');
+      const subtotalEl = document.getElementById('bill-subtotal');
+      const deliveryEl = document.getElementById('bill-delivery');
+      const taxEl = document.getElementById('bill-tax');
+      const discountRow = document.getElementById('discount-row');
+      const discountEl = document.getElementById('bill-discount');
+      const totalEl = document.getElementById('bill-total');
+      const clearBtn = document.getElementById('clear-cart-btn');
+      const couponInput = document.getElementById('coupon-input');
+      const couponBtn = document.getElementById('apply-coupon-btn');
+      const couponMsg = document.getElementById('coupon-message');
+      const upiLink = document.getElementById('upi-pay-link');
+
+      // Delivery / Dine-in Tabs
+      const tabDelivery = document.getElementById('tab-delivery');
+      const tabDinein = document.getElementById('tab-dinein');
+      const deliveryFields = document.getElementById('delivery-fields');
+      const dineinFields = document.getElementById('dinein-fields');
+
+      tabDelivery.addEventListener('click', () => {
+        currentOrderMode = 'delivery';
+        tabDelivery.className = 'flex-1 py-2 rounded-lg text-xs md:text-sm font-medium flex items-center justify-center gap-2 transition-all bg-primary text-on-primary font-semibold shadow-sm';
+        tabDinein.className = 'flex-1 py-2 rounded-lg text-xs md:text-sm font-medium flex items-center justify-center gap-2 transition-all text-on-surface-variant hover:text-on-surface';
+        deliveryFields.classList.remove('hidden');
+        dineinFields.classList.add('hidden');
+        renderCart();
+      });
+
+      tabDinein.addEventListener('click', () => {
+        currentOrderMode = 'dinein';
+        tabDinein.className = 'flex-1 py-2 rounded-lg text-xs md:text-sm font-medium flex items-center justify-center gap-2 transition-all bg-primary text-on-primary font-semibold shadow-sm';
+        tabDelivery.className = 'flex-1 py-2 rounded-lg text-xs md:text-sm font-medium flex items-center justify-center gap-2 transition-all text-on-surface-variant hover:text-on-surface';
+        dineinFields.classList.remove('hidden');
+        deliveryFields.classList.add('hidden');
+        renderCart();
+      });
+
+      // Render Cart
+      function renderCart() {
+        const cart = getCart();
+        itemsContainer.innerHTML = '';
+
+        if (cart.length === 0) {
+          itemsContainer.innerHTML = `
+            <div class="py-8 text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-4xl text-stone-600 block mb-2">shopping_bag</span>
+              <p class="text-sm">Your order is empty.</p>
+              <a href="menu.html" class="inline-block mt-3 text-xs text-primary underline underline-offset-4 font-semibold uppercase">Browse Menus to Add Dishes</a>
+            </div>
+          `;
+          itemsBadge.textContent = '0 Items';
+          subtotalEl.textContent = '₹0';
+          deliveryEl.textContent = '₹0';
+          taxEl.textContent = '₹0';
+          totalEl.textContent = '₹0';
+          return;
+        }
+
+        let subtotal = 0;
+        let totalItems = 0;
+
+        cart.forEach((item, index) => {
+          const itemSub = item.price * item.qty;
+          subtotal += itemSub;
+          totalItems += item.qty;
+
+          const row = document.createElement('div');
+          row.className = 'py-3.5 flex items-center justify-between gap-3 group';
+          row.innerHTML = `
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-surface-container text-primary border border-[#382c23]">
+                  ${item.category || 'Dish'}
+                </span>
+                <span class="text-xs text-stone-400 font-mono">₹${item.price} each</span>
+              </div>
+              <h4 class="text-sm md:text-base font-medium text-on-surface truncate">${item.name}</h4>
+              <span class="text-xs font-mono font-semibold text-primary sm:hidden block mt-1">₹${itemSub}</span>
+            </div>
+
+            <!-- Swiggy-Style Qty controls -->
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="musafir-qty-ctrl inline-flex items-center bg-[#ffbf70] text-[#120e0b] rounded-lg shadow-sm border border-[#e0a458] overflow-hidden select-none font-bold">
+                <button type="button" class="btn-dec px-2.5 sm:px-3 py-1 hover:bg-[#e0a458] active:bg-[#c86d51] active:text-white transition-colors text-base font-bold flex items-center justify-center leading-none" data-index="${index}" title="Decrease quantity">−</button>
+                <span class="px-2 sm:px-2.5 py-1 text-xs sm:text-sm font-mono font-bold leading-none min-w-[20px] text-center">${item.qty}</span>
+                <button type="button" class="btn-inc px-2.5 sm:px-3 py-1 hover:bg-[#e0a458] active:bg-[#c86d51] active:text-white transition-colors text-base font-bold flex items-center justify-center leading-none" data-index="${index}" title="Increase quantity">+</button>
+              </div>
+
+              <span class="hidden sm:inline-block w-16 text-right font-mono text-sm font-semibold text-primary">₹${itemSub}</span>
+
+              <button type="button" class="btn-del text-stone-500 hover:text-rose-400 transition-colors p-1" data-index="${index}" title="Remove dish">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+          `;
+          itemsContainer.appendChild(row);
+        });
+
+        // Event listeners for Qty & Delete
+        itemsContainer.querySelectorAll('.btn-dec').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.currentTarget.dataset.index);
+            const c = getCart();
+            if (c[idx].qty > 1) {
+              c[idx].qty -= 1;
+            } else {
+              c.splice(idx, 1);
+            }
+            saveCart(c);
+          });
+        });
+
+        itemsContainer.querySelectorAll('.btn-inc').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.currentTarget.dataset.index);
+            const c = getCart();
+            c[idx].qty += 1;
+            saveCart(c);
+          });
+        });
+
+        itemsContainer.querySelectorAll('.btn-del').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.currentTarget.dataset.index);
+            const c = getCart();
+            c.splice(idx, 1);
+            saveCart(c);
+          });
+        });
+
+        // Calculate Totals
+        const deliveryFee = (currentOrderMode === 'delivery' && subtotal < 500 && subtotal > 0) ? 30 : 0;
+        const tax = Math.round(subtotal * 0.05); // 5% GST
+        let discount = 0;
+        if (activeDiscount > 0) {
+          discount = Math.round(subtotal * (activeDiscount / 100));
+          discountRow.classList.remove('hidden');
+          discountEl.textContent = `-₹${discount}`;
+        } else {
+          discountRow.classList.add('hidden');
+        }
+
+        const grandTotal = Math.max(0, subtotal + deliveryFee + tax - discount);
+
+        itemsBadge.textContent = `${totalItems} ${totalItems === 1 ? 'Item' : 'Items'}`;
+        subtotalEl.textContent = `₹${subtotal}`;
+        deliveryEl.textContent = deliveryFee > 0 ? `₹${deliveryFee}` : 'FREE';
+        taxEl.textContent = `₹${tax}`;
+        totalEl.textContent = `₹${grandTotal}`;
+
+        // Update UPI Deep Link
+        const upiNote = encodeURIComponent(`Order at Musafir Cafe`);
+        upiLink.href = `upi://pay?pa=9119882669@ybl&pn=ARNAV%20SRIVASTAVA&am=${grandTotal}&cu=INR&tn=${upiNote}`;
+      }
+
+      // Clear Cart
+      clearBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to clear your current order items?')) {
+          localStorage.removeItem('musafir_cart');
+          saveCart([]);
+        }
+      });
+
+      // Apply Coupon
+      couponBtn.addEventListener('click', () => {
+        const val = (couponInput.value || '').trim().toUpperCase();
+        if (val === 'MUSAFIR10') {
+          activeDiscount = 10;
+          couponMsg.textContent = '🎉 Coupon MUSAFIR10 applied! 10% discount subtracted.';
+          couponMsg.className = 'text-xs font-mono mt-1 text-emerald-400 block';
+        } else if (val === '') {
+          activeDiscount = 0;
+          couponMsg.classList.add('hidden');
+        } else {
+          activeDiscount = 0;
+          couponMsg.textContent = '❌ Invalid coupon code. Try: MUSAFIR10';
+          couponMsg.className = 'text-xs font-mono mt-1 text-rose-400 block';
+        }
+        renderCart();
+      });
+
+      // Place Order via WhatsApp
+      const placeOrderBtn = document.getElementById('place-order-btn');
+      const modal = document.getElementById('order-modal');
+      const modalClose = document.getElementById('modal-close-btn');
+
+      placeOrderBtn.addEventListener('click', () => {
+        const cart = getCart();
+        if (cart.length === 0) {
+          alert('Your order is currently empty! Please add some dishes from the menu.');
+          window.location.href = 'menu.html';
+          return;
+        }
+
+        const name = (document.getElementById('cust-name').value || '').trim();
+        const phone = (document.getElementById('cust-phone').value || '').trim();
+        const address = (document.getElementById('cust-address').value || '').trim();
+        const landmark = (document.getElementById('cust-landmark').value || '').trim();
+        const table = (document.getElementById('cust-table').value || '').trim();
+        const notes = (document.getElementById('order-notes').value || '').trim();
+        const utr = (document.getElementById('payment-utr').value || '').trim();
+        
+        const paymentRadio = document.querySelector('input[name="payment-method"]:checked');
+        const paymentMethod = paymentRadio ? paymentRadio.value : 'upi-qr';
+
+        // Validation
+        if (!name) {
+          alert('Please enter your full name.');
+          document.getElementById('cust-name').focus();
+          return;
+        }
+        if (!phone) {
+          alert('Please enter your phone number.');
+          document.getElementById('cust-phone').focus();
+          return;
+        }
+        if (currentOrderMode === 'delivery' && !address) {
+          alert('Please provide your delivery address or hostel/room details.');
+          document.getElementById('cust-address').focus();
+          return;
+        }
+
+        // Calculate Totals for Message
+        let subtotal = 0;
+        let itemsText = '';
+        cart.forEach((item, idx) => {
+          const itemTotal = item.price * item.qty;
+          subtotal += itemTotal;
+          itemsText += `• ${item.qty}x ${item.name} - ₹${itemTotal}\n`;
+        });
+
+        const deliveryFee = (currentOrderMode === 'delivery' && subtotal < 500) ? 30 : 0;
+        const tax = Math.round(subtotal * 0.05);
+        const discount = activeDiscount > 0 ? Math.round(subtotal * (activeDiscount / 100)) : 0;
+        const grandTotal = Math.max(0, subtotal + deliveryFee + tax - discount);
+        const orderId = 'MUS-' + Math.floor(1000 + Math.random() * 9000);
+        const now = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+        const paymentDesc = paymentMethod === 'upi-qr' 
+          ? `PhonePe / UPI (Paid via QR Code)` + (utr ? ` [UTR: ${utr}]` : ` [Receipt attached]`)
+          : `Cash on Delivery / Pay at Counter`;
+
+        // Format WhatsApp Message
+        let waMessage = `🛎️ *NEW ORDER - MUSAFIR CAFÉ* (${orderId})\n`;
+        waMessage += `------------------------------------\n`;
+        waMessage += `👤 *Customer Name:* ${name}\n`;
+        waMessage += `📞 *Phone:* ${phone}\n`;
+        waMessage += `📍 *Order Type:* ${currentOrderMode === 'delivery' ? 'Home / Hostel Delivery' : 'Dine-In Table Order'}\n`;
+        if (currentOrderMode === 'delivery') {
+          waMessage += `🏠 *Address:* ${address}\n`;
+          if (landmark) waMessage += `🚩 *Landmark:* ${landmark}\n`;
+        } else {
+          waMessage += `🪑 *Table:* ${table}\n`;
+        }
+        if (notes) waMessage += `📝 *Kitchen Notes:* ${notes}\n`;
+        waMessage += `------------------------------------\n`;
+        waMessage += `📋 *ORDERED ITEMS:*\n${itemsText}`;
+        waMessage += `------------------------------------\n`;
+        waMessage += `💵 *Subtotal:* ₹${subtotal}\n`;
+        if (currentOrderMode === 'delivery') waMessage += `🛵 *Delivery:* ${deliveryFee > 0 ? '₹' + deliveryFee : 'FREE'}\n`;
+        waMessage += `🧾 *GST (5%):* ₹${tax}\n`;
+        if (discount > 0) waMessage += `🏷️ *Discount (10%):* -₹${discount}\n`;
+        waMessage += `💰 *GRAND TOTAL:* ₹${grandTotal}\n`;
+        waMessage += `💳 *Payment Mode:* ${paymentDesc}\n`;
+        waMessage += `⏰ *Timestamp:* ${now}\n`;
+        waMessage += `------------------------------------\n`;
+        waMessage += `🙏 _Thank you for ordering with Musafir Café!_`;
+
+        // Open WhatsApp
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+        window.open(waUrl, '_blank');
+
+        // Show Modal
+        document.getElementById('modal-order-id').textContent = '#' + orderId;
+        document.getElementById('modal-cust-name').textContent = name;
+        document.getElementById('modal-amount').textContent = `₹${grandTotal}`;
+        document.getElementById('modal-type').textContent = currentOrderMode === 'delivery' ? 'Delivery' : table;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      modalClose.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Init
+      renderCart();
+    })();
+  </script>
+
+</body>
+</html>
