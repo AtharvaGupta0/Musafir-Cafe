@@ -128,6 +128,16 @@
     document.querySelectorAll("[data-goto]").forEach((btn) => {
       btn.addEventListener("click", () => goToSlide(btn.dataset.goto));
     });
+
+    const spiralWrap = document.getElementById("scrapbook-spiral");
+    if (spiralWrap) {
+      for (let i = 0; i < 14; i++) {
+        const unit = document.createElement("div");
+        unit.className = "spiral-unit";
+        unit.innerHTML = `<span class="spiral-wire"></span><span class="spiral-hole"></span>`;
+        spiralWrap.appendChild(unit);
+      }
+    }
   }
 
   function updateOverviewActive() {
@@ -153,6 +163,23 @@
       document.documentElement.requestFullscreen?.().catch(() => {});
     } else {
       document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  const deckShell = document.querySelector(".deck-shell");
+  const toggleBarsBtn = document.getElementById("btn-toggle-bars");
+  const restoreBarsBtn = document.getElementById("btn-restore-bars");
+
+  function toggleBars(forceHide) {
+    const shouldHide = typeof forceHide === "boolean" ? forceHide : !deckShell.classList.contains("bars-hidden");
+    deckShell.classList.toggle("bars-hidden", shouldHide);
+    toggleBarsBtn.setAttribute("aria-pressed", String(shouldHide));
+    if (shouldHide) {
+      restoreBarsBtn.removeAttribute("hidden");
+      document.getElementById("slide-stage").focus({ preventScroll: true });
+    } else {
+      restoreBarsBtn.setAttribute("hidden", "");
+      toggleBarsBtn.focus({ preventScroll: true });
     }
   }
 
@@ -269,6 +296,9 @@
     } else if (e.key.toLowerCase() === "n") {
       e.preventDefault();
       toggleNotes();
+    } else if (e.key.toLowerCase() === "b") {
+      e.preventDefault();
+      toggleBars();
     } else if (e.key.toLowerCase() === "f") {
       e.preventDefault();
       toggleFullscreen();
@@ -293,6 +323,8 @@
   });
   document.getElementById("btn-help").addEventListener("click", () => helpDialog.showModal());
   document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreen);
+  toggleBarsBtn.addEventListener("click", () => toggleBars(true));
+  restoreBarsBtn.addEventListener("click", () => toggleBars(false));
   notesBtn.addEventListener("click", () => toggleNotes());
   document.getElementById("btn-close-notes").addEventListener("click", () => toggleNotes(false));
 

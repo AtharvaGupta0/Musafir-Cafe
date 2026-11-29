@@ -148,6 +148,49 @@ body {
   position: relative;
 }
 
+.deck-shell.bars-hidden {
+  grid-template-rows: 1fr;
+}
+
+.deck-shell.bars-hidden .topbar,
+.deck-shell.bars-hidden .bottombar {
+  display: none;
+}
+
+.deck-shell.bars-hidden .stage-wrap {
+  padding: 1.15rem 1.65rem 1.35rem;
+}
+
+.restore-bars-btn {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 65;
+  padding: 0.35rem 0.7rem;
+  background: rgba(250, 247, 240, 0.92);
+  color: var(--ink-primary);
+  border: 1.5px solid rgba(29, 24, 20, 0.65);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.55;
+  box-shadow: 2px 3px 8px rgba(15, 9, 4, 0.32);
+  transition: opacity 150ms ease, transform 150ms ease, background-color 150ms ease;
+}
+
+.restore-bars-btn:hover,
+.restore-bars-btn:focus-visible {
+  opacity: 1;
+  background: var(--paper-kraft);
+  transform: translateY(-1px);
+}
+
+.restore-bars-btn[hidden] {
+  display: none;
+}
+
 .topbar {
   display: flex;
   align-items: center;
@@ -301,7 +344,7 @@ body {
 }
 
 /* ==========================================================================
-   SLIDE STAGE & VIEW TRANSITIONS
+   SLIDE STAGE, BROWN KRAFT SCRAPBOOK FRAME & LEFT SPIRAL BINDING
    ========================================================================== */
 .stage-wrap {
   position: relative;
@@ -309,15 +352,163 @@ body {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  padding: 1rem 1.5rem;
+  padding: 0.9rem 1.35rem 1.1rem;
+  /* Warm wooden desk backdrop behind the open spiral scrapbook */
+  background-color: #362215;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 185, 0.025) 0px,
+      rgba(255, 224, 185, 0.025) 2px,
+      transparent 2px,
+      transparent 18px
+    ),
+    radial-gradient(ellipse at 50% 45%, #4A2F1D 0%, #2B1A0F 100%);
+}
+
+.scrapbook-book {
+  width: 100%;
+  max-width: 1380px;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+}
+
+.scrapbook-back-flap {
+  width: 28px;
+  flex-shrink: 0;
+  border-radius: 5px 0 0 5px;
+  background:
+    radial-gradient(rgba(58, 38, 20, 0.16) 1px, transparent 0),
+    radial-gradient(rgba(255, 236, 205, 0.12) 1px, transparent 0),
+    linear-gradient(90deg, #AA8861 0%, #96744E 76%, #5B4026 100%);
+  background-size: 16px 16px, 25px 25px, 100% 100%;
+  background-position: 0 0, 7px 9px, 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 239, 214, 0.28),
+    -2px 2px 0 #7B5D3C,
+    -7px 8px 20px rgba(10, 5, 2, 0.5);
+  border: 1px solid rgba(55, 36, 18, 0.55);
+  border-right: 2px solid #432B16;
+}
+
+.scrapbook-kraft-board {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  padding: 16px 18px 18px 54px;
+  border-radius: 2px 8px 8px 2px;
+  border: 1px solid rgba(72, 49, 26, 0.52);
+  perspective: 1600px;
+  /* Fibrous brown kraft cardboard material */
+  background-color: #BA966E;
+  background-image:
+    radial-gradient(rgba(64, 42, 20, 0.14) 1px, transparent 0),
+    radial-gradient(rgba(255, 236, 205, 0.16) 1px, transparent 0),
+    linear-gradient(155deg, #CEB28E 0%, #BA966E 50%, #A37E56 100%);
+  background-size: 17px 17px, 27px 27px, 100% 100%;
+  background-position: 0 0, 8px 10px, 0 0;
+  /* Layered stacked cardboard page edges on right & bottom */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 239, 214, 0.35),
+    inset 18px 0 22px -14px rgba(38, 22, 9, 0.44),
+    2px 2px 0 #8E6E4A,
+    4px 4px 0 #D0B693,
+    6px 6px 0 #826341,
+    8px 8px 0 #C3A47C,
+    14px 18px 40px rgba(10, 5, 2, 0.6);
+}
+
+/* Twin-Wire Metallic Spiral Binding on Left Edge */
+.scrapbook-spiral {
+  position: absolute;
+  left: -22px;
+  top: 16px;
+  bottom: 16px;
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.spiral-unit {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.spiral-hole {
+  position: absolute;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 3.5px;
+  background: #19120C;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 238, 210, 0.38);
+}
+
+.spiral-wire {
+  position: relative;
+  width: 52px;
+  height: 14px;
+  z-index: 2;
+}
+
+.spiral-wire::before,
+.spiral-wire::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 4px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #191512 0%,
+    #6B6359 24%,
+    #ADA397 45%,
+    #2E2925 74%,
+    #0E0B09 100%
+  );
+  box-shadow: 0 3px 3.5px rgba(14, 9, 4, 0.44);
+}
+
+.spiral-wire::before {
+  top: 1px;
+  transform: rotate(-7deg);
+}
+
+.spiral-wire::after {
+  bottom: 1px;
+  transform: rotate(-7deg);
 }
 
 .slide-stage {
   width: 100%;
-  max-width: 1320px;
   height: 100%;
   position: relative;
   view-transition-name: slide-canvas;
+  transform-origin: 0% 50%;
+  background-color: var(--paper-cream);
+  background-image:
+    radial-gradient(rgba(82, 62, 42, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(165, 132, 96, 0.05) 1px, transparent 0),
+    linear-gradient(180deg, #F7F2E8 0%, #EFE6D5 100%);
+  background-size: 26px 26px, 41px 41px, 100% 100%;
+  background-position: 0 0, 13px 17px, 0 0;
+  border-radius: 3px;
+  border: 1px solid rgba(78, 56, 33, 0.3);
+  box-shadow:
+    inset 12px 0 20px -14px rgba(58, 38, 18, 0.24),
+    0 2px 10px rgba(34, 22, 10, 0.18);
+  overflow: hidden;
 }
 
 .slide {
@@ -326,7 +517,7 @@ body {
   width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 0.9rem 0.9rem 1.25rem;
+  padding: 1.25rem 1.75rem 1.4rem;
   position: relative;
 }
 
@@ -341,48 +532,71 @@ body {
   padding-block: 0.25rem;
 }
 
-/* Directional View Transitions (per modern-web-guidance) */
+/* Directional Spiral Page-Roll Transitions (fast & subtle around left spine) */
 ::view-transition-group(slide-canvas) {
-  animation-duration: 0.38s;
+  animation-duration: 0.26s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes slide-to-left {
-  to {
-    transform: translateX(-6%);
-    opacity: 0;
-  }
+html:active-view-transition-type(forward)::view-transition-old(slide-canvas),
+html:active-view-transition-type(forward)::view-transition-new(slide-canvas),
+html:active-view-transition-type(backward)::view-transition-old(slide-canvas),
+html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
+  transform-origin: 0% 50%;
 }
-@keyframes slide-from-right {
+
+@keyframes spiral-roll-out-fwd {
   from {
-    transform: translateX(6%);
-    opacity: 0;
+    transform: perspective(1600px) rotateY(0deg) translateX(0);
+    opacity: 1;
   }
-}
-@keyframes slide-to-right {
   to {
-    transform: translateX(6%);
+    transform: perspective(1600px) rotateY(-9deg) translateX(-1.5%) scale(0.988);
     opacity: 0;
   }
 }
-@keyframes slide-from-left {
+@keyframes spiral-roll-in-fwd {
   from {
-    transform: translateX(-6%);
+    transform: perspective(1600px) rotateY(8deg) translateX(1.8%) scale(0.992);
+    opacity: 0.25;
+  }
+  to {
+    transform: perspective(1600px) rotateY(0deg) translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes spiral-roll-out-back {
+  from {
+    transform: perspective(1600px) rotateY(0deg) translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: perspective(1600px) rotateY(8deg) translateX(1.8%) scale(0.99);
     opacity: 0;
+  }
+}
+@keyframes spiral-roll-in-back {
+  from {
+    transform: perspective(1600px) rotateY(-9deg) translateX(-1.5%) scale(0.988);
+    opacity: 0.25;
+  }
+  to {
+    transform: perspective(1600px) rotateY(0deg) translateX(0) scale(1);
+    opacity: 1;
   }
 }
 
 html:active-view-transition-type(forward)::view-transition-old(slide-canvas) {
-  animation-name: slide-to-left;
+  animation-name: spiral-roll-out-fwd;
 }
 html:active-view-transition-type(forward)::view-transition-new(slide-canvas) {
-  animation-name: slide-from-right;
+  animation-name: spiral-roll-in-fwd;
 }
 html:active-view-transition-type(backward)::view-transition-old(slide-canvas) {
-  animation-name: slide-to-right;
+  animation-name: spiral-roll-out-back;
 }
 html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
-  animation-name: slide-from-left;
+  animation-name: spiral-roll-in-back;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -394,19 +608,21 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
 /* Fallback entrance for browsers without startViewTransition */
 @media (prefers-reduced-motion: no-preference) {
   .slide.is-entering-forward {
-    animation: slide-from-right 0.36s var(--ease-out-expo) both;
+    transform-origin: 0% 50%;
+    animation: spiral-roll-in-fwd 0.26s var(--ease-out-expo) both;
   }
   .slide.is-entering-backward {
-    animation: slide-from-left 0.36s var(--ease-out-expo) both;
+    transform-origin: 0% 50%;
+    animation: spiral-roll-in-back 0.26s var(--ease-out-expo) both;
   }
   .slide.is-active .stagger-1 {
-    animation: paper-settle 0.45s var(--ease-out-expo) 0.04s both;
+    animation: paper-settle 0.30s var(--ease-out-expo) 0.02s both;
   }
   .slide.is-active .stagger-2 {
-    animation: paper-settle 0.5s var(--ease-out-expo) 0.12s both;
+    animation: paper-settle 0.34s var(--ease-out-expo) 0.06s both;
   }
   .slide.is-active .stagger-3 {
-    animation: paper-settle 0.55s var(--ease-out-expo) 0.2s both;
+    animation: paper-settle 0.38s var(--ease-out-expo) 0.10s both;
   }
 }
 
@@ -443,7 +659,7 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
   background: linear-gradient(160deg, #E2C39E 0%, #D5AE84 100%);
   border: 1px solid rgba(95, 68, 41, 0.28);
   border-radius: 3px;
-  padding: 1.35rem 1.5rem;
+  padding: 1.5rem 1.65rem;
   box-shadow: var(--shadow-paper-sm);
   position: relative;
 }
@@ -472,7 +688,7 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
   background: var(--paper-polaroid);
   border: 1.5px solid rgba(29, 24, 20, 0.24);
   border-radius: 4px;
-  padding: 1.25rem 1.4rem;
+  padding: 1.4rem 1.55rem;
   box-shadow: var(--shadow-paper-sm);
   position: relative;
 }
@@ -625,18 +841,18 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
    ========================================================================== */
 .slide-heading {
   font-family: var(--font-script);
-  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-size: clamp(2.25rem, 3.8vw, 3.3rem);
   font-weight: 700;
   line-height: 1.02;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
   color: var(--ink-primary);
 }
 
 .slide-lead {
-  font-size: 1rem;
+  font-size: 1.03rem;
   color: var(--ink-secondary);
-  max-width: 68ch;
-  margin: 0 0 1.15rem;
+  max-width: 72ch;
+  margin: 0 0 1.25rem;
 }
 
 .hand-underline {
@@ -865,7 +1081,7 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
 .two-col-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1.45rem;
 }
 
 .trap-callout {
@@ -958,7 +1174,7 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
 .defect-board {
   display: grid;
   grid-template-columns: 0.95fr 1.25fr;
-  gap: 1.25rem;
+  gap: 1.45rem;
   align-items: start;
 }
 
@@ -1054,7 +1270,7 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
 .sandbox-layout {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 1.25rem;
+  gap: 1.45rem;
   align-items: start;
 }
 
@@ -1101,9 +1317,9 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
 }
 
 .chat-log {
-  height: 265px;
+  height: 305px;
   overflow-y: auto;
-  padding: 0.9rem;
+  padding: 0.95rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -1215,11 +1431,25 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
 }
 
 .eval-table-wrap {
-  max-height: 250px;
+  max-height: 295px;
   overflow-y: auto;
   border: 1.5px solid rgba(29, 24, 20, 0.28);
   border-radius: 4px;
   background: var(--paper-polaroid);
+}
+
+.flow-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--paper-ruled);
+  border: 1.5px dashed rgba(29, 24, 20, 0.3);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 .eval-table {
@@ -1419,6 +1649,22 @@ dialog.scrap-dialog::backdrop {
   .bottombar {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+  .stage-wrap {
+    padding: 0.5rem;
+  }
+  .scrapbook-back-flap {
+    width: 12px;
+  }
+  .scrapbook-kraft-board {
+    padding: 10px 10px 12px 36px;
+  }
+  .scrapbook-spiral {
+    left: -14px;
+    width: 40px;
+  }
+  .spiral-wire {
+    width: 34px;
   }
   .team-grid,
   .pipeline-track {

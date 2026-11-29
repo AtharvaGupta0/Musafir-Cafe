@@ -45,6 +45,10 @@
           <span aria-hidden="true">✎</span>
           <span>Notes</span>
         </button>
+        <button type="button" class="icon-btn" id="btn-toggle-bars" aria-pressed="false" title="Hide top &amp; bottom bars (B)">
+          <span aria-hidden="true">◫</span>
+          <span>Hide Bars</span>
+        </button>
         <button type="button" class="icon-btn" id="btn-help" title="Keyboard shortcuts (?)">?</button>
         <button type="button" class="icon-btn" id="btn-fullscreen" title="Toggle fullscreen (F)">⛶</button>
       </div>
@@ -52,7 +56,11 @@
 
     <!-- PRESENTATION STAGE -->
     <main class="stage-wrap" id="slide-stage" tabindex="-1">
-      <div class="slide-stage">
+      <div class="scrapbook-book">
+        <div class="scrapbook-back-flap" aria-hidden="true"></div>
+        <div class="scrapbook-kraft-board">
+          <div class="scrapbook-spiral" id="scrapbook-spiral" aria-hidden="true"></div>
+          <div class="slide-stage">
 
         <!-- ==============================================================
              SLIDE 1: SCRAPBOOK COVER (Field Notes Reference Aesthetic)
@@ -213,6 +221,21 @@
               <span class="mono-tag" id="team-detail-area" style="margin-left:0.5rem;"></span>
               <p id="team-detail-body" style="margin:0.35rem 0 0; font-size:0.94rem;"></p>
             </div>
+
+            <div class="flaw-strip">
+              <div class="flaw-note">
+                <span class="mono-tag">Currency &amp; Truth</span>
+                <p style="margin:0.35rem 0 0; font-size:0.85rem;">All menu prices use <strong>Indian Rupees (₹ / paise)</strong>; historical experiment records are append-only.</p>
+              </div>
+              <div class="flaw-note">
+                <span class="mono-tag is-blue">24-Case Split</span>
+                <p style="margin:0.35rem 0 0; font-size:0.85rem;"><code>eval-dataset.json</code> v1.1 pairs <strong>16 dev</strong> prompts with <strong>8 held-out</strong> bias &amp; sensitivity cases.</p>
+              </div>
+              <div class="flaw-note">
+                <span class="mono-tag is-pink">No Fake Passes</span>
+                <p style="margin:0.35rem 0 0; font-size:0.85rem;">Demo-provider trials &amp; HTTP 500 quota drops are excluded rather than disguised as successes.</p>
+              </div>
+            </div>
           </div>
           </div>
         </section>
@@ -253,6 +276,21 @@
               <div class="tape tape-top-center tape-blue"></div>
               <img id="web-photo" src="assets/musafir-arch.webp" alt="Musafir Café showcase preview">
               <p class="polaroid-caption" id="web-caption">Real Musafir Café entrance arch — Bidholi</p>
+            </div>
+          </div>
+
+          <div class="flaw-strip stagger-3">
+            <div class="flaw-note">
+              <span class="mono-tag is-blue">Node + SQLite WAL</span>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem;"><code>server.js</code> serves REST endpoints (<code>/api/categories</code>, <code>/api/menu</code>) over <code>musafir_cafe.db</code>.</p>
+            </div>
+            <div class="flaw-note">
+              <span class="mono-tag">Cart + UPI QR</span>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem;"><code>order.html</code> persists <code>MUS-XXXX</code> orders, tax calculation, and UTR references via <code>POST /api/orders</code>.</p>
+            </div>
+            <div class="flaw-note">
+              <span class="mono-tag is-pass">Table Booking</span>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem;"><code>reserve.html</code> stores party size, seating zone, and slot reservations in SQLite.</p>
             </div>
           </div>
           </div>
@@ -325,6 +363,18 @@
                 <li><strong>Admin Security:</strong> HttpOnly session cookies, SHA-256 token hashing, double-submit CSRF tokens, Zod schemas, HTML escaping.</li>
               </ul>
             </div>
+          </div>
+
+          <div class="flow-ribbon stagger-3" aria-label="Request pipeline summary">
+            <span class="mono-tag">1. Customer Query</span>
+            <span aria-hidden="true">→</span>
+            <span class="mono-tag is-blue">2. Prompt + ConversationState</span>
+            <span aria-hidden="true">→</span>
+            <span class="mono-tag">3. 8 D1/SQLite Tools</span>
+            <span aria-hidden="true">→</span>
+            <span class="mono-tag is-pink">4. validateReply() Guardrail</span>
+            <span aria-hidden="true">→</span>
+            <span class="mono-tag is-pass">5. HTML-Escaped Shadow DOM</span>
           </div>
           </div>
         </section>
@@ -565,6 +615,21 @@
               <div class="ruled-pad" id="rephrase-output" style="padding:0.9rem 1rem 0.9rem 2.75rem; font-size:0.9rem;"></div>
             </div>
           </div>
+
+          <div class="flaw-strip stagger-2">
+            <article class="flaw-note">
+              <span class="mono-tag is-blue">Zero Weight Updates</span>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem;">All 4 configs ran the <strong>same frozen Gemini model</strong>—no gradient steps, no fine-tuning, no weight-space memorization.</p>
+            </article>
+            <article class="flaw-note">
+              <span class="mono-tag is-fail">0% Consistency (C &amp; D)</span>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem;">Equivalent-question consistency fell from <strong>100% (A: 2/2, B: 1/1)</strong> to <strong>0% (C: 0/3, D: 0/3)</strong> when tool paths diverged.</p>
+            </article>
+            <article class="flaw-note">
+              <span class="mono-tag">Synonym Sensitivity</span>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem;">“Plant-based milk” triggered broad filtering, while “vegan” hit a narrow search—exposing brittle prompt-tool coupling.</p>
+            </article>
+          </div>
           </div>
         </section>
 
@@ -656,6 +721,25 @@
               </div>
             </div>
           </div>
+
+          <div class="pipeline-track stagger-2" style="margin-top:1rem; margin-bottom:0;">
+            <div class="flaw-note">
+              <span class="mono-tag is-pass">79 Unit Tests</span>
+              <p style="margin:0.35rem 0 0; font-size:0.84rem;">Full Vitest suite covering menu, state, auth, and validation rules.</p>
+            </div>
+            <div class="flaw-note">
+              <span class="mono-tag is-pass">+15 Regression Cases</span>
+              <p style="margin:0.35rem 0 0; font-size:0.84rem;">Locks down cold-coffee follow-ups, global dietary scans, and nut-free blocks.</p>
+            </div>
+            <div class="flaw-note">
+              <span class="mono-tag is-blue">HTTP 403 Gate</span>
+              <p style="margin:0.35rem 0 0; font-size:0.84rem;">Rejects unauthorized A–C requests rather than silently downgrading to D.</p>
+            </div>
+            <div class="flaw-note">
+              <span class="mono-tag">/eval/status Preflight</span>
+              <p style="margin:0.35rem 0 0; font-size:0.84rem;">Verifies active model, prompt version, and temperature before spending quota.</p>
+            </div>
+          </div>
           </div>
         </section>
 
@@ -709,9 +793,26 @@
               </div>
             </div>
           </div>
+
+          <div class="flaw-strip stagger-2">
+            <div class="flaw-note">
+              <span class="mono-tag is-blue">1 · Tooling ≠ Accuracy</span>
+              <p style="margin:0.35rem 0 0; font-size:0.85rem;">Static context (Mode B: <strong>83.3%</strong>) beat brittle multi-hop tool validation (Mode D: <strong>28.6%</strong>) until state &amp; regex bugs were fixed.</p>
+            </div>
+            <div class="flaw-note">
+              <span class="mono-tag is-fail">2 · Unknown = Unsafe</span>
+              <p style="margin:0.35rem 0 0; font-size:0.85rem;">Missing allergen data (<code>verified = 0</code>) must force refusal, never optimistic guessing.</p>
+            </div>
+            <div class="flaw-note">
+              <span class="mono-tag is-pass">3 · Audit Your Eval</span>
+              <p style="margin:0.35rem 0 0; font-size:0.85rem;"><code>VALIDITY-AUDIT.md</code> proved why verifying server mode &amp; excluding demo rows matters as much as building the bot.</p>
+            </div>
+          </div>
           </div>
         </section>
 
+          </div>
+        </div>
       </div>
     </main>
 
@@ -719,13 +820,17 @@
     <footer class="bottombar">
       <div class="dot-strip" id="slide-dots" role="navigation" aria-label="Slide Progress Dots"></div>
 
-      <span class="key-hint">← / → Slides · [ / ] Page Tabs · Tab+Arrows Focus · G Grid · N Notes · ? Keys</span>
+      <span class="key-hint">← / → Slides · [ / ] Tabs · B Hide Bars · G Grid · N Notes · ? Keys</span>
 
       <div class="nav-controls">
         <button type="button" class="icon-btn" id="btn-prev" aria-label="Previous Slide">← Prev</button>
         <button type="button" class="icon-btn" id="btn-next" aria-label="Next Slide">Next →</button>
       </div>
     </footer>
+
+    <button type="button" class="restore-bars-btn" id="btn-restore-bars" hidden title="Show top &amp; bottom navigation bars (B)">
+      ◫ Show Bars (B)
+    </button>
   </div>
 
   <!-- PRESENTER SPEAKER NOTES DRAWER -->
@@ -762,6 +867,7 @@
         <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / Last slide</td></tr>
         <tr><td><kbd>G</kbd> or <kbd>O</kbd></td><td>Open 12-slide Overview Grid</td></tr>
         <tr><td><kbd>N</kbd></td><td>Toggle Presenter Cue Notes</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Hide / show top &amp; bottom navigation bars</td></tr>
         <tr><td><kbd>F</kbd></td><td>Toggle Fullscreen mode</td></tr>
         <tr><td><kbd>?</kbd> or <kbd>H</kbd></td><td>Show / hide this shortcut card</td></tr>
       </tbody>
