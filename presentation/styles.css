@@ -326,12 +326,19 @@ body {
   width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 0.75rem 0.75rem 1.5rem;
+  padding: 0.9rem 0.9rem 1.25rem;
   position: relative;
 }
 
 .slide.is-active {
-  display: block;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-inner {
+  margin: auto 0;
+  width: 100%;
+  padding-block: 0.25rem;
 }
 
 /* Directional View Transitions (per modern-web-guidance) */
@@ -697,9 +704,29 @@ html:active-view-transition-type(backward)::view-transition-new(slide-canvas) {
   grid-template-columns: 1.05fr 1fr;
   gap: 2rem;
   align-items: center;
-  min-height: calc(100% - 1rem);
   padding: 0.75rem 1.25rem;
   position: relative;
+}
+
+.flaw-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.flaw-note {
+  background: var(--paper-polaroid);
+  border: 1.5px solid rgba(29, 24, 20, 0.22);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-paper-sm);
+}
+
+@media (max-width: 900px) {
+  .flaw-strip {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cover-kraft {

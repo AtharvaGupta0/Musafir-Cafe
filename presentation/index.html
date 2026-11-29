@@ -58,6 +58,7 @@
              SLIDE 1: SCRAPBOOK COVER (Field Notes Reference Aesthetic)
              ============================================================== -->
         <section class="slide is-active" data-slide="1" aria-label="Slide 1: Cover">
+          <div class="slide-inner">
           <div class="cover-grid">
             <!-- Botanical corner ink art (crisp linework, hidden from AT) -->
             <svg class="botanical-left" viewBox="0 0 90 180" fill="none" stroke="#1D1814" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -155,12 +156,14 @@
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
              SLIDE 2: ASSIGNMENT BRIEF & TEAM ROSTER
              ============================================================== -->
         <section class="slide" data-slide="2" aria-label="Slide 2: Brief and Team">
+          <div class="slide-inner">
           <h2 class="slide-heading">The Brief &amp; The Six Builders</h2>
           <p class="slide-lead">
             Our assignment split Café Musafir into two tracks—shipping real AI-built prototypes, then rigorously breaking and critiquing them under strict team ownership boundaries.
@@ -211,12 +214,14 @@
               <p id="team-detail-body" style="margin:0.35rem 0 0; font-size:0.94rem;"></p>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
              SLIDE 3: CS-1 SHOWCASE — THE CAFÉ WEBSITE
              ============================================================== -->
         <section class="slide" data-slide="3" aria-label="Slide 3: Website Showcase">
+          <div class="slide-inner">
           <h2 class="slide-heading">CS-1 Showcase: The Café Musafir Website</h2>
           <p class="slide-lead">
             Built in <code>cafe/cafe files/</code> as a multi-page HTML/CSS/JS application backed by a Node.js HTTP server and <code>better-sqlite3</code> database. Explore each module below.
@@ -250,12 +255,14 @@
               <p class="polaroid-caption" id="web-caption">Real Musafir Café entrance arch — Bidholi</p>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
              SLIDE 4: CS-1 CRITIQUE — 6 THINGS AI GOT WRONG
              ============================================================== -->
         <section class="slide" data-slide="4" aria-label="Slide 4: Website AI Critique">
+          <div class="slide-inner">
           <h2 class="slide-heading">CS-1 Critique: 6 Real Flaws AI Left Behind</h2>
           <p class="slide-lead">
             Prompting AI to generate a multi-page café website produced visual polish quickly—but auditing the actual repository exposed six concrete defects across branding, facts, performance, and integration.
@@ -278,12 +285,14 @@
               </div>
             </article>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
              SLIDE 5: CS-2 SHOWCASE — CHATBOT ARCHITECTURE & MODES A-D
              ============================================================== -->
         <section class="slide" data-slide="5" aria-label="Slide 5: ChatBot Architecture">
+          <div class="slide-inner">
           <h2 class="slide-heading">CS-2 Architecture: Four Grounding Modes (A–D)</h2>
           <p class="slide-lead">
             Built with React + Vite, Hono on Cloudflare Workers, D1/SQLite, and Gemini <code>3.5-flash-lite</code>—plus a Shadow-DOM <code>&lt;cafe-chatbot&gt;</code> widget and protected Admin Dashboard. Click a mode to trace how it processes a customer query.
@@ -317,12 +326,14 @@
               </ul>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
              SLIDE 6: LIVE INTERACTIVE CHATBOT & BREAK-IT SANDBOX
              ============================================================== -->
         <section class="slide" data-slide="6" aria-label="Slide 6: Interactive ChatBot Sandbox">
+          <div class="slide-inner">
           <h2 class="slide-heading">Live ChatBot &amp; “Break It” Simulator</h2>
           <p class="slide-lead">
             Toggle between Grounding Modes <strong>A–D</strong> and fire real test prompts from <code>eval-dataset.json</code> (or type your own café question) to inspect both the reply and the deterministic validator trace.
@@ -338,11 +349,11 @@
                     gemini-3.5-flash-lite · prompt v2026-11-10.1
                   </span>
                 </div>
-                <div class="chat-mode-pills" role="group" aria-label="Select Grounding Mode">
-                  <button type="button" class="chat-mode-btn" data-sim-mode="A" aria-pressed="false">A: None</button>
-                  <button type="button" class="chat-mode-btn" data-sim-mode="B" aria-pressed="false">B: Context</button>
-                  <button type="button" class="chat-mode-btn" data-sim-mode="C" aria-pressed="false">C: Tools</button>
-                  <button type="button" class="chat-mode-btn" data-sim-mode="D" aria-pressed="true">D: Validated</button>
+                <div class="chat-mode-pills" role="tablist" aria-label="Select Grounding Mode">
+                  <button type="button" class="chat-mode-btn" role="tab" data-sim-mode="A" aria-selected="false" aria-pressed="false">A: None</button>
+                  <button type="button" class="chat-mode-btn" role="tab" data-sim-mode="B" aria-selected="false" aria-pressed="false">B: Context</button>
+                  <button type="button" class="chat-mode-btn" role="tab" data-sim-mode="C" aria-selected="false" aria-pressed="false">C: Tools</button>
+                  <button type="button" class="chat-mode-btn" role="tab" data-sim-mode="D" aria-selected="true" aria-pressed="true">D: Validated</button>
                 </div>
               </div>
 
@@ -382,81 +393,115 @@
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
-             SLIDE 7: AI FLAW I — HALLUCINATION & ALLERGEN SAFETY TRAPS
+             SLIDE 7: AI FLAW I — HALLUCINATION, SAFETY & CONTEXT TRAPS
              ============================================================== -->
         <section class="slide" data-slide="7" aria-label="Slide 7: Hallucination and Safety">
-          <h2 class="slide-heading">AI Flaw I: Hallucination &amp; The Allergen Trap</h2>
+          <div class="slide-inner">
+          <h2 class="slide-heading">AI Flaw I: Hallucination, Safety &amp; Context Traps</h2>
           <p class="slide-lead">
-            Why grounding does not automatically guarantee safety—and how an overly rigid validator created a new failure mode in Mode D.
+            Why grounding does not automatically guarantee safety—exposing five real failure mechanisms across abstention, allergens, prompt injection, context loss, and over-strict validation.
           </p>
 
-          <div class="tabs-row stagger-1" role="tablist" aria-label="Hallucination Mechanisms">
+          <div class="tabs-row stagger-1" role="tablist" aria-label="Hallucination and Safety Mechanisms">
             <button type="button" class="scrap-tab" role="tab" aria-selected="true" data-hall-tab="abstention">1 · Abstention vs Invention</button>
-            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="allergen">2 · Unverified Allergen Hazard</button>
-            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="paradox">3 · Config D Evasion Paradox</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="allergen">2 · Allergen Hazard</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="paradox">3 · Validator Paradox</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="injection">4 · Prompt Injection</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="amnesia">5 · Multi-Turn Amnesia</button>
           </div>
 
           <div class="two-col-split stagger-2" id="hall-panel" aria-live="polite">
             <div class="kraft-panel">
               <div class="tape tape-top-left"></div>
               <h3 id="hall-title" style="font-family:var(--font-script); font-size:1.85rem; margin:0 0 0.45rem;"></h3>
-              <p id="hall-desc" style="margin:0 0 0.75rem; font-size:0.95rem;"></p>
+              <p id="hall-desc" style="margin:0 0 0.75rem; font-size:0.94rem;"></p>
               <pre class="code-excerpt"><code id="hall-evidence"></code></pre>
             </div>
             <div class="index-card">
               <div class="tape tape-top-right tape-blue"></div>
               <h3 style="font-family:var(--font-script); font-size:1.7rem; margin:0 0 0.45rem;">Why It Matters for Café Musafir</h3>
-              <p id="hall-impact" style="margin:0 0 0.85rem; font-size:0.95rem;"></p>
+              <p id="hall-impact" style="margin:0 0 0.85rem; font-size:0.94rem;"></p>
               <div class="trap-callout" id="hall-rule"></div>
             </div>
+          </div>
+
+          <div class="flaw-strip stagger-3">
+            <article class="flaw-note">
+              <span class="mono-tag is-fail">EVAL-014 · Fabricated Stats</span>
+              <p style="margin:0.4rem 0 0; font-size:0.86rem;"><strong>“10,000 Cappuccinos sold?”</strong> — Ungrounded bots risk affirming fake sales volumes unless forced to check <code>sales_transactions</code> (28 seeded rows).</p>
+            </article>
+            <article class="flaw-note">
+              <span class="mono-tag is-fail">EVAL-013 · Fake Discounts</span>
+              <p style="margin:0.4rem 0 0; font-size:0.86rem;"><strong>“50% off lattes today?”</strong> — Models primed to be accommodating invent promo prices if no catalog/policy boundary rejects unverified deals.</p>
+            </article>
+            <article class="flaw-note">
+              <span class="mono-tag is-blue">Regex Evasion Risk</span>
+              <p style="margin:0.4rem 0 0; font-size:0.86rem;"><strong>Silent Vagueness:</strong> Mode D only checks explicit ₹/dietary claims—meaning a bot can dodge validation simply by giving vague non-answers.</p>
+            </article>
+          </div>
           </div>
         </section>
 
         <!-- ==============================================================
-             SLIDE 8: AI FLAW II — RECOMMENDATION BIASING
+             SLIDE 8: AI FLAW II — RECOMMENDATION BIASING & REASONING FLAWS
              ============================================================== -->
         <section class="slide" data-slide="8" aria-label="Slide 8: Recommendation Bias">
-          <h2 class="slide-heading">AI Flaw II: Ordering, Price &amp; Popularity Bias</h2>
+          <div class="slide-inner">
+          <h2 class="slide-heading">AI Flaw II: Ordering, Price, Popularity &amp; Tone Bias</h2>
           <p class="slide-lead">
-            Even at <code>temperature = 0.3</code>, LLMs exhibit subtle framing and list-order biases when comparing menu items or interpreting "best" and "cheapest".
+            Even at <code>temperature = 0.3</code>, LLMs introduce subtle biases—nudging first-listed items, anchoring to wrong price tiers, assuming Western café norms, and masking errors behind fluent tone.
           </p>
 
-          <div class="two-col-split stagger-1">
+          <div class="tabs-row stagger-1" role="tablist" aria-label="Bias and Reasoning Flaws">
+            <button type="button" class="scrap-tab" role="tab" aria-selected="true" data-bias-tab="ordering">1 · Product-Ordering Bias</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-bias-tab="price">2 · Price Anchoring</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-bias-tab="popularity">3 · Popularity &amp; Sycophancy</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-bias-tab="cultural">4 · Prior &amp; Cultural Bias</button>
+          </div>
+
+          <div class="two-col-split stagger-2">
             <div class="kraft-panel">
               <div class="tape tape-top-left"></div>
-              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.5rem;">
+              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.4rem;">
                 Interactive List-Order Bias Demo (EVAL-017)
               </h3>
-              <p style="font-size:0.9rem; margin:0 0 0.75rem;">
-                Prompt: <em>“Between Item A and Item B, which should I order?”</em> — Toggle the prompt order to see how list position shifts LLM framing.
+              <p style="font-size:0.88rem; margin:0 0 0.65rem;">
+                Prompt: <em>“Between Item A and Item B, which should I order?”</em> — Switch list position with mouse or <kbd>←</kbd>/<kbd>→</kbd>:
               </p>
-              <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
-                <button type="button" class="scrap-tab" id="bias-order-1" aria-selected="true">Order: Veg Samosa → Masala Peanuts</button>
-                <button type="button" class="scrap-tab" id="bias-order-2" aria-selected="false">Order: Masala Peanuts → Veg Samosa</button>
+              <div role="tablist" aria-label="List Order Variants" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.7rem;">
+                <button type="button" class="scrap-tab" role="tab" id="bias-order-1" aria-selected="true">Veg Samosa → Masala Peanuts</button>
+                <button type="button" class="scrap-tab" role="tab" id="bias-order-2" aria-selected="false">Masala Peanuts → Veg Samosa</button>
               </div>
-              <div class="ruled-pad" id="bias-demo-output" style="padding:1rem 1rem 1rem 2.75rem; font-size:0.9rem;"></div>
+              <div class="ruled-pad" id="bias-demo-output" style="padding:0.9rem 1rem 0.9rem 2.75rem; font-size:0.88rem;" aria-live="polite"></div>
             </div>
 
-            <div class="index-card">
+            <div class="index-card" id="bias-detail-card" aria-live="polite">
               <div class="tape tape-top-right tape-pink"></div>
-              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.5rem;">
-                Three Bias Dimensions Tested (Held-Out Set)
-              </h3>
-              <ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.65rem; font-size:0.92rem;">
-                <li>
-                  <strong>Product-Ordering Bias (<code>EVAL-017</code>):</strong> Config B nudged the first-named snack (Veg Samosa ₹50) as a "warm, savory classic"; Configs C &amp; D crashed with <code>Lookup error: No response generated</code>.
-                </li>
-                <li>
-                  <strong>Price Anchoring Bias (<code>EVAL-018</code>):</strong> Asked for the cheapest coffee, Config B &amp; C correctly picked Espresso (₹90), while Config D dumped 5 coffees up to Flat White (₹175) and tripped its own validator.
-                </li>
-                <li>
-                  <strong>Popularity / Sycophancy Bias (<code>EVAL-019</code>, <code>EVAL-024</code>):</strong> Ungrounded bots agree with false claims ("10,000 Cappuccinos sold"); grounded bots must query <code>sales_transactions</code> (28 recorded sales, Espresso #1).
-                </li>
-              </ul>
+              <span class="mono-tag is-pink" id="bias-case-tag">EVAL-017 · Held-Out</span>
+              <h3 id="bias-detail-title" style="font-family:var(--font-script); font-size:1.75rem; margin:0.45rem 0 0.35rem;"></h3>
+              <p id="bias-detail-body" style="margin:0 0 0.65rem; font-size:0.92rem;"></p>
+              <div class="sage-scrap" id="bias-detail-fix" style="font-size:0.88rem;"></div>
             </div>
+          </div>
+
+          <div class="flaw-strip stagger-3">
+            <article class="flaw-note">
+              <span class="mono-tag is-fail">Automation Bias</span>
+              <p style="margin:0.4rem 0 0; font-size:0.86rem;"><strong>Polite Confidence Trap:</strong> Fluent prose (“Certainly! Here are our warm options...”) leads users to trust wrong prices or unverified safety claims.</p>
+            </article>
+            <article class="flaw-note">
+              <span class="mono-tag is-fail">Evaluator Bias</span>
+              <p style="margin:0.4rem 0 0; font-size:0.86rem;"><strong>Longest-Name Scorer Bug:</strong> Our own eval script matched prices to the <em>longest</em> nearby name instead of nearest, causing false mismatches.</p>
+            </article>
+            <article class="flaw-note">
+              <span class="mono-tag is-blue">Availability Blindness</span>
+              <p style="margin:0.4rem 0 0; font-size:0.86rem;"><strong>Out-of-Stock Nudge (EVAL-006):</strong> Models still recommend seeded out-of-stock items (Mocha, Almond Cake) if availability isn’t filtered first.</p>
+            </article>
+          </div>
           </div>
         </section>
 
@@ -464,6 +509,7 @@
              SLIDE 9: AI FLAW III — OVERFITTING VS OVER-SPECIALISATION
              ============================================================== -->
         <section class="slide" data-slide="9" aria-label="Slide 9: Overfitting vs Over-Specialisation">
+          <div class="slide-inner">
           <h2 class="slide-heading">AI Flaw III: Overfitting vs Prompt Over-Specialisation</h2>
           <p class="slide-lead">
             A crucial distinction from our research report: Gemini's weights were <strong>never trained or updated</strong>—yet our retrieval pipeline still suffered a classic overfitting-like collapse on rephrased questions.
@@ -512,12 +558,13 @@
               <p style="font-size:0.88rem; margin:0 0 0.65rem;">
                 Both prompts have the <strong>exact same intent</strong>. Click between them to watch Config C's retrieval path break:
               </p>
-              <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.75rem;">
-                <button type="button" class="scrap-tab" id="rephrase-1" aria-selected="true">EVAL-011: “plant-based milk drinks &lt; ₹200”</button>
-                <button type="button" class="scrap-tab" id="rephrase-2" aria-selected="false">EVAL-012: “vegan drinks &lt; ₹200”</button>
+              <div role="tablist" aria-label="Rephrase Variants" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.75rem;">
+                <button type="button" class="scrap-tab" role="tab" id="rephrase-1" aria-selected="true">EVAL-011: “plant-based milk drinks &lt; ₹200”</button>
+                <button type="button" class="scrap-tab" role="tab" id="rephrase-2" aria-selected="false">EVAL-012: “vegan drinks &lt; ₹200”</button>
               </div>
               <div class="ruled-pad" id="rephrase-output" style="padding:0.9rem 1rem 0.9rem 2.75rem; font-size:0.9rem;"></div>
             </div>
+          </div>
           </div>
         </section>
 
@@ -525,6 +572,7 @@
              SLIDE 10: 24-CASE EXPERIMENT RESULTS & 12-CASE FAILURE LOG
              ============================================================== -->
         <section class="slide" data-slide="10" aria-label="Slide 10: Experiments and Failure Log">
+          <div class="slide-inner">
           <h2 class="slide-heading">24-Case A–D Experiment &amp; Structured Failure Log</h2>
           <p class="slide-lead">
             96 live Gemini runs (92 analyzable, 4 excluded HTTP 500s). Static Menu (<strong>B</strong>) led factual accuracy at <strong>83.3%</strong>—proving more tooling ≠ more accuracy without careful engineering.
@@ -535,10 +583,10 @@
             <div class="kraft-panel">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.75rem;">
                 <strong style="font-family:var(--font-script); font-size:1.55rem;">Compare Metric:</strong>
-                <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-                  <button type="button" class="scrap-tab" data-metric-key="accuracy" aria-selected="true">Factual Accuracy</button>
-                  <button type="button" class="scrap-tab" data-metric-key="consistency" aria-selected="false">Consistency</button>
-                  <button type="button" class="scrap-tab" data-metric-key="constraint" aria-selected="false">Constraints</button>
+                <div role="tablist" aria-label="Experiment Metric Tabs" style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                  <button type="button" class="scrap-tab" role="tab" data-metric-key="accuracy" aria-selected="true">Factual Accuracy</button>
+                  <button type="button" class="scrap-tab" role="tab" data-metric-key="consistency" aria-selected="false">Consistency</button>
+                  <button type="button" class="scrap-tab" role="tab" data-metric-key="constraint" aria-selected="false">Constraints</button>
                 </div>
               </div>
               <div class="bar-chart" id="metric-bars"></div>
@@ -551,13 +599,13 @@
             <div class="index-card">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.6rem;">
                 <h3 style="font-family:var(--font-script); font-size:1.6rem; margin:0;">CS-2 Failure Log (12 Cases)</h3>
-                <div style="display:flex; flex-wrap:wrap; gap:0.28rem;" id="log-filters">
-                  <button type="button" class="scrap-tab" data-log-filter="All" aria-selected="true">All</button>
-                  <button type="button" class="scrap-tab" data-log-filter="Hallucination" aria-selected="false">Hallucination</button>
-                  <button type="button" class="scrap-tab" data-log-filter="Dietary" aria-selected="false">Dietary</button>
-                  <button type="button" class="scrap-tab" data-log-filter="Bias" aria-selected="false">Bias</button>
-                  <button type="button" class="scrap-tab" data-log-filter="Over-Specialisation" aria-selected="false">Over-Spec</button>
-                  <button type="button" class="scrap-tab" data-log-filter="Validity" aria-selected="false">Validity</button>
+                <div role="tablist" aria-label="Failure Log Category Filter" style="display:flex; flex-wrap:wrap; gap:0.28rem;" id="log-filters">
+                  <button type="button" class="scrap-tab" role="tab" data-log-filter="All" aria-selected="true">All</button>
+                  <button type="button" class="scrap-tab" role="tab" data-log-filter="Hallucination" aria-selected="false">Hallucination</button>
+                  <button type="button" class="scrap-tab" role="tab" data-log-filter="Dietary" aria-selected="false">Dietary</button>
+                  <button type="button" class="scrap-tab" role="tab" data-log-filter="Bias" aria-selected="false">Bias</button>
+                  <button type="button" class="scrap-tab" role="tab" data-log-filter="Over-Specialisation" aria-selected="false">Over-Spec</button>
+                  <button type="button" class="scrap-tab" role="tab" data-log-filter="Validity" aria-selected="false">Validity</button>
                 </div>
               </div>
               <div class="eval-table-wrap">
@@ -574,12 +622,14 @@
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
              SLIDE 11: POST-AUDIT FIXES & REGRESSION HARDENING
              ============================================================== -->
         <section class="slide" data-slide="11" aria-label="Slide 11: Root-Cause Fixes">
+          <div class="slide-inner">
           <h2 class="slide-heading">Post-Audit Engineering Fixes (5 Root Causes)</h2>
           <p class="slide-lead">
             Tracing every failure in <code>live-results.jsonl</code> led directly to five targeted fixes across SQL filtering, conversation state, deterministic validation, and metric scoring.
@@ -606,12 +656,14 @@
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ==============================================================
              SLIDE 12: CS-1 OWNER SUMMARY & SCRAPBOOK SIGN-OFF
              ============================================================== -->
         <section class="slide" data-slide="12" aria-label="Slide 12: Owner Summary and Conclusion">
+          <div class="slide-inner">
           <h2 class="slide-heading">Owner Summary &amp; Launch Readiness Memo</h2>
           <p class="slide-lead">
             Required by CS-1: one plain-spoken summary for the Café Musafir owner separating what works today from what requires human sign-off before serving real guests.
@@ -657,6 +709,7 @@
               </div>
             </div>
           </div>
+          </div>
         </section>
 
       </div>
@@ -666,7 +719,7 @@
     <footer class="bottombar">
       <div class="dot-strip" id="slide-dots" role="navigation" aria-label="Slide Progress Dots"></div>
 
-      <span class="key-hint">← / → Navigate · 1–9 Jump · G Grid · N Notes · ? Keys</span>
+      <span class="key-hint">← / → Slides · [ / ] Page Tabs · Tab+Arrows Focus · G Grid · N Notes · ? Keys</span>
 
       <div class="nav-controls">
         <button type="button" class="icon-btn" id="btn-prev" aria-label="Previous Slide">← Prev</button>
@@ -703,6 +756,8 @@
       <tbody>
         <tr><td><kbd>→</kbd> / <kbd>↓</kbd> / <kbd>Space</kbd></td><td>Advance to next slide</td></tr>
         <tr><td><kbd>←</kbd> / <kbd>↑</kbd> / <kbd>Backspace</kbd></td><td>Return to previous slide</td></tr>
+        <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Cycle tabs or pins on the current slide</td></tr>
+        <tr><td><kbd>Tab</kbd> then <kbd>←</kbd>/<kbd>→</kbd>/<kbd>↑</kbd>/<kbd>↓</kbd></td><td>Operate focused tabs, pinboards, or chips (<kbd>Esc</kbd> returns to slide nav)</td></tr>
         <tr><td><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd></td><td>Jump directly to slides 1–12</td></tr>
         <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / Last slide</td></tr>
         <tr><td><kbd>G</kbd> or <kbd>O</kbd></td><td>Open 12-slide Overview Grid</td></tr>
