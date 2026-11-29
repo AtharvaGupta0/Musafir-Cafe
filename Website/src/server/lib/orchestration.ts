@@ -120,7 +120,7 @@ Available database tools (call at most one per turn; only the names below):
   args: { id: number }
 - evaluate_dietary: Check dietary suitability for a restriction.
   args: { id: number, restriction: "vegan" | "dairy_free" | "lactose_free" | "nut_free" | "gluten_free" | "vegetarian" }
-- filter_products: Filter products by category, price, dietary, allergen or availability. Valid categories: Coffee, Tea, Cold Drinks, Snacks, Bakery.
+- filter_products: Filter products by category, price, dietary, allergen or availability. Valid categories: "Coffee & Drinks", "Teas & Infusions", "Veg Bites & Tapas", "Veg Mains & Pasta", "Non-Veg Specialties", "Bar & Cellar", "Desserts & Sweets", "Bakery & Pastries" (or slugs: coffee, teas, veg-bites, veg-mains, non-veg, bar, desserts, bakery).
   args: { category?, min_price_cents?, max_price_cents?, dietary?, allergen?, available?, limit? }
 - get_bestsellers: Bestsellers ranked by units sold from recorded transactions.
   args: { limit? }
@@ -131,7 +131,7 @@ Available database tools (call at most one per turn; only the names below):
 `;
 
 function systemPromptFor(mode: string, state: ConversationState): string {
-  const base = `You are the assistant for Cafe Musafir, a café. Be helpful, concise, and warm.
+  const base = `You are the assistant for Musafir Café (Bidholi Road, near UPES Perimeter, Dehradun; open Mon–Fri 08:00–23:00, Sat–Sun 07:30–23:30). Be helpful, concise, and warm.
 You must never invent menu facts (prices, availability, ingredients, allergens, sales).
 When a customer asks about the menu, prices, availability, dietary suitability, or recommendations,
 use the available database tools. Ground every factual claim in tool results.
@@ -154,14 +154,7 @@ Be honest that you do not have access to Cafe Musafir's live menu and may be wro
     case "menu_context":
       return `${base}
 
-The café menu (fictional, for demonstration) includes:
-- Coffee: Espresso ₹90, Americano ₹110, Cappuccino ₹160, Latte ₹170, Flat White ₹175, Mocha ₹190, Cold Brew ₹140, Iced Latte ₹165
-- Tea: Masala Chai ₹60, English Breakfast ₹70, Green Tea ₹75, Iced Lemon Tea ₹90
-- Cold Drinks: Iced Coffee ₹150, Mango Lassi ₹120, Mint Lemonade ₹100, Iced Matcha Latte ₹180
-- Snacks: Veg Samosa ₹50, Paneer Tikka Wrap ₹140, Aloo Tikki Burger ₹110, Masala Peanuts ₹60
-- Bakery: Butter Croissant ₹110, Banana Muffin ₹100, Chocolate Brownie ₹130, Almond Cake ₹140, Vegan Cookie ₹70
-
-Use this context when helpful, but prefer database tools for exact facts.`;
+Use database tools to inspect the live Musafir Café menu and availability.`;
     case "retrieval":
       return `${base}${TOOL_CATALOG}${contextLine}
 

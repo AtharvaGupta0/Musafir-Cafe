@@ -267,8 +267,9 @@ export async function filterProducts(db: DatabaseLike, args: FilterArgs): Promis
   const params: unknown[] = [];
 
   if (args.category) {
-    clauses.push("LOWER(c.name) = LOWER(?)");
-    params.push(args.category);
+    const q = `%${String(args.category).trim().toLowerCase()}%`;
+    clauses.push("(LOWER(c.slug) = LOWER(?) OR LOWER(c.name) LIKE ? OR LOWER(p.tags) LIKE ?)");
+    params.push(args.category, q, q);
   }
   if (args.min_price_cents != null) {
     clauses.push("p.price_cents >= ?");

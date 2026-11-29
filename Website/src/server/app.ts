@@ -767,18 +767,30 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
   app.use("/admin/*", serveStatic({ root: "./public" }));
   app.get("/admin", serveStatic({ path: "./public/admin/index.html" }));
 
-  // Serve public static assets (blocks dotfiles / db files)
+  // Serve public static assets (blocks dotfiles / db files) + cache static assets
   app.use("*", async (c, next) => {
     const pathname = new URL(c.req.url).pathname;
     if (pathname.includes("..") || /\/\./.test(pathname) || pathname.endsWith(".db")) {
       return c.text("Not Found", 404);
     }
-    return next();
+    await next();
+    if (
+      pathname.startsWith("/images/") ||
+      pathname.startsWith("/css/") ||
+      pathname.startsWith("/js/") ||
+      pathname.startsWith("/widget/") ||
+      pathname.startsWith("/admin/assets/")
+    ) {
+      c.header("Cache-Control", "public, max-age=604800");
+    }
   });
   app.use("*", serveStatic({ root: "./public" }));
   app.get("/", serveStatic({ path: "./public/index.html" }));
 
   app.onError((err, c) => {
+    if (!(err instanceof HTTPException) || err.status >= 500) {
+      console.error("[server]", err instanceof Error ? err.message : err);
+    }
     const status = err instanceof HTTPException ? err.status : 500;
     const message =
       err instanceof HTTPException ? (err.message as string) : "Internal server error.";

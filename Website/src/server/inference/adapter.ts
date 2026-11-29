@@ -30,7 +30,7 @@ export function getInferenceConfigFromEnv(env: Record<string, string | undefined
   const provider = (env.AI_PROVIDER || "demo") as "gemini" | "demo";
   return {
     provider,
-    model: env.AI_MODEL || "gemini-2.5-flash-lite",
+    model: env.AI_MODEL || "gemini-3.5-flash-lite",
     apiKey: env.GEMINI_API_KEY,
     timeoutMs: Number(env.AI_REQUEST_TIMEOUT_MS || 30000),
   };
