@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+.dev.vars
+*.db
+*.db-wal
+*.db-shm
+public/admin/
+public/widget/
+dist/

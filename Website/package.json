@@ -1,0 +1,40 @@
+{
+  "name": "musafir-cafe-unified",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Musafir Café — Unified Website, AI Chatbot, Admin Portal, and SQLite Database",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "up": "node scripts/run.mjs",
+    "dev": "tsx watch src/server/node-entry.ts",
+    "start": "tsx src/server/node-entry.ts",
+    "build": "npm run build:admin && npm run build:widget && npm run typecheck",
+    "build:admin": "vite build --config src/client/admin/vite.config.ts",
+    "build:widget": "vite build --config src/client/widget/vite.config.ts",
+    "db:seed": "tsx db/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "dotenv": "^16.4.7",
+    "hono": "^4.6.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.6"
+  }
+}
