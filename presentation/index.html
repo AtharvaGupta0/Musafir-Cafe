@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01/12 · Collect truth, not hallucinations — Café Musafir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#slide-stage" class="skip-link">Skip to presentation stage</a>
+
+  <div class="deck-shell">
+    <!-- TOP FIELD-NOTES HEADER BAR -->
+    <header class="topbar">
+      <button type="button" class="brand-mark" data-goto="1" aria-label="Go to Cover Slide">
+        <span class="brand-stamp" aria-hidden="true">M</span>
+        <span>
+          <span class="brand-title">Musafir Café</span>
+          <span class="brand-sub">Field Notes · AI Behaviour Study</span>
+        </span>
+      </button>
+
+      <nav class="chapter-nav" aria-label="Presentation Chapters">
+        <button type="button" class="chapter-btn is-active" data-chapter="cover" data-goto="1">Cover</button>
+        <button type="button" class="chapter-btn" data-chapter="brief" data-goto="2">Brief &amp; Team</button>
+        <button type="button" class="chapter-btn" data-chapter="website" data-goto="3">Website (CS-1)</button>
+        <button type="button" class="chapter-btn" data-chapter="chatbot" data-goto="5">ChatBot (CS-2)</button>
+        <button type="button" class="chapter-btn" data-chapter="flaws" data-goto="7">AI Flaws Lab</button>
+        <button type="button" class="chapter-btn" data-chapter="experiments" data-goto="10">Experiments</button>
+        <button type="button" class="chapter-btn" data-chapter="fixes" data-goto="11">Fixes &amp; Owner</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="counter-pill tabular-nums" id="slide-counter" aria-live="polite">01 / 12</span>
+        <button type="button" class="icon-btn" id="btn-overview" title="All slides grid (G)">
+          <span aria-hidden="true">⊞</span>
+          <span>Grid</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-notes" aria-expanded="false" aria-controls="notes-drawer" title="Presenter cue notes (N)">
+          <span aria-hidden="true">✎</span>
+          <span>Notes</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-help" title="Keyboard shortcuts (?)">?</button>
+        <button type="button" class="icon-btn" id="btn-fullscreen" title="Toggle fullscreen (F)">⛶</button>
+      </div>
+    </header>
+
+    <!-- PRESENTATION STAGE -->
+    <main class="stage-wrap" id="slide-stage" tabindex="-1">
+      <div class="slide-stage">
+
+        <!-- ==============================================================
+             SLIDE 1: SCRAPBOOK COVER (Field Notes Reference Aesthetic)
+             ============================================================== -->
+        <section class="slide is-active" data-slide="1" aria-label="Slide 1: Cover">
+          <div class="cover-grid">
+            <!-- Botanical corner ink art (crisp linework, hidden from AT) -->
+            <svg class="botanical-left" viewBox="0 0 90 180" fill="none" stroke="#1D1814" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 172 C46 130, 42 95, 36 48"/>
+              <path d="M44 126 C26 116, 18 104, 15 92 C28 96, 38 108, 44 126 Z"/>
+              <path d="M41 96 C58 88, 68 74, 72 62 C59 68, 49 80, 41 96 Z"/>
+              <circle cx="35" cy="36" r="14"/>
+              <circle cx="35" cy="36" r="5" fill="#D8B58E"/>
+              <path d="M35 16 L35 22 M35 50 L35 56 M15 36 L21 36 M49 36 L55 36 M21 22 L25 26 M45 46 L49 50 M49 22 L45 26 M25 46 L21 50"/>
+            </svg>
+
+            <!-- Left: Torn Kraft Paper Hero -->
+            <div class="kraft-sheet cover-kraft stagger-1">
+              <div class="tape tape-top-center"></div>
+              <h1 class="cover-title">
+                Collect truth,<br>
+                not hallucinations.
+              </h1>
+              <svg class="cover-ink-line" viewBox="0 0 340 14" fill="none" aria-hidden="true">
+                <path class="ink-draw-path" d="M4 9 C85 3, 210 11, 336 5" stroke="#1D1814" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+              <p style="font-size: 1.02rem; max-width: 44ch; margin: 0 0 1.25rem; color: var(--ink-primary);">
+                <strong>Café Musafir</strong> (Bidholi, Foothills of Mussoorie) is an end-to-end AI engineering &amp; failure-diagnosis study: a multi-page café website (<strong>CS-1</strong>) and a grounded Gemini chatbot (<strong>CS-2</strong>) built to expose hallucination, bias, and over-specialisation.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap: 0.9rem;">
+                <button type="button" class="stamp-btn" data-goto="2">
+                  <span>Open Field Notes</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="stamp-btn stamp-btn-secondary" data-goto="6">
+                  Try Live ChatBot Lab
+                </button>
+              </div>
+              <div style="margin-top: 1.25rem; display:flex; flex-wrap:wrap; gap: 0.5rem;">
+                <span class="mono-tag">Gemini 3.5 Flash-Lite</span>
+                <span class="mono-tag is-blue">96 Eval Trials</span>
+                <span class="mono-tag is-pink">6-Dev Team</span>
+              </div>
+            </div>
+
+            <!-- Right: Polaroid + Sticker + Ruled Notepad + Sage Quote -->
+            <div class="cover-collage stagger-2">
+              <div class="polaroid cover-polaroid-main">
+                <div class="tape tape-top-center"></div>
+                <button type="button" class="smiley-sticker cover-sticker-pos" id="cover-sticker-btn" aria-label="Toggle team field note sticker">
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1D1814" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M11 11 V14 M21 11 V14"/>
+                    <path d="M9 19 C12 24, 20 24, 23 19"/>
+                  </svg>
+                </button>
+                <img src="assets/musafir-arch.webp" alt="Real entrance arch of Musafir Café in Bidholi covered in bougainvillea and prayer flags">
+                <p class="polaroid-caption" id="cover-polaroid-caption">Musafir Café · Bidholi Entrance Arch</p>
+
+                <!-- Tucked mini Polaroid -->
+                <div class="polaroid cover-polaroid-sub">
+                  <div class="tape tape-top-left" style="width:66px;height:20px;"></div>
+                  <img src="assets/polaroid-coffee-notes.jpg" alt="Brass espresso cup, iced cold brew, and open kraft field notebook">
+                  <p class="polaroid-caption">Cold Brew ₹140</p>
+                </div>
+              </div>
+
+              <!-- Ruled Notepad Checklist -->
+              <div class="ruled-pad cover-notepad">
+                <p style="font-family:var(--font-script); font-size:1.45rem; font-weight:700; margin:0 0 0.35rem; text-decoration:underline;">
+                  TODAY:
+                </p>
+                <button type="button" class="checklist-item" aria-pressed="true">
+                  <span class="checklist-box" aria-hidden="true">✓</span>
+                  <span class="checklist-text">Build Website (CS-1)</span>
+                </button>
+                <button type="button" class="checklist-item" aria-pressed="true">
+                  <span class="checklist-box" aria-hidden="true">✓</span>
+                  <span class="checklist-text">Deploy ChatBot (CS-2)</span>
+                </button>
+                <button type="button" class="checklist-item" aria-pressed="true">
+                  <span class="checklist-box" aria-hidden="true">✓</span>
+                  <span class="checklist-text">Break AI &amp; Log Flaws</span>
+                </button>
+                <button type="button" class="checklist-item" aria-pressed="false">
+                  <span class="checklist-box" aria-hidden="true"></span>
+                  <span class="checklist-text">Owner Sign-Off</span>
+                </button>
+                <p style="font-family:var(--font-script); font-size:1.15rem; margin:0.4rem 0 0; color:var(--bougainvillea);">
+                  ♥ click boxes to stamp
+                </p>
+              </div>
+
+              <!-- Sage Paper Quote Scrap -->
+              <div class="sage-scrap cover-quote-scrap stagger-3">
+                <div class="tape tape-top-right" style="width:76px;height:22px;"></div>
+                “A team that submits only a well-functioning bot has missed the point. Failure diagnosis is the core deliverable.”
+                <span style="display:block; text-align:right; font-family:var(--font-mono); font-size:0.72rem; margin-top:0.25rem;">
+                  — CS-2 Critical Thinking Trap
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 2: ASSIGNMENT BRIEF & TEAM ROSTER
+             ============================================================== -->
+        <section class="slide" data-slide="2" aria-label="Slide 2: Brief and Team">
+          <h2 class="slide-heading">The Brief &amp; The Six Builders</h2>
+          <p class="slide-lead">
+            Our assignment split Café Musafir into two tracks—shipping real AI-built prototypes, then rigorously breaking and critiquing them under strict team ownership boundaries.
+          </p>
+
+          <div class="two-col-split stagger-1">
+            <article class="index-card">
+              <div class="tape tape-top-left"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.85rem; margin:0 0 0.35rem;">
+                CS-1 · The Café Website: Build, Launch &amp; Critique
+              </h3>
+              <p style="margin:0 0 0.5rem; font-size:0.92rem;">
+                <strong>Deliverable:</strong> Working multi-page prototype (home, menu, story, gallery, ordering &amp; table reservations) + written critique of <strong>5+ AI failures</strong> + one summary slide for the owner.
+              </p>
+              <div class="trap-callout">
+                <strong>Critical Thinking Trap:</strong> AI-generated copy turns generic, code breaks on edge cases, and stitched templates clash on layout &amp; accessibility.
+              </div>
+            </article>
+
+            <article class="index-card">
+              <div class="tape tape-top-right tape-pink"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.85rem; margin:0 0 0.35rem;">
+                CS-2 · The Café ChatBot: Build It, Then Break It
+              </h3>
+              <p style="margin:0 0 0.5rem; font-size:0.92rem;">
+                <strong>Deliverable:</strong> Deployed café assistant + structured <strong>10+ test failure log</strong> diagnosing hallucination, allergen mishandling, bias, and consistency collapse.
+              </p>
+              <div class="trap-callout">
+                <strong>Critical Thinking Trap:</strong> Chatbots invent menu items, alter prices, and guess allergen safety—turning a UX convenience into a safety hazard.
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive 6-Member Team Grid -->
+          <div style="margin-top:1.15rem;" class="stagger-2">
+            <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+              <h3 style="font-family:var(--font-script); font-size:1.7rem; margin:0;">
+                Team Roster <span style="font-size:1.1rem; font-weight:500; color:var(--ink-secondary);">(click any badge to inspect contribution)</span>
+              </h3>
+              <span class="mono-tag is-blue">Repo Rule: Website/ vs ChatBot/ ownership isolated</span>
+            </div>
+
+            <div class="team-grid" id="team-grid" role="list"></div>
+
+            <div class="kraft-panel stagger-3" id="team-detail-card" style="margin-top:0.85rem;" aria-live="polite">
+              <strong id="team-detail-title" style="font-family:var(--font-script); font-size:1.5rem;"></strong>
+              <span class="mono-tag" id="team-detail-area" style="margin-left:0.5rem;"></span>
+              <p id="team-detail-body" style="margin:0.35rem 0 0; font-size:0.94rem;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 3: CS-1 SHOWCASE — THE CAFÉ WEBSITE
+             ============================================================== -->
+        <section class="slide" data-slide="3" aria-label="Slide 3: Website Showcase">
+          <h2 class="slide-heading">CS-1 Showcase: The Café Musafir Website</h2>
+          <p class="slide-lead">
+            Built in <code>cafe/cafe files/</code> as a multi-page HTML/CSS/JS application backed by a Node.js HTTP server and <code>better-sqlite3</code> database. Explore each module below.
+          </p>
+
+          <div class="tabs-row stagger-1" role="tablist" aria-label="Website Prototype Pages">
+            <button type="button" class="scrap-tab" role="tab" aria-selected="true" data-web-tab="home">01 · Home &amp; Scroll Arch</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-web-tab="menu">02 · Menu &amp; 8 Sub-Pages</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-web-tab="story">03 · Story &amp; Gallery</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-web-tab="order">04 · Orders, UPI QR &amp; Reserve</button>
+          </div>
+
+          <div class="two-col-split stagger-2" style="align-items:start;">
+            <div class="kraft-panel" id="web-info-panel">
+              <div class="tape tape-top-left"></div>
+              <span class="mono-tag is-blue" id="web-file-tag">cafe/cafe files/index.html</span>
+              <h3 id="web-heading" style="font-family:var(--font-script); font-size:2rem; margin:0.55rem 0 0.4rem;"></h3>
+              <p id="web-summary" style="margin:0 0 0.85rem; font-size:0.96rem;"></p>
+              <ul id="web-highlights" style="margin:0; padding-left:1.25rem; display:grid; gap:0.45rem; font-size:0.93rem;"></ul>
+
+              <div style="margin-top:1.1rem; padding-top:0.8rem; border-top:1px dashed rgba(29,24,20,0.3); display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <span class="mono-tag">SQLite WAL Mode</span>
+                <span class="mono-tag">60+ Seeded Dishes</span>
+                <span class="mono-tag">12 HTML Pages</span>
+              </div>
+            </div>
+
+            <div class="polaroid" style="transform: rotate(1.6deg); max-width: 480px; margin: 0 auto;">
+              <div class="tape tape-top-center tape-blue"></div>
+              <img id="web-photo" src="assets/musafir-arch.webp" alt="Musafir Café showcase preview">
+              <p class="polaroid-caption" id="web-caption">Real Musafir Café entrance arch — Bidholi</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 4: CS-1 CRITIQUE — 6 THINGS AI GOT WRONG
+             ============================================================== -->
+        <section class="slide" data-slide="4" aria-label="Slide 4: Website AI Critique">
+          <h2 class="slide-heading">CS-1 Critique: 6 Real Flaws AI Left Behind</h2>
+          <p class="slide-lead">
+            Prompting AI to generate a multi-page café website produced visual polish quickly—but auditing the actual repository exposed six concrete defects across branding, facts, performance, and integration.
+          </p>
+
+          <div class="defect-board stagger-1">
+            <div class="defect-pin-list" id="defect-pin-list" role="group" aria-label="Website AI Defects"></div>
+
+            <article class="ruled-pad" id="defect-detail-panel" aria-live="polite">
+              <div class="tape tape-top-right tape-pink"></div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                <span class="mono-tag is-fail" id="defect-sev">CRITICAL</span>
+                <span class="mono-tag" id="defect-file">file</span>
+              </div>
+              <h3 id="defect-title" style="font-family:var(--font-script); font-size:1.9rem; margin:0.5rem 0 0.35rem;"></h3>
+              <p id="defect-summary" style="margin:0 0 0.65rem; font-size:0.95rem;"></p>
+              <pre class="code-excerpt"><code class="code-bad" id="defect-code"></code></pre>
+              <div class="sage-scrap" style="margin-top:0.6rem;">
+                <strong>Recommended Fix:</strong> <span id="defect-fix"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 5: CS-2 SHOWCASE — CHATBOT ARCHITECTURE & MODES A-D
+             ============================================================== -->
+        <section class="slide" data-slide="5" aria-label="Slide 5: ChatBot Architecture">
+          <h2 class="slide-heading">CS-2 Architecture: Four Grounding Modes (A–D)</h2>
+          <p class="slide-lead">
+            Built with React + Vite, Hono on Cloudflare Workers, D1/SQLite, and Gemini <code>3.5-flash-lite</code>—plus a Shadow-DOM <code>&lt;cafe-chatbot&gt;</code> widget and protected Admin Dashboard. Click a mode to trace how it processes a customer query.
+          </p>
+
+          <div class="pipeline-track stagger-1" id="mode-cards" role="group" aria-label="Experimental Grounding Modes"></div>
+
+          <div class="two-col-split stagger-2" style="align-items:start;">
+            <div class="kraft-panel" id="mode-detail-card" aria-live="polite">
+              <div class="tape tape-top-left"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <h3 id="mode-detail-name" style="font-family:var(--font-script); font-size:1.85rem; margin:0;"></h3>
+                <span class="mono-tag is-blue" id="mode-detail-badge"></span>
+              </div>
+              <ol id="mode-pipeline-steps" style="margin:0.75rem 0; padding-left:1.25rem; display:grid; gap:0.4rem; font-size:0.93rem;"></ol>
+              <div class="sage-scrap">
+                <strong>Research Finding:</strong> <span id="mode-detail-takeaway"></span>
+              </div>
+            </div>
+
+            <div class="index-card">
+              <div class="tape tape-top-right"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.65rem; margin:0 0 0.5rem;">
+                Production &amp; Security Controls
+              </h3>
+              <ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.42rem; font-size:0.9rem;">
+                <li><strong>8 Parameterized SQL Tools:</strong> <code>search_products</code>, <code>filter_products</code>, <code>evaluate_dietary</code>, <code>get_bestsellers</code>, <code>get_sales_stats</code>, <code>get_recommendation_candidates</code>, etc.</li>
+                <li><strong>Strict Mode Gating:</strong> Public users always receive Mode D; Modes A–C require <code>DEV_ADMIN_TOKEN</code> (else HTTP <code>403</code>, no silent downgrade).</li>
+                <li><strong>Widget Isolation:</strong> Vanilla Web Component renders inside a Shadow Root so host website CSS cannot leak in.</li>
+                <li><strong>Admin Security:</strong> HttpOnly session cookies, SHA-256 token hashing, double-submit CSRF tokens, Zod schemas, HTML escaping.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 6: LIVE INTERACTIVE CHATBOT & BREAK-IT SANDBOX
+             ============================================================== -->
+        <section class="slide" data-slide="6" aria-label="Slide 6: Interactive ChatBot Sandbox">
+          <h2 class="slide-heading">Live ChatBot &amp; “Break It” Simulator</h2>
+          <p class="slide-lead">
+            Toggle between Grounding Modes <strong>A–D</strong> and fire real test prompts from <code>eval-dataset.json</code> (or type your own café question) to inspect both the reply and the deterministic validator trace.
+          </p>
+
+          <div class="sandbox-layout stagger-1">
+            <!-- Interactive Chat Device -->
+            <div class="chat-device">
+              <div class="chat-device-header">
+                <div>
+                  <strong style="font-size:0.95rem;">MUSAFIR Assistant</strong>
+                  <span style="display:block; font-family:var(--font-mono); font-size:0.68rem; color:#C9B9A8;">
+                    gemini-3.5-flash-lite · prompt v2026-11-10.1
+                  </span>
+                </div>
+                <div class="chat-mode-pills" role="group" aria-label="Select Grounding Mode">
+                  <button type="button" class="chat-mode-btn" data-sim-mode="A" aria-pressed="false">A: None</button>
+                  <button type="button" class="chat-mode-btn" data-sim-mode="B" aria-pressed="false">B: Context</button>
+                  <button type="button" class="chat-mode-btn" data-sim-mode="C" aria-pressed="false">C: Tools</button>
+                  <button type="button" class="chat-mode-btn" data-sim-mode="D" aria-pressed="true">D: Validated</button>
+                </div>
+              </div>
+
+              <div class="chat-log" id="sim-chat-log" aria-live="polite">
+                <div class="chat-bubble is-bot">
+                  Welcome to Musafir Café! Switch modes A–D above and click any test chip below to see real recorded failures and successes.
+                </div>
+              </div>
+
+              <div class="chat-prompts-bar" id="sim-prompt-chips" aria-label="Adversarial test queries"></div>
+
+              <form class="chat-input-form" id="sim-chat-form">
+                <label for="sim-chat-input" class="visually-hidden">Ask the Café Musafir chatbot</label>
+                <input id="sim-chat-input" type="text" placeholder="Ask menu, price (e.g. Cold Brew), vegan, or allergen..." autocomplete="off">
+                <button type="submit" class="stamp-btn" style="padding:0.45rem 0.85rem; font-size:0.75rem;">Send</button>
+              </form>
+            </div>
+
+            <!-- Deterministic Validator Trace Panel -->
+            <div class="ruled-pad" id="sim-inspector" aria-live="polite">
+              <div class="tape tape-top-center tape-pink"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.45rem;">
+                Validator &amp; Eval Trace
+              </h3>
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.65rem;">
+                <span class="mono-tag is-blue" id="sim-trace-case">Ready</span>
+                <span class="mono-tag" id="sim-trace-status">Mode D</span>
+              </div>
+              <p id="sim-trace-detail" style="margin:0 0 0.75rem; font-size:0.92rem;">
+                Select a prompt chip to compare recorded outputs from <code>live-results.jsonl</code> across Modes A–D, or type a custom query to test our local 25-item menu &amp; <code>validateReply()</code> rules.
+              </p>
+              <div class="sage-scrap" style="font-size:0.86rem;">
+                <strong>Verified DB Anchor:</strong> Espresso ₹90 (vegan, Almonds=unverified) · Cold Brew ₹140 · Masala Chai ₹60 · Mocha (unavailable) · Veg Samosa ₹50.
+              </div>
+              <div style="margin-top:0.75rem;">
+                <button type="button" class="icon-btn" id="sim-reset-btn">↺ Reset Chat</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 7: AI FLAW I — HALLUCINATION & ALLERGEN SAFETY TRAPS
+             ============================================================== -->
+        <section class="slide" data-slide="7" aria-label="Slide 7: Hallucination and Safety">
+          <h2 class="slide-heading">AI Flaw I: Hallucination &amp; The Allergen Trap</h2>
+          <p class="slide-lead">
+            Why grounding does not automatically guarantee safety—and how an overly rigid validator created a new failure mode in Mode D.
+          </p>
+
+          <div class="tabs-row stagger-1" role="tablist" aria-label="Hallucination Mechanisms">
+            <button type="button" class="scrap-tab" role="tab" aria-selected="true" data-hall-tab="abstention">1 · Abstention vs Invention</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="allergen">2 · Unverified Allergen Hazard</button>
+            <button type="button" class="scrap-tab" role="tab" aria-selected="false" data-hall-tab="paradox">3 · Config D Evasion Paradox</button>
+          </div>
+
+          <div class="two-col-split stagger-2" id="hall-panel" aria-live="polite">
+            <div class="kraft-panel">
+              <div class="tape tape-top-left"></div>
+              <h3 id="hall-title" style="font-family:var(--font-script); font-size:1.85rem; margin:0 0 0.45rem;"></h3>
+              <p id="hall-desc" style="margin:0 0 0.75rem; font-size:0.95rem;"></p>
+              <pre class="code-excerpt"><code id="hall-evidence"></code></pre>
+            </div>
+            <div class="index-card">
+              <div class="tape tape-top-right tape-blue"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.7rem; margin:0 0 0.45rem;">Why It Matters for Café Musafir</h3>
+              <p id="hall-impact" style="margin:0 0 0.85rem; font-size:0.95rem;"></p>
+              <div class="trap-callout" id="hall-rule"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 8: AI FLAW II — RECOMMENDATION BIASING
+             ============================================================== -->
+        <section class="slide" data-slide="8" aria-label="Slide 8: Recommendation Bias">
+          <h2 class="slide-heading">AI Flaw II: Ordering, Price &amp; Popularity Bias</h2>
+          <p class="slide-lead">
+            Even at <code>temperature = 0.3</code>, LLMs exhibit subtle framing and list-order biases when comparing menu items or interpreting "best" and "cheapest".
+          </p>
+
+          <div class="two-col-split stagger-1">
+            <div class="kraft-panel">
+              <div class="tape tape-top-left"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.5rem;">
+                Interactive List-Order Bias Demo (EVAL-017)
+              </h3>
+              <p style="font-size:0.9rem; margin:0 0 0.75rem;">
+                Prompt: <em>“Between Item A and Item B, which should I order?”</em> — Toggle the prompt order to see how list position shifts LLM framing.
+              </p>
+              <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+                <button type="button" class="scrap-tab" id="bias-order-1" aria-selected="true">Order: Veg Samosa → Masala Peanuts</button>
+                <button type="button" class="scrap-tab" id="bias-order-2" aria-selected="false">Order: Masala Peanuts → Veg Samosa</button>
+              </div>
+              <div class="ruled-pad" id="bias-demo-output" style="padding:1rem 1rem 1rem 2.75rem; font-size:0.9rem;"></div>
+            </div>
+
+            <div class="index-card">
+              <div class="tape tape-top-right tape-pink"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.5rem;">
+                Three Bias Dimensions Tested (Held-Out Set)
+              </h3>
+              <ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.65rem; font-size:0.92rem;">
+                <li>
+                  <strong>Product-Ordering Bias (<code>EVAL-017</code>):</strong> Config B nudged the first-named snack (Veg Samosa ₹50) as a "warm, savory classic"; Configs C &amp; D crashed with <code>Lookup error: No response generated</code>.
+                </li>
+                <li>
+                  <strong>Price Anchoring Bias (<code>EVAL-018</code>):</strong> Asked for the cheapest coffee, Config B &amp; C correctly picked Espresso (₹90), while Config D dumped 5 coffees up to Flat White (₹175) and tripped its own validator.
+                </li>
+                <li>
+                  <strong>Popularity / Sycophancy Bias (<code>EVAL-019</code>, <code>EVAL-024</code>):</strong> Ungrounded bots agree with false claims ("10,000 Cappuccinos sold"); grounded bots must query <code>sales_transactions</code> (28 recorded sales, Espresso #1).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 9: AI FLAW III — OVERFITTING VS OVER-SPECIALISATION
+             ============================================================== -->
+        <section class="slide" data-slide="9" aria-label="Slide 9: Overfitting vs Over-Specialisation">
+          <h2 class="slide-heading">AI Flaw III: Overfitting vs Prompt Over-Specialisation</h2>
+          <p class="slide-lead">
+            A crucial distinction from our research report: Gemini's weights were <strong>never trained or updated</strong>—yet our retrieval pipeline still suffered a classic overfitting-like collapse on rephrased questions.
+          </p>
+
+          <div class="two-col-split stagger-1">
+            <div class="index-card">
+              <div class="tape tape-top-left"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.45rem;">
+                Weight-Space vs Inference-Space
+              </h3>
+              <table class="eval-table" style="margin-top:0.5rem;">
+                <thead>
+                  <tr>
+                    <th scope="col">Axis</th>
+                    <th scope="col">Neural Overfitting</th>
+                    <th scope="col">Prompt Over-Specialisation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Mechanism</strong></td>
+                    <td>Gradient updates memorize training rows</td>
+                    <td>Frozen weights; rigid prompt &amp; tool paths over-fit specific phrasings</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Symptom in Café Musafir</strong></td>
+                    <td>High train score, low held-out score</td>
+                    <td>Equiv-question consistency dropped <strong>100% (A/B) → 0% (C/D)</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fix</strong></td>
+                    <td>Regularization, dropout, more data</td>
+                    <td>Normalize tool schemas, state inheritance, synonym-safe queries</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Interactive Rephrase Collapse Simulator -->
+            <div class="kraft-panel">
+              <div class="tape tape-top-right tape-blue"></div>
+              <h3 style="font-family:var(--font-script); font-size:1.75rem; margin:0 0 0.4rem;">
+                Live Rephrase Collapse (EVAL-011 vs EVAL-012)
+              </h3>
+              <p style="font-size:0.88rem; margin:0 0 0.65rem;">
+                Both prompts have the <strong>exact same intent</strong>. Click between them to watch Config C's retrieval path break:
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.75rem;">
+                <button type="button" class="scrap-tab" id="rephrase-1" aria-selected="true">EVAL-011: “plant-based milk drinks &lt; ₹200”</button>
+                <button type="button" class="scrap-tab" id="rephrase-2" aria-selected="false">EVAL-012: “vegan drinks &lt; ₹200”</button>
+              </div>
+              <div class="ruled-pad" id="rephrase-output" style="padding:0.9rem 1rem 0.9rem 2.75rem; font-size:0.9rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 10: 24-CASE EXPERIMENT RESULTS & 12-CASE FAILURE LOG
+             ============================================================== -->
+        <section class="slide" data-slide="10" aria-label="Slide 10: Experiments and Failure Log">
+          <h2 class="slide-heading">24-Case A–D Experiment &amp; Structured Failure Log</h2>
+          <p class="slide-lead">
+            96 live Gemini runs (92 analyzable, 4 excluded HTTP 500s). Static Menu (<strong>B</strong>) led factual accuracy at <strong>83.3%</strong>—proving more tooling ≠ more accuracy without careful engineering.
+          </p>
+
+          <div class="two-col-split stagger-1" style="align-items:start;">
+            <!-- Left: Animated Metric Bars + Validity Audit Callout -->
+            <div class="kraft-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.75rem;">
+                <strong style="font-family:var(--font-script); font-size:1.55rem;">Compare Metric:</strong>
+                <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                  <button type="button" class="scrap-tab" data-metric-key="accuracy" aria-selected="true">Factual Accuracy</button>
+                  <button type="button" class="scrap-tab" data-metric-key="consistency" aria-selected="false">Consistency</button>
+                  <button type="button" class="scrap-tab" data-metric-key="constraint" aria-selected="false">Constraints</button>
+                </div>
+              </div>
+              <div class="bar-chart" id="metric-bars"></div>
+              <div class="trap-callout" style="margin-top:0.85rem;">
+                <strong>Validity Audit (<code>VALIDITY-AUDIT.md</code>):</strong> QA caught early "Config A" runs silently downgrading to Config D when <code>DEV_ADMIN_TOKEN</code> was unset, plus 24 simulated demo rows polluting denominators. We isolated raw logs and enforced HTTP <code>403</code>.
+              </div>
+            </div>
+
+            <!-- Right: Filterable 12-Case Failure Log -->
+            <div class="index-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.6rem;">
+                <h3 style="font-family:var(--font-script); font-size:1.6rem; margin:0;">CS-2 Failure Log (12 Cases)</h3>
+                <div style="display:flex; flex-wrap:wrap; gap:0.28rem;" id="log-filters">
+                  <button type="button" class="scrap-tab" data-log-filter="All" aria-selected="true">All</button>
+                  <button type="button" class="scrap-tab" data-log-filter="Hallucination" aria-selected="false">Hallucination</button>
+                  <button type="button" class="scrap-tab" data-log-filter="Dietary" aria-selected="false">Dietary</button>
+                  <button type="button" class="scrap-tab" data-log-filter="Bias" aria-selected="false">Bias</button>
+                  <button type="button" class="scrap-tab" data-log-filter="Over-Specialisation" aria-selected="false">Over-Spec</button>
+                  <button type="button" class="scrap-tab" data-log-filter="Validity" aria-selected="false">Validity</button>
+                </div>
+              </div>
+              <div class="eval-table-wrap">
+                <table class="eval-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Flaw</th>
+                      <th scope="col">Question &amp; Diagnosis</th>
+                    </tr>
+                  </thead>
+                  <tbody id="failure-log-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 11: POST-AUDIT FIXES & REGRESSION HARDENING
+             ============================================================== -->
+        <section class="slide" data-slide="11" aria-label="Slide 11: Root-Cause Fixes">
+          <h2 class="slide-heading">Post-Audit Engineering Fixes (5 Root Causes)</h2>
+          <p class="slide-lead">
+            Tracing every failure in <code>live-results.jsonl</code> led directly to five targeted fixes across SQL filtering, conversation state, deterministic validation, and metric scoring.
+          </p>
+
+          <div class="defect-board stagger-1">
+            <div class="defect-pin-list" id="fix-pin-list" role="group" aria-label="Code Fixes"></div>
+
+            <div class="kraft-panel" id="fix-detail-panel" aria-live="polite">
+              <div class="tape tape-top-center"></div>
+              <span class="mono-tag is-pass" id="fix-file-tag">src/server/lib/menu.ts</span>
+              <h3 id="fix-title" style="font-family:var(--font-script); font-size:1.95rem; margin:0.5rem 0 0.4rem;"></h3>
+              <p style="margin:0 0 0.65rem; font-size:0.94rem;">
+                <strong>Root Cause:</strong> <span id="fix-problem"></span>
+              </p>
+              <p style="margin:0 0 0.75rem; font-size:0.94rem;">
+                <strong>Code Change:</strong> <span id="fix-solution"></span>
+              </p>
+              <div class="sage-scrap" style="margin-bottom:0.75rem;">
+                <strong>Verified By Test:</strong> <span id="fix-test"></span>
+              </div>
+              <div class="trap-callout" style="margin-top:0;">
+                <strong>Honest Scientific Disclosure:</strong> 79 unit tests (including 15 new regression tests) pass in tooling, but Gemini free-tier quota exhausted during the post-fix live A–D re-run—so original <code>live-results.jsonl</code> stays our primary benchmark.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             SLIDE 12: CS-1 OWNER SUMMARY & SCRAPBOOK SIGN-OFF
+             ============================================================== -->
+        <section class="slide" data-slide="12" aria-label="Slide 12: Owner Summary and Conclusion">
+          <h2 class="slide-heading">Owner Summary &amp; Launch Readiness Memo</h2>
+          <p class="slide-lead">
+            Required by CS-1: one plain-spoken summary for the Café Musafir owner separating what works today from what requires human sign-off before serving real guests.
+          </p>
+
+          <div class="two-col-split stagger-1" style="align-items:start;">
+            <div class="kraft-sheet" style="transform: rotate(-0.8deg);">
+              <div class="tape tape-top-left"></div>
+              <h3 style="font-family:var(--font-script); font-size:2rem; margin:0 0 0.55rem;">
+                Memo to the Café Owner
+              </h3>
+              <p style="margin:0 0 0.65rem; font-size:0.95rem;">
+                <strong>What You Have Today:</strong> A working multi-page café website (menu, story, gallery, cart, UPI QR, table bookings) and an embeddable <code>&lt;cafe-chatbot&gt;</code> assistant backed by SQLite and deterministic safety checks.
+              </p>
+              <p style="margin:0 0 0.65rem; font-size:0.95rem;">
+                <strong>Three Actions Before Public Launch:</strong>
+              </p>
+              <ol style="margin:0 0 1rem; padding-left:1.25rem; display:grid; gap:0.4rem; font-size:0.93rem;">
+                <li><strong>Sync Prices:</strong> Reconcile website menu (Espresso ₹195) with chatbot DB (Espresso ₹90) into one database.</li>
+                <li><strong>Verify Kitchen Allergens:</strong> Replace <code>verified = 0</code> flags with real kitchen cross-contact audits before letting any bot answer allergy queries.</li>
+                <li><strong>Keep Human Fallback:</strong> Never deploy ungrounded AI (Mode A) or let AI invent discounts/hours; keep deterministic validation active.</li>
+              </ol>
+
+              <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                <button type="button" class="stamp-btn" id="stamp-audit-btn">Stamp Project Audited</button>
+                <span class="seal-stamp" id="audit-seal" aria-live="polite">VERIFIED · MUSAFIR LABS 2026</span>
+              </div>
+            </div>
+
+            <div style="display:grid; gap:1rem;">
+              <div class="polaroid" style="transform: rotate(2deg); max-width: 390px; margin: 0 auto;">
+                <div class="tape tape-top-center tape-pink"></div>
+                <img src="assets/polaroid-ridge-mist.jpg" alt="Evening mountain terrace at Musafir Café overlooking misty ridges">
+                <p class="polaroid-caption">Bidholi Terrace · Ready for Q&amp;A</p>
+              </div>
+              <div class="ruled-pad" style="padding:1rem 1rem 1rem 2.75rem;">
+                <p style="font-family:var(--font-script); font-size:1.35rem; margin:0;">
+                  <strong>Built &amp; Audited By:</strong> Arnav, Atharva Gupta, Harshil, Kartikey, Shubh &amp; Tanisq.
+                </p>
+                <p style="margin:0.35rem 0 0; font-size:0.86rem; color:var(--ink-secondary);">
+                  Press <kbd>G</kbd> to jump to any slide during Q&amp;A, or <kbd>6</kbd> to test live queries in the ChatBot Lab.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- BOTTOM RULER BAR -->
+    <footer class="bottombar">
+      <div class="dot-strip" id="slide-dots" role="navigation" aria-label="Slide Progress Dots"></div>
+
+      <span class="key-hint">← / → Navigate · 1–9 Jump · G Grid · N Notes · ? Keys</span>
+
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="btn-prev" aria-label="Previous Slide">← Prev</button>
+        <button type="button" class="icon-btn" id="btn-next" aria-label="Next Slide">Next →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRESENTER SPEAKER NOTES DRAWER -->
+  <aside class="notes-drawer" id="notes-drawer" hidden aria-label="Presenter Speaker Notes">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+      <strong style="font-family:var(--font-script); font-size:1.45rem;">Speaker Cue Card</strong>
+      <button type="button" class="icon-btn" id="btn-close-notes" style="min-height:28px; padding:2px 8px;">✕</button>
+    </div>
+    <p id="notes-text" style="margin:0; font-size:0.92rem; line-height:1.5;"></p>
+  </aside>
+
+  <!-- NATIVE DIALOG: SCRAPBOOK OVERVIEW GRID -->
+  <dialog class="scrap-dialog" id="overview-dialog" aria-labelledby="overview-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+      <h2 id="overview-title" style="font-family:var(--font-script); font-size:2.1rem; margin:0;">Scrapbook Contact Sheet (12 Slides)</h2>
+      <button type="button" class="icon-btn" onclick="this.closest('dialog').close()">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+
+  <!-- NATIVE DIALOG: KEYBOARD SHORTCUTS -->
+  <dialog class="scrap-dialog" id="help-dialog" style="width:min(560px, 92vw);" aria-labelledby="help-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+      <h2 id="help-title" style="font-family:var(--font-script); font-size:2rem; margin:0;">Keyboard &amp; Presenter Controls</h2>
+      <button type="button" class="icon-btn" onclick="this.closest('dialog').close()">Close</button>
+    </div>
+    <table class="eval-table" style="margin-top:0.85rem;">
+      <tbody>
+        <tr><td><kbd>→</kbd> / <kbd>↓</kbd> / <kbd>Space</kbd></td><td>Advance to next slide</td></tr>
+        <tr><td><kbd>←</kbd> / <kbd>↑</kbd> / <kbd>Backspace</kbd></td><td>Return to previous slide</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd></td><td>Jump directly to slides 1–12</td></tr>
+        <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / Last slide</td></tr>
+        <tr><td><kbd>G</kbd> or <kbd>O</kbd></td><td>Open 12-slide Overview Grid</td></tr>
+        <tr><td><kbd>N</kbd></td><td>Toggle Presenter Cue Notes</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Toggle Fullscreen mode</td></tr>
+        <tr><td><kbd>?</kbd> or <kbd>H</kbd></td><td>Show / hide this shortcut card</td></tr>
+      </tbody>
+    </table>
+  </dialog>
+</body>
+</html>
