@@ -5,9 +5,10 @@
  *
  * Safe to re-run: clears and re-seeds catalog tables inside a transaction.
  */
+import type { DatabaseSync } from "node:sqlite";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { getSqlite } from "./client";
-
-const db = getSqlite();
 
 interface SeedItem {
   name: string;
@@ -373,75 +374,107 @@ const poolsMap: Record<string, string[]> = {
     "/images/menu/bakery-177.jpg"
   ]
 };
-const slugCounters: Record<string, number> = Object.fromEntries(Object.keys(poolsMap).map((k) => [k, 0]));
+export function seedDatabase(db: DatabaseSync): { categories: number; products: number } {
+  const slugCounters: Record<string, number> = Object.fromEntries(
+    Object.keys(poolsMap).map((k) => [k, 0])
+  );
 
-db.exec("BEGIN");
-try {
-  db.exec(`
-    DELETE FROM transaction_items;
-    DELETE FROM sales_transactions;
-    DELETE FROM product_allergens;
-    DELETE FROM product_ingredients;
-    DELETE FROM products;
-    DELETE FROM categories;
-    DELETE FROM allergens;
-    DELETE FROM ingredients;
-  `);
+  db.exec("BEGIN");
+  try {
+    db.exec(`
+      DELETE FROM transaction_items;
+      DELETE FROM sales_transactions;
+      DELETE FROM product_allergens;
+      DELETE FROM product_ingredients;
+      DELETE FROM products;
+      DELETE FROM categories;
+      DELETE FROM allergens;
+      DELETE FROM ingredients;
+    `);
 
-  const insertCat = db.prepare(`
-    INSERT INTO categories (slug, name, description, icon, page, sort_order)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
+    const insertCat = db.prepare(`
+      INSERT INTO categories (slug, name, description, icon, page, sort_order)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `);
 
-  const insertProduct = db.prepare(`
-    INSERT INTO products
-      (category_id, name, description, price_cents, badge, tags, image_url, available, is_featured, dietary_classification, sort_order)
-    VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
-  `);
+    const insertProduct = db.prepare(`
+      INSERT INTO products
+        (category_id, name, description, price_cents, badge, tags, image_url, available, is_featured, dietary_classification, sort_order)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
+    `);
 
-  const catIds: Record<string, number> = {};
-  for (const c of categories) {
-    const info = insertCat.run(c.slug, c.name, c.description, c.icon, c.page, c.sort_order);
-    catIds[c.slug] = Number(info.lastInsertRowid);
-  }
-
-  let count = 0;
-  for (const [slug, items] of Object.entries(catalog)) {
-    const categoryId = catIds[slug];
-    for (const item of items) {
-      const dietary = item.dietary ?? inferDietary(slug, item.tags);
-      const pool = poolsMap[slug] || [];
-      const imgUrl = item.image_url || (pool.length ? pool[slugCounters[slug]++ % pool.length] : "");
-      insertProduct.run(
-        categoryId,
-        item.name,
-        item.description,
-        item.priceInr * 100,
-        item.badge ?? "",
-        item.tags,
-        imgUrl,
-        item.is_featured ?? 0,
-        dietary,
-        item.sort_order
-      );
-      count++;
+    const catIds: Record<string, number> = {};
+    for (const c of categories) {
+      const info = insertCat.run(c.slug, c.name, c.description, c.icon, c.page, c.sort_order);
+      catIds[c.slug] = Number(info.lastInsertRowid);
     }
-  }
 
-  const insertIng = db.prepare("INSERT INTO ingredients (name) VALUES (?)");
-  for (const name of baseIngredients) {
-    insertIng.run(name);
-  }
+    let count = 0;
+    for (const [slug, items] of Object.entries(catalog)) {
+      const categoryId = catIds[slug];
+      for (const item of items) {
+        const dietary = item.dietary ?? inferDietary(slug, item.tags);
+        const pool = poolsMap[slug] || [];
+        const imgUrl = item.image_url || (pool.length ? pool[slugCounters[slug]++ % pool.length] : "");
+        insertProduct.run(
+          categoryId,
+          item.name,
+          item.description,
+          item.priceInr * 100,
+          item.badge ?? "",
+          item.tags,
+          imgUrl,
+          item.is_featured ?? 0,
+          dietary,
+          item.sort_order
+        );
+        count++;
+      }
+    }
 
-  const insertAllergen = db.prepare("INSERT INTO allergens (name) VALUES (?)");
-  for (const name of baseAllergens) {
-    insertAllergen.run(name);
-  }
+    const insertIng = db.prepare("INSERT INTO ingredients (name) VALUES (?)");
+    for (const name of baseIngredients) {
+      insertIng.run(name);
+    }
 
-  db.exec("COMMIT");
-  console.log(`Seeded ${categories.length} categories and ${count} real Musafir Café menu items into musafir_cafe.db.`);
-} catch (err) {
-  db.exec("ROLLBACK");
-  console.error("Failed to seed database:", err);
-  process.exit(1);
+    const insertAllergen = db.prepare("INSERT INTO allergens (name) VALUES (?)");
+    for (const name of baseAllergens) {
+      insertAllergen.run(name);
+    }
+
+    db.exec("COMMIT");
+    return { categories: categories.length, products: count };
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+}
+
+/**
+ * Populate the database with the real Musafir Café menu only if it is empty
+ * (e.g., fresh Render ephemeral/persistent disk on first startup).
+ */
+export function ensureDatabasePopulated(db: DatabaseSync): boolean {
+  const row = db.prepare("SELECT COUNT(*) AS cnt FROM products").get() as { cnt?: number } | undefined;
+  if (row && Number(row.cnt) > 0) {
+    return false;
+  }
+  const { categories: catCount, products: prodCount } = seedDatabase(db);
+  console.log(`[musafir] db: Auto-seeded ${catCount} categories and ${prodCount} menu items.`);
+  return true;
+}
+
+const isDirectRun =
+  Boolean(process.argv[1]) &&
+  resolve(process.argv[1]!) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  try {
+    const db = getSqlite();
+    const { categories: catCount, products: prodCount } = seedDatabase(db);
+    console.log(`Seeded ${catCount} categories and ${prodCount} real Musafir Café menu items into musafir_cafe.db.`);
+  } catch (err) {
+    console.error("Failed to seed database:", err);
+    process.exit(1);
+  }
 }

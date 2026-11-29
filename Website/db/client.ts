@@ -1,6 +1,6 @@
 import type { DatabaseSync as DatabaseSyncType, SQLInputValue } from "node:sqlite";
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { DatabaseLike, Prepared } from "../src/shared/types";
@@ -27,6 +27,10 @@ export function getSqlite(dbPath?: string): DatabaseSyncType {
 
   if (singletonDb && !dbPath) {
     return singletonDb;
+  }
+
+  if (target !== ":memory:") {
+    mkdirSync(dirname(target), { recursive: true });
   }
 
   const db = new DatabaseSync(target);

@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: musafir-cafe
+    runtime: node
+    rootDir: Website
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      # Optional: if upgrading to a paid Render plan with a Persistent Disk mounted at /var/data,
+      # uncomment DB_PATH and the disk block below so menu edits, orders, and reservations persist.
+      # - key: DB_PATH
+      #   value: /var/data/musafir_cafe.db
+    # disk:
+    #   name: musafir-sqlite
+    #   mountPath: /var/data
+    #   sizeGB: 1

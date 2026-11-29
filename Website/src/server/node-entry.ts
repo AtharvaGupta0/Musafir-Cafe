@@ -1,11 +1,15 @@
 import "dotenv/config";
 import { serve } from "@hono/node-server";
+import { getSqlite } from "../../db/client";
+import { ensureDatabasePopulated } from "../../db/seed";
 import { createUnifiedApp } from "./app";
 
 const port = Number(process.env.PORT ?? 3000);
-const host = process.env.HOST ?? "127.0.0.1";
+const host = process.env.HOST ?? (process.env.RENDER ? "0.0.0.0" : "127.0.0.1");
 
-const app = createUnifiedApp();
+const sqlite = getSqlite();
+ensureDatabasePopulated(sqlite);
+const app = createUnifiedApp(sqlite);
 
 serve(
   {

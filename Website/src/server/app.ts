@@ -155,6 +155,21 @@ function requireCsrf(c: any): void {
   }
 }
 
+function isHttpsRequest(c: any): boolean {
+  const forwardedProto = c.req.header("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+  return c.req.url.startsWith("https://") || forwardedProto === "https";
+}
+
+function getRequestOrigin(c: any): string {
+  const url = new URL(c.req.url);
+  const proto = isHttpsRequest(c) ? "https" : url.protocol.replace(/:$/, "");
+  const host =
+    c.req.header("x-forwarded-host")?.split(",")[0]?.trim() ||
+    c.req.header("host")?.trim() ||
+    url.host;
+  return `${proto}://${host}`;
+}
+
 export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: AppEnvConfig) {
   const sqlite = sqliteOverride ?? getSqlite();
   const db = wrapSqlite(sqlite);
@@ -190,7 +205,7 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
   app.use("*", async (c, next) => {
     const origin = c.req.header("Origin");
     if (!origin) return next();
-    const requestOrigin = new URL(c.req.url).origin;
+    const requestOrigin = getRequestOrigin(c);
     if (origin === requestOrigin || allowedOrigins.includes(origin)) {
       return cors({
         origin,
@@ -562,7 +577,7 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
     clearLoginFailures(ip);
     const ttlMs = 3600_000;
     const { sessionId, csrfToken } = createSession(expectedToken, ttlMs);
-    const isHttps = c.req.url.startsWith("https://");
+    const isHttps = isHttpsRequest(c);
 
     c.header("Set-Cookie", adminSessionCookie(sessionId, isHttps), { append: true });
     c.header("Set-Cookie", csrfTokenCookie(csrfToken, isHttps), { append: true });
@@ -573,7 +588,7 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
     const { sessionId } = requireAdmin(c);
     requireCsrf(c);
     destroySession(sessionId);
-    const isHttps = c.req.url.startsWith("https://");
+    const isHttps = isHttpsRequest(c);
     c.header("Set-Cookie", clearAdminSessionCookie(isHttps), { append: true });
     c.header("Set-Cookie", clearCsrfTokenCookie(isHttps), { append: true });
     return c.json({ ok: true });

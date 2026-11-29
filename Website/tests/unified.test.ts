@@ -8,6 +8,7 @@ import { createProvider } from "../src/server/inference/adapter";
 import { validateReply } from "../src/server/lib/validation";
 import { inheritIntoArgs, createConversationState } from "../src/server/lib/state";
 import { wrapSqlite } from "../db/client";
+import { ensureDatabasePopulated } from "../db/seed";
 
 const require = createRequire(import.meta.url);
 const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
@@ -299,5 +300,37 @@ describe("Musafir Café Unified App — Security & Integration", () => {
   it("uses same-origin apiBase in widget source instead of hardcoded localhost:8787 fallback", () => {
     const widgetSrc = readFileSync(resolve(__dirname, "../src/client/widget/widget.ts"), "utf8");
     expect(widgetSrc).not.toContain("localhost:8787");
+  });
+
+  it("auto-seeds an empty SQLite database idempotently for Render cold starts", () => {
+    const freshDb = new DatabaseSync(":memory:");
+    freshDb.exec("PRAGMA foreign_keys = ON;");
+    freshDb.exec(readFileSync(resolve(__dirname, "../db/schema.sql"), "utf8"));
+
+    expect(ensureDatabasePopulated(freshDb)).toBe(true);
+    const firstCount = freshDb.prepare("SELECT COUNT(*) AS cnt FROM products").get() as { cnt: number };
+    expect(firstCount.cnt).toBe(90);
+
+    // Calling again does not wipe or duplicate existing rows
+    expect(ensureDatabasePopulated(freshDb)).toBe(false);
+    const secondCount = freshDb.prepare("SELECT COUNT(*) AS cnt FROM products").get() as { cnt: number };
+    expect(secondCount.cnt).toBe(90);
+  });
+
+  it("honors X-Forwarded-Proto=https behind Render proxy for Secure cookies and CORS", async () => {
+    const loginRes = await app.request("http://musafir-cafe.onrender.com/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Forwarded-Proto": "https",
+        "X-Forwarded-Host": "musafir-cafe.onrender.com",
+        Origin: "https://musafir-cafe.onrender.com",
+      },
+      body: JSON.stringify({ token: ADMIN_TOKEN }),
+    });
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.headers.get("Access-Control-Allow-Origin")).toBe("https://musafir-cafe.onrender.com");
+    const setCookies = loginRes.headers.getSetCookie?.() ?? [];
+    expect(setCookies.some((c) => c.includes("; Secure"))).toBe(true);
   });
 });

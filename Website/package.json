@@ -5,6 +5,9 @@
   "description": "Musafir Café — Unified Website, AI Chatbot, Admin Portal, and SQLite Database",
   "license": "UNLICENSED",
   "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "up": "node scripts/run.mjs",
     "dev": "tsx watch src/server/node-entry.ts",
@@ -23,6 +26,7 @@
     "hono": "^4.6.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -33,7 +37,6 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.17",
-    "tsx": "^4.19.2",
     "typescript": "~5.6.3",
     "vite": "^5.4.11",
     "vitest": "^2.1.6"
