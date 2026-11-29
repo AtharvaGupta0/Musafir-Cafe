@@ -269,8 +269,11 @@ function toolResultToText(result: ToolResult): string {
     return `${p.name}: dietary suitability is "${result.evaluation.status}". ${result.evaluation.reason}`;
   }
   if (result.kind === "bestsellers") {
+    if (result.items.length === 0) {
+      return "No sales transactions recorded yet. You may call filter_products to recommend featured menu items instead.";
+    }
     return result.items
-      .map((i) => `- ${i.product.name}: ${i.units_sold} units sold (₹${formatPrice(i.product.price_cents)} each).`)
+      .map((i) => `- ${i.product.name}: ${i.units_sold} units sold (${formatPrice(i.product.price_cents)} each).`)
       .join("\n");
   }
   if (result.kind === "sales_stats") {
@@ -342,7 +345,12 @@ export async function runConversation(
   let response = await deps.provider.generate(messages);
   let parsed = parseModelResponse(response.text);
 
-  if (parsed.type === "tool" && mode !== "none" && mode !== "menu_context") {
+  const MAX_TOOL_STEPS = 2;
+  for (let step = 0; step < MAX_TOOL_STEPS; step += 1) {
+    if (parsed.type !== "tool" || mode === "none" || mode === "menu_context") {
+      break;
+    }
+
     // Explicitly cleared constraints (null values) take effect before inheritance.
     for (const [field, value] of Object.entries(parsed.args || {})) {
       if (value === null) {
@@ -369,12 +377,21 @@ export async function runConversation(
       }
     } else if (toolResult.kind === "product" && toolResult.product) {
       if (!products.some((e) => e.id === toolResult.product!.id)) products.push(toolResult.product);
+    } else if (toolResult.kind === "bestsellers") {
+      for (const item of toolResult.items) {
+        if (!products.some((e) => e.id === item.product.id)) products.push(item.product);
+      }
     }
+
+    const isLastToolStep = step === MAX_TOOL_STEPS - 1;
+    const followUpInstruction = isLastToolStep
+      ? `Do not call any more tools. Now produce your final reply as JSON: { "type": "final", "text": "..." }.`
+      : `Now produce your final reply as JSON: { "type": "final", "text": "..." } (or call one more database tool if needed).`;
 
     messages.push({ role: "assistant" as const, content: response.text });
     messages.push({
       role: "user" as const,
-      content: `TOOL RESULT (server-validated, do not contradict): ${toolResultToText(toolResult)}\n\nNow produce your final reply as JSON: { "type": "final", "text": "..." }.`,
+      content: `TOOL RESULT (server-validated, do not contradict): ${toolResultToText(toolResult)}\n\n${followUpInstruction}`,
     });
     response = await deps.provider.generate(messages);
     parsed = parseModelResponse(response.text);

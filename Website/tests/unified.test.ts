@@ -1,9 +1,13 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createUnifiedApp } from "../src/server/app";
+import { createProvider } from "../src/server/inference/adapter";
+import { validateReply } from "../src/server/lib/validation";
+import { inheritIntoArgs, createConversationState } from "../src/server/lib/state";
+import { wrapSqlite } from "../db/client";
 
 const require = createRequire(import.meta.url);
 const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
@@ -187,5 +191,113 @@ describe("Musafir Café Unified App — Security & Integration", () => {
       .prepare("SELECT COUNT(*) AS cnt FROM products WHERE name IN ('Veg Samosa', 'Paneer Tikka Wrap', 'Aloo Tikki Burger')")
       .get() as { cnt: number };
     expect(demoRow.cnt).toBe(0);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("normalizes Gemini native functionCall parts (e.g. tools:filter_products) instead of crashing", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                role: "model",
+                parts: [
+                  {
+                    functionCall: {
+                      name: "tools:filter_products",
+                      args: { max_price_cents: 20000, limit: 5 },
+                    },
+                  },
+                ],
+              },
+              finishReason: "STOP",
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      )
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const provider = createProvider({
+      provider: "gemini",
+      model: "gemini-3.5-flash-lite",
+      apiKey: "fake-key-for-test",
+      timeoutMs: 5000,
+    });
+    const out = await provider.generate([
+      { role: "system", content: 'Output { "type": "final", "text": "..." }' },
+      { role: "user", content: "Something under ₹200" },
+    ]);
+    const parsed = JSON.parse(out.text);
+    expect(parsed).toEqual({
+      type: "tool",
+      name: "filter_products",
+      args: { max_price_cents: 20000, limit: 5 },
+    });
+    const sentBody = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(sentBody.generationConfig.responseMimeType).toBe("application/json");
+  });
+
+  it("allows echoing customer price ceiling in validateReply while catching wrong product prices", async () => {
+    const db = wrapSqlite(createTestDb());
+    const products = [
+      {
+        id: 1,
+        category_id: 1,
+        category: "Coffee & Drinks",
+        name: "Atelier Signature Cortado",
+        description: "Double ristretto, oat milk",
+        price_cents: 29500,
+        price_inr: "₹295.00",
+        badge: "",
+        tags: "",
+        image_url: "",
+        available: true,
+        is_featured: true,
+        dietary_classification: "dairy_free",
+        sort_order: 1,
+        ingredients: [],
+        allergens: [],
+      },
+    ];
+
+    const validCeiling = await validateReply({
+      reply: "Here are options under ₹300: Atelier Signature Cortado (₹295.00).",
+      products,
+      db,
+      constraints: { maxPriceCents: 30000 },
+    });
+    expect(validCeiling.valid).toBe(true);
+
+    const wrongPrice = await validateReply({
+      reply: "Atelier Signature Cortado costs ₹120.00.",
+      products,
+      db,
+      constraints: { maxPriceCents: 30000 },
+    });
+    expect(wrongPrice.valid).toBe(false);
+  });
+
+  it("inherits conversation constraints inside recommendation constraints object", () => {
+    const state = {
+      ...createConversationState(),
+      category: "coffee",
+      maxPriceCents: 30000,
+    };
+    const merged = inheritIntoArgs(state, "get_recommendation_candidates", {
+      constraints: { allergen_exclude: [] },
+    });
+    expect((merged.constraints as Record<string, unknown>).category).toBe("coffee");
+    expect((merged.constraints as Record<string, unknown>).max_price_cents).toBe(30000);
+  });
+
+  it("uses same-origin apiBase in widget source instead of hardcoded localhost:8787 fallback", () => {
+    const widgetSrc = readFileSync(resolve(__dirname, "../src/client/widget/widget.ts"), "utf8");
+    expect(widgetSrc).not.toContain("localhost:8787");
   });
 });

@@ -80,9 +80,12 @@ export async function validateReply({
     }
   }
 
-  // 2. Price claims: every price stated must match a verified product price.
+  // 2. Price claims: every price stated must match a verified product price,
+  // unless clearly echoing the customer's active maximum price ceiling.
+  const priceRe = new RegExp(PRICE_RE.source, "g");
+  const ceilingContextRe = /\b(?:under|below|less than|up to|within|max(?:imum)?(?:\s+of)?|budget(?:\s+of)?|at most)\s*$/i;
   let priceMatch: RegExpExecArray | null;
-  while ((priceMatch = PRICE_RE.exec(reply)) !== null) {
+  while ((priceMatch = priceRe.exec(reply)) !== null) {
     const raw = priceMatch[1];
     if (!raw) continue;
     const rupees = parseFloat(raw);
@@ -90,7 +93,13 @@ export async function validateReply({
     const matchesVerified = products.some(
       (p) => p.price_cents === claimedCents
     );
-    if (!matchesVerified) {
+    const before = reply.slice(Math.max(0, priceMatch.index - 24), priceMatch.index);
+    const isEchoedCeiling =
+      constraints?.maxPriceCents != null &&
+      claimedCents === constraints.maxPriceCents &&
+      ceilingContextRe.test(before);
+
+    if (!matchesVerified && !isEchoedCeiling) {
       failures.push({
         constraint: "price",
         detail: `Price ₹${raw} does not match any verified product price.`,

@@ -77,12 +77,20 @@ function createGeminiProvider(config: InferenceConfig): InferenceProvider {
           parts: [{ text: m.content }],
         }));
 
+        const expectsJsonProtocol = Boolean(
+          system?.content.includes('"type": "final"')
+        );
+        const generationConfig: Record<string, unknown> = {
+          temperature: GENERATION_TEMPERATURE,
+          maxOutputTokens: GENERATION_MAX_OUTPUT_TOKENS,
+        };
+        if (expectsJsonProtocol) {
+          generationConfig.responseMimeType = "application/json";
+        }
+
         const body: Record<string, unknown> = {
           contents,
-          generationConfig: {
-            temperature: GENERATION_TEMPERATURE,
-            maxOutputTokens: GENERATION_MAX_OUTPUT_TOKENS,
-          },
+          generationConfig,
           safetySettings: [
             { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
             { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
@@ -124,23 +132,77 @@ function createGeminiProvider(config: InferenceConfig): InferenceProvider {
 
         const candidates = (parsed as { candidates?: unknown[] }).candidates;
         if (!Array.isArray(candidates) || candidates.length === 0) {
-          throw new Error("Gemini API returned no candidates.");
+          const blockReason = (parsed as { promptFeedback?: { blockReason?: unknown } })
+            .promptFeedback?.blockReason;
+          throw new Error(
+            blockReason
+              ? `Gemini API blocked prompt (${String(blockReason)}).`
+              : "Gemini API returned no candidates."
+          );
         }
-        const parts = (candidates[0] as { content?: { parts?: unknown[] } })
-          .content?.parts;
+        const firstCandidate = candidates[0] as {
+          finishReason?: unknown;
+          content?: { parts?: unknown[] };
+        };
+        const parts = firstCandidate.content?.parts;
         if (!Array.isArray(parts)) {
-          throw new Error("Gemini API candidate had no text parts.");
+          throw new Error(
+            `Gemini API candidate had no parts (finishReason=${String(firstCandidate.finishReason ?? "unknown")}).`
+          );
         }
-        const text = parts
-          .map((p) => (p as { text?: unknown }).text)
+
+        const partList = parts as Array<{
+          text?: unknown;
+          thought?: unknown;
+          functionCall?: { name?: unknown; args?: unknown };
+        }>;
+
+        // Exclude reasoning-only ("thought": true) parts so internal notes never leak.
+        const text = partList
+          .filter((p) => p.thought !== true)
+          .map((p) => p.text)
           .filter((t): t is string => typeof t === "string")
           .join("");
 
-        if (!text) {
-          throw new Error("Gemini API returned an empty response.");
+        if (text) {
+          return { text, provider: "gemini", model: config.model, simulated: false };
         }
 
-        return { text, provider: "gemini", model: config.model, simulated: false };
+        // Newer Gemini models (e.g. gemini-3.5-flash-lite) sometimes emit native
+        // functionCall parts even when tools are described in the system prompt
+        // (often prefixed as "tools:filter_products" or "lib:filter_products").
+        // Normalise them into the JSON tool-call contract expected by orchestration.
+        const fnPart = partList.find(
+          (p) => p.functionCall && typeof p.functionCall === "object"
+        );
+        if (fnPart?.functionCall) {
+          const rawName = String(fnPart.functionCall.name ?? "").trim();
+          const cleanName = rawName.includes(":")
+            ? rawName.split(":").pop()!.trim()
+            : rawName;
+          if (cleanName) {
+            const syntheticToolCall = JSON.stringify({
+              type: "tool",
+              name: cleanName,
+              args:
+                fnPart.functionCall.args &&
+                typeof fnPart.functionCall.args === "object" &&
+                !Array.isArray(fnPart.functionCall.args)
+                  ? fnPart.functionCall.args
+                  : {},
+            });
+            return {
+              text: syntheticToolCall,
+              provider: "gemini",
+              model: config.model,
+              simulated: false,
+            };
+          }
+        }
+
+        throw new Error(
+          `Gemini API returned an empty response (finishReason=${String(firstCandidate.finishReason ?? "unknown")}).`
+        );
       } finally {
         clearTimeout(timeoutId);
       }

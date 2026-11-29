@@ -150,12 +150,17 @@ export function inheritIntoArgs(
     if (state.temperature) fill("temperature", state.temperature);
     if (state.taste) fill("taste", state.taste);
   } else if (name === "get_recommendation_candidates") {
-    const c = (merged.constraints ?? {}) as Record<string, unknown>;
-    if (state.category) fill("category", state.category);
-    if (state.maxPriceCents != null) fill("max_price_cents", state.maxPriceCents);
-    if (state.dietary) fill("dietary", state.dietary);
-    if (state.temperature) fill("temperature", state.temperature);
-    if (state.taste) fill("taste", state.taste);
+    const c = { ...((merged.constraints ?? {}) as Record<string, unknown>) };
+    const fillConstraint = (field: string, value: unknown) => {
+      if (c[field] === undefined || c[field] === null) {
+        c[field] = value;
+      }
+    };
+    if (state.category) fillConstraint("category", state.category);
+    if (state.maxPriceCents != null) fillConstraint("max_price_cents", state.maxPriceCents);
+    if (state.dietary) fillConstraint("dietary", state.dietary);
+    if (state.temperature) fillConstraint("temperature", state.temperature);
+    if (state.taste) fillConstraint("taste", state.taste);
     merged.constraints = c;
   } else if (name === "search_products") {
     if (state.category) fill("query", state.category);

@@ -460,7 +460,7 @@ export class CafeChatbot extends HTMLElement {
     super();
     this.root = this.attachShadow({ mode: "open" });
     this.root.innerHTML = TEMPLATE;
-    this.apiBase = (this.getAttribute("api-base") || "http://localhost:8787").replace(/\/+$/, "");
+    this.apiBase = (this.getAttribute("api-base") ?? "").trim().replace(/\/+$/, "");
 
     this.wrapEl = this.root.getElementById("wrap")!;
     this.messagesEl = this.root.getElementById("messages")!;
@@ -495,7 +495,9 @@ export class CafeChatbot extends HTMLElement {
   }
 
   attributeChangedCallback(name: string, _old: string | null, value: string | null) {
-    if (name === "api-base" && value) this.apiBase = value.replace(/\/+$/, "");
+    if (name === "api-base") {
+      this.apiBase = (value ?? "").trim().replace(/\/+$/, "");
+    }
   }
 
   connectedCallback() {
@@ -583,7 +585,24 @@ export class CafeChatbot extends HTMLElement {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      if (!response.ok) {
+        let serverError = "";
+        try {
+          const errPayload = (await response.json()) as { error?: unknown; message?: unknown };
+          if (typeof errPayload.error === "string") serverError = errPayload.error;
+          else if (typeof errPayload.message === "string") serverError = errPayload.message;
+        } catch {
+          // ignore non-JSON error bodies
+        }
+        const safeNotice =
+          response.status === 429 || response.status === 503
+            ? serverError || "The assistant is temporarily busy. Please try again in a moment."
+            : "Sorry, something went wrong while checking the menu. Please try again.";
+        this.setTyping(false);
+        this.appendMessage("assistant", safeNotice, undefined, true);
+        this.setStatus("");
+        return;
+      }
 
       const data = (await response.json()) as ChatPayload;
       this.conversationId = data.conversation_id ?? this.conversationId;
