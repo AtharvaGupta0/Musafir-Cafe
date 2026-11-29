@@ -1,5 +1,5 @@
 <!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>Musafir Café · Bidholi</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&amp;family=Noto+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-container":"#4e402e","surface-container":"#231f1c","primary-fixed-dim":"#fabb6c","secondary-fixed":"#ffdbc9","error-container":"#93000a","on-surface-variant":"#d5c4b3","surface-tint":"#fabb6c","on-tertiary-fixed-variant":"#534432","primary":"#ffbf70","secondary-container":"#793501","outline":"#9d8e7f","primary-fixed":"#ffddb8","surface-bright":"#3d3835","on-tertiary":"#3b2e1e","tertiary-fixed-dim":"#d8c3ab","surface-container-lowest":"#110e0b","on-error":"#690005","on-secondary":"#532200","on-primary-fixed":"#2a1700","inverse-primary":"#83540c","on-primary-container":"#603a00","on-background":"#e9e1dc","secondary-fixed-dim":"#ffb68d","background":"#161310","tertiary-container":"#c0ac95","surface-container-high":"#2d2927","on-primary-fixed-variant":"#653e00","inverse-surface":"#e9e1dc","on-secondary-fixed-variant":"#763300","surface-container-low":"#1e1b18","surface":"#161310","inverse-on-surface":"#34302d","surface-variant":"#383431","surface-container-highest":"#383431","surface-dim":"#161310","on-primary":"#472a00","on-surface":"#e9e1dc","outline-variant":"#504538","tertiary-fixed":"#f5dfc6","primary-container":"#e0a458","on-secondary-container":"#ffa26b","tertiary":"#dcc7af","secondary":"#ffb68d","on-secondary-fixed":"#331200","error":"#ffb4ab","on-error-container":"#ffdad6","on-tertiary-fixed":"#251a0a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.25rem","margin":"1rem","space-lg":"1.5rem","gutter-desktop":"2rem","space-sm":"0.5rem","margin-tablet":"2rem","margin-desktop":"3.5rem","space-md":"1rem","space-xs":"0.25rem","space-xl":"2.5rem"},"fontFamily":{"body-sm":["DM Sans"],"headline-md":["EB Garamond"],"display-hero":["EB Garamond"],"headline-lg":["EB Garamond"],"body-lg":["DM Sans"],"display-hero-mobile":["EB Garamond"],"label-lg":["DM Sans"],"headline-lg-mobile":["EB Garamond"],"headline-sm":["EB Garamond"],"tagline-devanagari":["Noto Serif"],"body-md":["DM Sans"],"label-stamp":["DM Sans"]},"fontSize":{"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["30px",{"lineHeight":"38px","fontWeight":"500"}],"display-hero":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.01em","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"display-hero-mobile":["38px",{"lineHeight":"46px","letterSpacing":"-0.01em","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"400"}],"headline-sm":["22px",{"lineHeight":"30px","fontWeight":"600"}],"tagline-devanagari":["20px",{"lineHeight":"32px","letterSpacing":"0.02em","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"label-stamp":["11px",{"lineHeight":"14px","letterSpacing":"0.14em","fontWeight":"700"}]}}}};</script>
+<link rel="stylesheet" href="/css/site.css">
 <style>
 /* Video Canvas & Vignette */
 #video-canvas {
@@ -95,7 +95,7 @@
 /* Hero scroll container */
 .arch-hero {
   position: relative;
-  height: 440vh;
+  height: 155vh;
   background: var(--arch-cream);
   color: var(--arch-ink);
   font-family: var(--arch-sans);
@@ -111,6 +111,7 @@
 }
 
 /* 1 · Opening Message & Quotes */
+.arch-skip-btn { pointer-events: auto; }
 .arch-intro {
   position: absolute;
   inset: 0;
@@ -374,6 +375,11 @@
 }
 </style>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Musafir Café","description":"Specialty coffee roastery, wood-fired kitchen, and botanical tea house in Bidholi, Dehradun.","address":{"@type":"PostalAddress","streetAddress":"Bidholi Road, Near UPES Perimeter","addressLocality":"Dehradun","addressRegion":"Uttarakhand","postalCode":"248007","addressCountry":"IN"},"openingHours":["Mo-Fr 08:00-23:00","Sa-Su 07:30-23:30"],"servesCuisine":["Coffee","Indian","Italian","Bakery"]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Musafir Café in Bidholi, Dehradun — single-origin coffee roastery, wood-fired Pahadi fare, botanical teas, artisanal bakes, and live AI barista assistant.">
 </head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary min-h-screen flex flex-col">
   <!-- TOP SCROLL PROGRESS BAR -->
   <div class="arch-progress" id="arch-progress-bar"></div>
@@ -391,12 +397,13 @@
         </div>
         <p class="arch-devanagari-hero">हर कप एक सफ़र है</p>
         <p class="arch-msg">Every traveller needs a place to pause · Every cup is a journey</p>
+        <a href="#site-main-content" class="arch-skip-btn mt-4 inline-flex items-center gap-2 rounded-full bg-[#1b2236] text-[#f6efe2] px-5 py-2.5 text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">Enter Café ↓</a>
       </div>
 
       <!-- 2 · Arch Window that grows into Full-Screen Entrance Photo -->
       <div class="arch-window" id="arch-window">
         <div class="arch-photo" id="arch-photo">
-          <img src="images/musafir-entrance.webp" onerror="this.src='1v24vmrc_musafir-cafe_625x300_30_July_26.webp'" alt="The blue entrance arch of Musafir Café, draped in pink bougainvillea">
+          <img src="1v24vmrc_musafir-cafe_625x300_30_July_26.webp" width="1250" height="600" fetchpriority="high" decoding="async" alt="The blue entrance arch of Musafir Café, draped in pink bougainvillea">
         </div>
         <div class="arch-shade" id="arch-shade"></div>
       </div>
@@ -440,7 +447,7 @@
 
     </div>
   </header>
-<header id="site-main-header" class="fixed top-0 left-0 right-0 z-50 bg-[#0d0a08]/85 backdrop-blur-md border-b border-[#33261c] arch-site-header arch-nav-hidden"><div class="h-20 w-full px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><div class="w-10 h-10 rounded border border-dashed border-primary/60 flex items-center justify-center bg-surface-container-low/80 rotate-[-2deg] shrink-0 shadow-[0_2px_12px_rgba(224,164,88,0.12)]"><span class="material-symbols-outlined text-primary text-[20px]">local_cafe</span></div><div class="flex flex-col"><a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-none tracking-tight" data-path="home" href="#">Musafir Café</a><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary/80 mt-space-xs">Bidholi · Foothills of Mussoorie</span></div></div><nav class="hidden xl:flex items-center gap-gutter" data-active-classes="text-primary font-semibold border-b border-primary pb-space-xs"><a aria-current="page" class="transition-colors text-primary font-semibold border-b border-primary pb-space-xs" data-path="home" href="#">Home</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="coffee-corner" href="#coffee-corner">Coffee Corner</a><div class="relative group/menu inline-block">
+<header id="site-main-header" class="fixed top-0 left-0 right-0 z-50 bg-[#0d0a08]/85 backdrop-blur-md border-b border-[#33261c] arch-site-header arch-nav-hidden"><div class="h-20 w-full px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><div class="w-10 h-10 rounded border border-dashed border-primary/60 flex items-center justify-center bg-surface-container-low/80 rotate-[-2deg] shrink-0 shadow-[0_2px_12px_rgba(224,164,88,0.12)]"><span class="material-symbols-outlined text-primary text-[20px]">local_cafe</span></div><div class="flex flex-col"><a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-none tracking-tight" data-path="home" href="index.html">Musafir Café</a><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary/80 mt-space-xs">Bidholi · Foothills of Mussoorie</span></div></div><nav class="hidden xl:flex items-center gap-gutter" data-active-classes="text-primary font-semibold border-b border-primary pb-space-xs"><a aria-current="page" class="transition-colors text-primary font-semibold border-b border-primary pb-space-xs" data-path="home" href="index.html">Home</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="coffee-corner" href="#coffee-corner">Coffee Corner</a><div class="relative group/menu inline-block">
   <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors inline-flex items-center gap-1 py-1" data-path="menu" href="menu.html">
     Menu <span class="material-symbols-outlined text-[16px] group-hover/menu:rotate-180 transition-transform text-primary/80">expand_more</span>
   </a>
@@ -486,7 +493,7 @@
       <span class="text-[10px] text-amber-200 font-mono">Fresh</span>
     </a>
   </div>
-</div><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="our-story" href="our-story.html">Our Story</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="gallery" href="gallery.html">Gallery</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors inline-flex items-center gap-1" href="reserve.html"><span class="material-symbols-outlined text-[16px] text-primary">table_restaurant</span> Dining</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#footer">Contact</a></nav><div class="flex items-center gap-space-md shrink-0"><a href="menu.html" class="relative inline-flex items-center gap-space-sm bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all shadow-[0_4px_20px_rgba(224,164,88,0.25)] active:scale-95" title="Order Online - Explore Menu"><span class="material-symbols-outlined text-[18px]">restaurant_menu</span><span>Order Online</span><span class="musafir-cart-count font-mono font-bold bg-on-primary text-primary text-[11px] w-5 h-5 rounded-full inline-flex items-center justify-center ring-2 ring-primary hidden">0</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-inner"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-0 bg-background flex-1 relative"><div class="flex flex-col w-full text-on-surface">
+</div><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="our-story" href="our-story.html">Our Story</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="gallery" href="gallery.html">Gallery</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors inline-flex items-center gap-1" href="reserve.html"><span class="material-symbols-outlined text-[16px] text-primary">table_restaurant</span> Dining</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#footer">Contact</a></nav><div class="flex items-center gap-space-md shrink-0"><a href="menu.html" class="relative inline-flex items-center gap-space-sm bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all shadow-[0_4px_20px_rgba(224,164,88,0.25)] active:scale-95" title="Order Online - Explore Menu"><span class="material-symbols-outlined text-[18px]">restaurant_menu</span><span>Order Online</span><span class="musafir-cart-count font-mono font-bold bg-on-primary text-primary text-[11px] w-5 h-5 rounded-full inline-flex items-center justify-center ring-2 ring-primary hidden">0</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-inner"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main id="site-main-content" class="w-full pt-0 bg-background flex-1 relative"><div class="flex flex-col w-full text-on-surface">
 <!-- 2. SCROLLING MARQUEE STRIP -->
 <section class="w-full bg-surface-container-lowest overflow-hidden py-3 shadow-inner">
 <div class="flex whitespace-nowrap overflow-hidden group">
@@ -601,7 +608,7 @@
 <!-- Bento Grid -->
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
 <!-- 1. Hot Coffee -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-coffee.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Dark warm espresso machine brewing rich golden crema into clear espresso glass cup inside cozy rustic coffee shop" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXHExopLES4soGIa74vDXmdKfWJHmY1tOJoh9_D7BzgF-7hC-r6zmdKpvKrmvG8vDODqrcRaYJsC_yiJC2YCUnFrU9bkRxkSutJeS2KHlyOwCGHHekIhzO2meWt0Qa_NuackzBNLfmHZexpzHf_0rmqc_DO-G1sEdVPw07qdFb13nlGXIFksY2obZDQ7Xmrb63fNzoEwzFCbakCFWME-9oUSj-uGr39j1SB-yBRog')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">18 Items</span>
@@ -613,7 +620,7 @@
 </div>
 </a>
 <!-- 2. Iced & Cold -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-coffee.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Chilled glass of nitro cold brew with thick creamy head resting on rustic wooden table with mountain sunlight" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCL2vwcAKtRI9YgwrkrTt6GArel_7qktnTZmop2S5EMk6KFdRebNZ8IIwYX-vdcQp2LftiIOYYAWx_hIfij1K0v3YZlXVH1BqvfAtBVwmOy1XXeqdaSsbuocGUj4DwMlYe2CjERicC4hOUq_7W11Jks8T1ZKvvaScogdJOpFQrD2froNWv4q8pqw7c4gnDsjlGbywHF1Aon2f6uUMosBtRsDwmBtKX0muMk7dp2jzE')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">16 Items</span>
@@ -625,7 +632,7 @@
 </div>
 </a>
 <!-- 3. World Coffees -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-coffee.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Vietnamese traditional phin filter slow dripping dark coffee over condensed milk in glass cup on rustic traveler table" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQ4llnyMBbdFnXcwRnXFS82Et5UUseFmIySeL8vJwfxCV44K1hc9mpFmGE5tun5Z1NfljbyWvv79dqq1B9A9i3bQBBbhDxvSBThTMZV25-rs8BvptmVgCvcJkgRvOlIc2wJq-hcRN74OaQNOCUDOw4x4gjb7h8aQfPa3qB2KxjkVSn3wg2pFlTjJmlXdb2-5BQpOz6WKTVn5PkzoHE5-KPd4_y-vkyhrRK2VEdj9k')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">12 Items</span>
@@ -637,7 +644,7 @@
 </div>
 </a>
 <!-- 4. Tea, Cocoa & Shakes -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-teas.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Warm artisanal hot chocolate mug with melted marshmallows and cinnamon stick, beside herbal whole leaf tea pot" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCrqQ0PDLA5dVAc-pw6EeyCOLwrnZ6iYb-WePxalgLyabGL8IFx5BOxQCSGJgwVBOWevHENf60tSwleuperESursDTTUZzTNF0Dd2jKELV-InbN2nKWBEETAdjveuey6iZKzDHNAegtS3WxsRjFtDLbBIQMxJ0pxtLIgjunvbYAHhbxoyxy_X8tnKjioNczQpqEbLlP40ghgzSYQFMYJTcS_ZHqrRohU-uqiF4Ubw')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">14 Items</span>
@@ -649,7 +656,7 @@
 </div>
 </a>
 <!-- 5. Morning Plates (Span 2 on lg) -->
-<a class="group relative sm:col-span-2 lg:col-span-2 bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative sm:col-span-2 lg:col-span-2 bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-veg-bites.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-35 group-hover:opacity-45 transition-opacity group-hover:scale-105 duration-500" data-alt="Generous rustic breakfast skillet plate with poached eggs, grilled sausages, sourdough toast, hill avocado, grilled tomatoes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMEHP-aow73hi-xVul_Qus_abxry06tMnetz3GdFNr6BLO8OE57GwFNJ_5ox4JBgHf2mSkpLaBZ0V-fFN2BYVHg-jp2v0JgURTDXCSRoKQegr_kuIc6qR8YoVykGWnDg9Xw5mz7ur7Mavp-p85ghgVcZQ0vPtvrxUNC2W8XC4pjQA3pKsTpIhLLgSXQq1sZfFTzY3VJ0ObLfSD0m8AejYTUya2vtAm6_hE1NSyN3s')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">15 Items</span>
@@ -661,7 +668,7 @@
 </div>
 </a>
 <!-- 6. Veg Bites -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-veg-bites.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Plate of crispy golden mountain herb croquettes and truffle parmesan potato wedges with garlic dip" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1OlPMdb0FbhbSL6gFV8z6O9bisTitqHnZlrcldXgVy0cIdqSEVKEdnHfaA-8VJuvmFRRTiszkrJEAI8NIx8pmMlsaYLI4vBJaDVv5EB60IQVAwjKDKO6uF1Otjj19KrHu3SZj_ZMDMwykQVU-iusU-KA8vR0C41PbZt7ZMQwV8Q6pPXu3_p_vnzU0ieNYB6PLFlDXEwGE59Jx3G88rx-VvUNMT6Stm_HRh2Viofs')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">16 Items</span>
@@ -673,7 +680,7 @@
 </div>
 </a>
 <!-- 7. Wood-Fired Pizza -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-veg-main.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Artisanal wood fired pizza being pulled with melted stringy cheese crust in dark warm rustic mountain pizzeria" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDcqmneDzoAcCvyb6IZcSJ6QRfPIrykCg7WH05Ok1UMuWKK7FmecukieWAgdZxqL71UDBuvWVJk3_S1xoMYFoapUKvAPvbfNRksQYrA4iVE3TW14Zw5PUWdKBpVpdV7-lyn_j2gA0CPUE7jIbJ1Y0v_sdMXsxRcYUURu9gu0JxKyHDNcfVz5QQDCN_fdvZIfvVJvMBVpHxiLLoVe4xRjivf07fv0uMJZencFiXQa70')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">12 Items</span>
@@ -685,7 +692,7 @@
 </div>
 </a>
 <!-- 8. Veg Mains -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-veg-main.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Bowl of creamy wild mushroom risotto with freshly grated parmesan cheese and drizzle of olive oil on rustic dark wooden table" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDNDfveMx4434NlzMee7aZHTe7oC8VQFFuklgIrgOWs0vK9UTqHb6wXavP3zJ307XmPRLhTgOJb6u7AfDlJ1pE2zdyxVxfVSNPpx_lX_iOk2Q1xp-HGjNtLL6BR5qvK-9J_74C4ZJLiGE0JN6l-V0HSfYHd2i2BSDDD52OlPFkUoaXSn9NeS_4NQa7ShgWxG5hnKLSyyFf_WRFv5J4OHZNy40AA1lUJvVjccKxNX6M')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">14 Items</span>
@@ -697,7 +704,7 @@
 </div>
 </a>
 <!-- 9. Non-Veg Mains -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-non-veg.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Cast iron roasted mountain herb chicken breast with charred rosemary baby potatoes and rich jus" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCF-ixybah3NYMUi5poPfaGXjVAWt3dps42w9js_KppO964IERaJjrVCiOik0mDIn7b78j5rfaIJCRu0R9iFEddIub0WvoHfoeRskJr9cKPcVI003fsbKfqb4kVQyf9qjxHr9kRrBxfKIRN4ye7PIB7wfDq4Vl6n1AO0dr97gv1P4-q_sduiehXnYbWRNYy1o0liEmVtfOjNGCUb7bQFCtY15NJzqqShgpyuucv3Qk')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">16 Items</span>
@@ -709,7 +716,7 @@
 </div>
 </a>
 <!-- 10. Desserts & Bakes -->
-<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative bg-surface-container-low rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-dessert.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity group-hover:scale-105 duration-500" data-alt="Rustic bakery display with warm golden croissants, pain au chocolat, cinnamon rolls and walnut pies dusted with sugar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4XEMFfdHQ30hzBOJjmsmPWIKkcuE8qK09wyKaoRjRa4nHRpG5s8LFSxHSu-J5AFo4DV3lz2cEqeLYv5i24OZIe2ruRIpHCpXSB3V2syCWZmS75wbwQWa_PMz3Dj5BnTq9jOsQIfVdmfW-iOfx3otCx4mDrU-jGGZ2EEC81qTXpckmZPeuBlB3yfLAcDjaiohWbj_RJ8l09xgTHXXIsy37JjFCrv0yQRVMx7RhBko')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-primary bg-surface-container-lowest/80 px-2 py-0.5 rounded">15 Items</span>
@@ -721,7 +728,7 @@
 </div>
 </a>
 <!-- 11. The Bar (Dine-in 21+) -->
-<a class="group relative sm:col-span-2 lg:col-span-2 bg-secondary-container/20 rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="#">
+<a class="group relative sm:col-span-2 lg:col-span-2 bg-secondary-container/20 rounded-xl overflow-hidden p-space-md flex flex-col justify-between h-56 shadow-md hover:shadow-xl transition-all" href="menu-bar.html">
 <div class="absolute inset-0 bg-cover bg-center opacity-25 group-hover:opacity-35 transition-opacity group-hover:scale-105 duration-500" data-alt="Dimly lit speakeasy cocktail bar shelf with amber spirits, glowing smoked glassware, and brass cocktail shakers in warm mountain lounge" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcAhZF0NsdbhQTNiSdICbkCJuxR5apCx3uigYIx8u8_jfJ9Ca33dQlS0NgNRIfQilTgtB5q1swOzZRhgY7kllivifysWZiunHQXszfqFKRpTpw8b_iy2nYDVUYn8nBnMucPlg3fC1WlQgDsH-FYDiYb-0JZpninYl6Y7wQ5xOuarEQt0jIsV7pxlS4sRQ2WtAVZ3bv58GJrlm4gv3HGkt8h13OFK2XJd_5keGeNQU')"></div>
 <div class="relative z-10 flex justify-between items-start">
 <span class="font-label-stamp text-label-stamp uppercase text-secondary bg-surface-container-lowest/90 px-2 py-0.5 rounded">12 Items · Dine-in 21+</span>
@@ -739,11 +746,10 @@
 <!-- 6. COFFEE CORNER: 230-FRAME SLOW-MOTION SCROLL CINEMA                       -->
 <!-- ========================================================================== -->
 <section id="coffee-corner" class="relative w-full bg-[#080605] text-on-surface border-t border-[#33261c]">
-  <!-- Coffee Corner Entrance Header -->
   <div class="w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl bg-[#0d0a08]/90 border-b border-[#33261c] flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
     <div class="flex items-center gap-space-md">
       <div class="w-14 h-14 rounded-xl border border-dashed border-primary/60 flex items-center justify-center bg-surface-container-low/90 shrink-0 shadow-[0_4px_20px_rgba(255,191,112,0.15)] rotate-[-2deg]">
-        <span class="material-symbols-outlined text-primary text-[28px]">local_cafe</span>
+        <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">local_cafe</span>
       </div>
       <div>
         <div class="flex items-center gap-2">
@@ -751,176 +757,53 @@
           <span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Bidholi Roastery &amp; Hearth · Coffee Corner</span>
         </div>
         <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">The Micro-Grind &amp; 9-Bar Extraction</h2>
-        <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Scroll down to experience our single-origin roast fracture and golden espresso pour frame-by-frame.</p>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Single-origin Himalayan &amp; Chikmagalur Arabica, precision-ground and extracted at 93.5°C.</p>
       </div>
     </div>
-    <div class="flex flex-wrap items-center gap-space-sm font-label-stamp text-label-stamp uppercase bg-surface-container-low px-space-md py-space-xs rounded-lg border border-[#33261c]">
-      <span class="material-symbols-outlined text-primary text-[18px]">slow_motion_video</span>
-      <span class="text-primary font-bold">230 High-FPS Frames</span>
-      <span class="text-outline">·</span>
-      <span class="text-on-surface-variant">Shot 1 &amp; Shot 2 Cinema</span>
-    </div>
+    <a href="menu-coffee.html" class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg px-5 py-2.5 rounded-lg hover:bg-primary-container transition-all shrink-0">
+      <span>Explore Coffee Ledger</span>
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+    </a>
   </div>
-
-  <!-- STICKY SCROLL CINEMA VIEWPORT (Height: 480vh for silky smooth frame control) -->
-  <div class="scroll-track-wrapper relative w-full h-[480vh]" id="scroll-track">
-    <div class="canvas-viewport sticky top-0 left-0 w-full h-screen overflow-hidden bg-[#050403] z-20" id="canvas-viewport">
-      <canvas id="video-canvas" class="absolute inset-0 w-full h-full block z-[1]"></canvas>
-
-      <!-- Vignette Overlay -->
-      <div class="cinematic-vignette pointer-events-none absolute inset-0 z-[2]"></div>
-
-      <!-- TOP HUD -->
-      <div class="hud-top absolute top-24 left-4 right-4 md:left-8 md:right-8 z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pointer-events-none">
-        <div class="hud-badge-pill flex items-center gap-2 bg-[#120e0b]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-primary/30 text-xs font-mono text-[#f7ede2] shadow-lg">
-          <span class="pulse-dot w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#ffbf70]"></span>
-          <span id="phase-label">SHOT 01 // HIMALAYAN HEIRLOOM FRACTURE</span>
-        </div>
-
-        <div class="flex items-center gap-2 pointer-events-auto">
-          <!-- Shot Selector Pill -->
-          <div class="hidden md:flex items-center bg-[#1a1410]/90 border border-primary/30 rounded-full p-1 gap-1 shadow-lg">
-            <button class="shot-tab active font-mono text-xs px-3 py-1 rounded-full bg-primary text-[#080605] font-semibold transition-all" data-shot="all" id="tab-all">Full Story (230f)</button>
-            <button class="shot-tab font-mono text-xs px-3 py-1 rounded-full text-stone-300 hover:text-white transition-all" data-shot="1" id="tab-shot1">Shot 1: Burst</button>
-            <button class="shot-tab font-mono text-xs px-3 py-1 rounded-full text-stone-300 hover:text-white transition-all" data-shot="2" id="tab-shot2">Shot 2: Pour</button>
-          </div>
-
-          <!-- Ambient Audio Toggle -->
-          <button class="nav-btn bg-surface-container-high/90 hover:bg-surface-container border border-[#33261c] px-3.5 py-1.5 rounded-full text-xs font-mono text-on-surface flex items-center gap-2 transition-all shadow-md" id="audio-toggle" title="Toggle Ambient Audio">
-            <span class="text-primary">♪</span>
-            <span id="audio-text">Sound: Muted</span>
-          </button>
-
-          <!-- Auto Play Toggle -->
-          <button class="nav-btn bg-primary/20 hover:bg-primary/30 border border-primary/50 text-primary px-3.5 py-1.5 rounded-full text-xs font-mono flex items-center gap-1.5 transition-all shadow-md font-semibold" id="autoplay-btn" title="Toggle Auto-Play">
-            <span id="play-icon">▶</span>
-            <span id="play-text">Auto Play</span>
-          </button>
-        </div>
+  <div class="w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <article class="bg-surface-container-low p-space-lg rounded-xl border border-[#33261c] flex flex-col justify-between gap-space-md">
+      <div>
+        <span class="font-label-stamp text-label-stamp text-primary uppercase tracking-widest">01 · Origin · 2,100m</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mt-1">Whole Bean Perfection</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Sun-ripened heirloom Arabica roasted slowly in small batches to preserve floral aromatics and honeyed sweetness.</p>
       </div>
-
-      <!-- DYNAMIC STORY OVERLAYS (Synchronized with Video Scroll) -->
-      <div class="story-container absolute inset-0 pointer-events-none z-[5]" id="story-container">
-        
-        <!-- CARD 1 (0% - 15%) -->
-        <article class="story-card active" data-start="0" data-end="0.16">
-          <div class="story-tag font-label-stamp text-label-stamp text-primary uppercase tracking-widest mb-1">ORIGIN 01 • HIGH ELEVATION</div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">WHOLE BEAN<br><span class="text-primary font-medium">PERFECTION</span></h2>
-          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
-            Sun-ripened heirloom Arabica beans roasted slowly to peak aromatic density. Every bean encapsulates volcanic soil richness and high-altitude mist.
-          </p>
-          <div class="story-stat-row flex gap-4 mt-3 pt-3 border-t border-[#33261c]">
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">2,100m</span><span class="text-[10px] uppercase text-outline block">Elevation</span></div>
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">100%</span><span class="text-[10px] uppercase text-outline block">Arabica</span></div>
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">Medium</span><span class="text-[10px] uppercase text-outline block">Hearth Roast</span></div>
-          </div>
-          <div class="mt-3 text-xs text-primary flex items-center gap-1 font-mono">
-            <span>↓</span> Scroll down to witness the crush
-          </div>
-        </article>
-
-        <!-- CARD 2 (17% - 33%) -->
-        <article class="story-card" data-start="0.17" data-end="0.33">
-          <div class="story-tag font-label-stamp text-label-stamp text-secondary uppercase tracking-widest mb-1">KINETIC IMPACT • SHOT 01</div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">THE FRACTURE<br><span class="text-primary font-medium">BURST</span></h2>
-          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
-            Under high-precision calibrated impact, cellular walls rupture in micro-seconds, unleashing a slow-motion shockwave of fine ground aromatics into the air.
-          </p>
-          <div class="flex flex-wrap gap-1.5 mt-3">
-            <span class="font-mono text-[11px] bg-primary/10 border border-primary/20 text-primary px-2 py-0.5 rounded-full">Zero Heat Transfer</span>
-            <span class="font-mono text-[11px] bg-primary/10 border border-primary/20 text-primary px-2 py-0.5 rounded-full">Particle Uniformity</span>
-          </div>
-        </article>
-
-        <!-- CARD 3 (34% - 49%) -->
-        <article class="story-card" data-start="0.34" data-end="0.49">
-          <div class="story-tag font-label-stamp text-label-stamp text-primary uppercase tracking-widest mb-1">EQUILIBRIUM • EXTRACTION PREP</div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">MICRON-LEVEL<br><span class="text-primary font-medium">CONSISTENCY</span></h2>
-          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
-            Micro-calibrated grind dispersion eliminates channeling. Essential volatile oils—toasted hazelnut, wild cacao, and mountain blossom—are primed for water contact.
-          </p>
-          <div class="story-stat-row flex gap-4 mt-3 pt-3 border-t border-[#33261c]">
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">240 µm</span><span class="text-[10px] uppercase text-outline block">Grind Microns</span></div>
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">18.5 g</span><span class="text-[10px] uppercase text-outline block">Calibrated Dose</span></div>
-          </div>
-        </article>
-
-        <!-- CARD 4 (50% - 66%) -->
-        <article class="story-card" data-start="0.50" data-end="0.66">
-          <div class="story-tag font-label-stamp text-label-stamp text-primary uppercase tracking-widest mb-1">HYDRODYNAMICS • SHOT 02</div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">THE 9-BAR<br><span class="text-primary font-medium">EXTRACTION</span></h2>
-          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
-            Shot 2 begins: 93.5°C mineral water strikes the compacted bed under 9 bars of rotary pressure, emulsifying sweet lipids and crema precursors into the stream.
-          </p>
-          <div class="flex flex-wrap gap-1.5 mt-3">
-            <span class="font-mono text-[11px] bg-primary/10 border border-primary/20 text-primary px-2 py-0.5 rounded-full">9.2 Bar Pressure</span>
-            <span class="font-mono text-[11px] bg-primary/10 border border-primary/20 text-primary px-2 py-0.5 rounded-full">Double-Walled Glass</span>
-          </div>
-        </article>
-
-        <!-- CARD 5 (67% - 84%) -->
-        <article class="story-card" data-start="0.67" data-end="0.84">
-          <div class="story-tag font-label-stamp text-label-stamp text-secondary uppercase tracking-widest mb-1">ALCHEMY • VELVET CASCADE</div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">GOLDEN AMBER<br><span class="text-primary font-medium">CREMA</span></h2>
-          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
-            Watch the honey-like viscous ribbon cascade into the tempered glass. Micro-bubbles blend with essential oils to form dense, elastic golden-brown foam.
-          </p>
-          <div class="story-stat-row flex gap-4 mt-3 pt-3 border-t border-[#33261c]">
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">38.0 g</span><span class="text-[10px] uppercase text-outline block">Liquid Yield</span></div>
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">28 sec</span><span class="text-[10px] uppercase text-outline block">Brew Time</span></div>
-            <div class="stat-box"><span class="font-mono text-primary font-bold text-base">2.4 mm</span><span class="text-[10px] uppercase text-outline block">Crema Depth</span></div>
-          </div>
-        </article>
-
-        <!-- CARD 6 (85% - 100%) -->
-        <article class="story-card" data-start="0.85" data-end="1.00">
-          <div class="story-tag font-label-stamp text-label-stamp text-primary uppercase tracking-widest mb-1">CULMINATION • SENSORY BLISS</div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">THE PERFECT<br><span class="text-primary font-medium">CUP OF COFFEE</span></h2>
-          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
-            Silky mouthfeel, balanced floral acidity, and a lingering bittersweet cocoa finish. Continue scrolling down to find your tailored pour in our mood selector!
-          </p>
-          <div class="flex gap-2 mt-3 pointer-events-auto">
-            <button class="bg-primary text-on-primary font-label-lg text-label-lg px-4 py-1.5 rounded-lg hover:bg-primary-container transition-all" id="restart-scroll-btn">↺ Replay Video</button>
-            <a href="#mood-chips" class="bg-surface-container-high text-on-surface border border-[#33261c] font-label-lg text-label-lg px-4 py-1.5 rounded-lg hover:border-primary transition-all flex items-center gap-1">Pick Your Mood ↓</a>
-          </div>
-        </article>
-
+      <div class="flex gap-6 pt-3 border-t border-[#33261c] text-xs font-mono">
+        <div><span class="text-primary font-bold block text-sm">2,100m</span><span class="text-on-surface-variant">Elevation</span></div>
+        <div><span class="text-primary font-bold block text-sm">100%</span><span class="text-on-surface-variant">Arabica</span></div>
       </div>
-
-      <!-- BOTTOM TIMELINE & SCRUBBER DECK -->
-      <div class="hud-bottom-deck absolute bottom-0 left-0 right-0 z-10 px-4 md:px-8 py-3.5 bg-gradient-to-t from-[#080605]/95 via-[#080605]/70 to-transparent pointer-events-auto">
-        <div class="max-w-4xl mx-auto">
-          <div class="flex justify-between items-center mb-1.5 font-mono text-xs">
-            <div class="flex items-center gap-2 text-stone-300">
-              <span class="text-primary font-semibold" id="timeline-shot-label">SHOT 1: BEAN BURST</span>
-              <span class="text-stone-600">•</span>
-              <span id="timeline-frame-counter">Frame 001 of 118</span>
-              <span class="text-stone-600 hidden sm:inline">•</span>
-              <span class="text-outline hidden sm:inline" id="hud-frame">001 / 230</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button class="bg-surface-container-high text-on-surface-variant hover:text-primary px-2.5 py-0.5 rounded border border-[#33261c] text-[11px] font-mono transition-colors" id="speed-btn" title="Toggle Auto-Play Speed">1.0x</button>
-              <button class="bg-surface-container-high text-on-surface-variant hover:text-primary px-2.5 py-0.5 rounded border border-[#33261c] text-[11px] font-mono transition-colors" id="reset-btn" title="Top of Coffee Corner">Top</button>
-            </div>
-          </div>
-
-          <!-- Interactive Scrubber Track -->
-          <div class="scrub-bar-track relative w-full h-2.5 bg-white/10 rounded-full cursor-pointer hover:h-3.5 transition-all" id="scrub-track">
-            <div class="scrub-progress absolute top-0 left-0 h-full bg-gradient-to-r from-amber-700 via-primary to-amber-300 rounded-full" id="scrub-progress"></div>
-            <div class="track-marker absolute -top-4 left-1 font-mono text-[10px] text-stone-400">Shot 1: Burst (118f)</div>
-            <div class="track-marker absolute -top-4 left-[51.3%] font-mono text-[10px] text-primary border-l border-primary/50 pl-1.5">Shot 2: Pour (112f)</div>
-            <div class="scrub-handle absolute top-1/2 left-0 w-3.5 h-3.5 bg-white border-2 border-primary rounded-full -translate-x-1/2 -translate-y-1/2 shadow-lg pointer-events-none" id="scrub-handle"></div>
-          </div>
-        </div>
+    </article>
+    <article class="bg-surface-container-low p-space-lg rounded-xl border border-[#33261c] flex flex-col justify-between gap-space-md">
+      <div>
+        <span class="font-label-stamp text-label-stamp text-secondary uppercase tracking-widest">02 · Grind · 240 µm</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mt-1">Micron Consistency</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Low-heat burr calibration prevents channeling so volatile hazelnut, wild cacao, and blossom oils extract evenly.</p>
       </div>
-
-    </div>
+      <div class="flex gap-6 pt-3 border-t border-[#33261c] text-xs font-mono">
+        <div><span class="text-primary font-bold block text-sm">240 µm</span><span class="text-on-surface-variant">Particle Size</span></div>
+        <div><span class="text-primary font-bold block text-sm">18.5 g</span><span class="text-on-surface-variant">Dose</span></div>
+      </div>
+    </article>
+    <article class="bg-surface-container-low p-space-lg rounded-xl border border-[#33261c] flex flex-col justify-between gap-space-md">
+      <div>
+        <span class="font-label-stamp text-label-stamp text-primary uppercase tracking-widest">03 · Extraction · 9.2 Bar</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mt-1">Golden Amber Crema</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">93.5°C mineral water pulls a 38 g espresso yield in 28 seconds with dense, velvety crema and lingering cocoa finish.</p>
+      </div>
+      <div class="flex gap-6 pt-3 border-t border-[#33261c] text-xs font-mono">
+        <div><span class="text-primary font-bold block text-sm">93.5°C</span><span class="text-on-surface-variant">Brew Temp</span></div>
+        <div><span class="text-primary font-bold block text-sm">28 sec</span><span class="text-on-surface-variant">Pull Time</span></div>
+      </div>
+    </article>
   </div>
 </section>
-<!-- ========================================================================== -->
 
 <!-- 6. "PICK YOUR MOOD" COFFEE MATCHER (INTERACTIVE WIDGET) -->
-<section class="w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl bg-surface-container-lowest relative overflow-hidden"><div class="absolute inset-0 pointer-events-none overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4_JwcIXVtSAhx5ms-_KeiE-s6rSxS11RBzE8oAtgVZlmtKmQfl5QnU-VcszxXXTVTltLRjyyJCe4eZWQCcOLaJeB-8fACGD_7OUrBZamcCpe593xgc_wY66ShqOjSYZgFWwpEUmueyn9X9dcvgH0c-i-VNePnuX1iHfu9YBDArKe8ok9gqSd7d-FAIGpdSeLAJvwFi8TPaGdDEh4ictD3Zv5SO1E8qSC3jBxs2v7OcmVzk4MW-msU" alt="Overhead coffee cups texture" class="w-full h-full object-cover opacity-35 scale-105 filter blur-[1px]"><div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-[#0d0a08]/85 to-[#0d0a08]/80"></div><div class="absolute inset-0 bg-[#0d0a08]/60 backdrop-blur-[1px]"></div><div class="absolute -top-24 -left-24 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div></div>
+<section class="w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl bg-surface-container-lowest relative overflow-hidden"><div class="absolute inset-0 pointer-events-none overflow-hidden"><img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4_JwcIXVtSAhx5ms-_KeiE-s6rSxS11RBzE8oAtgVZlmtKmQfl5QnU-VcszxXXTVTltLRjyyJCe4eZWQCcOLaJeB-8fACGD_7OUrBZamcCpe593xgc_wY66ShqOjSYZgFWwpEUmueyn9X9dcvgH0c-i-VNePnuX1iHfu9YBDArKe8ok9gqSd7d-FAIGpdSeLAJvwFi8TPaGdDEh4ictD3Zv5SO1E8qSC3jBxs2v7OcmVzk4MW-msU" alt="Overhead coffee cups texture" class="w-full h-full object-cover opacity-35 scale-105 filter blur-[1px]"><div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-[#0d0a08]/85 to-[#0d0a08]/80"></div><div class="absolute inset-0 bg-[#0d0a08]/60 backdrop-blur-[1px]"></div><div class="absolute -top-24 -left-24 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div></div>
 <div class="max-w-4xl mx-auto bg-surface-container-low p-space-lg md:p-space-xl rounded-xl shadow-xl relative z-10">
 <div class="text-center mb-space-md">
 <span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Barista Intuition Algorithm</span>
@@ -948,7 +831,7 @@
 <!-- Dynamic Card Output -->
 <div class="bg-surface-container p-space-lg rounded-xl shadow-inner flex flex-col md:flex-row items-center gap-space-lg transition-all duration-300" id="matcher-card">
 <div class="w-full md:w-44 h-44 rounded-xl overflow-hidden shrink-0 shadow-md">
-<img class="w-full h-full object-cover" data-alt="Vietnamese Phin drip coffee filtering slowly over thick sweet condensed milk layer in clear glass with dark espresso tones" id="matcher-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEeP2MEPTcJDHVzkSqeG1mMhLh6A1Ni7GZNltKNyI7VTPFOAKX2hfpCVRajHOKzi6FRTzwO_ynSmw2vwXQacG9LO-Dm30zCtLMWhDatXAlxFyqy4HferA4YcVcCmKqcYblKEY4NgWqIg6U0DIoNTc6BA_Mh-NgL3N8FEuOc4NrVEKF35kxeCKcHXecK4Fhgoq86U-qH2lIr-wdAgUOx4GWXYgtRKRM6pIcMeupkFI">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Vietnamese Phin drip coffee filtering slowly over thick sweet condensed milk layer in clear glass with dark espresso tones" id="matcher-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEeP2MEPTcJDHVzkSqeG1mMhLh6A1Ni7GZNltKNyI7VTPFOAKX2hfpCVRajHOKzi6FRTzwO_ynSmw2vwXQacG9LO-Dm30zCtLMWhDatXAlxFyqy4HferA4YcVcCmKqcYblKEY4NgWqIg6U0DIoNTc6BA_Mh-NgL3N8FEuOc4NrVEKF35kxeCKcHXecK4Fhgoq86U-qH2lIr-wdAgUOx4GWXYgtRKRM6pIcMeupkFI">
 </div>
 <div class="flex flex-col flex-1 text-left">
 <div class="flex items-center gap-space-sm">
@@ -1051,7 +934,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center">
 <div class="lg:col-span-6 relative">
 <div class="rounded-xl overflow-hidden shadow-2xl">
-<img class="w-full h-[440px] object-cover" data-alt="Musafir Cafe outdoor wooden terrace deck overlooking lush green misty pine forest valley in Dehradun at sunset with warm fairy string lights and travelers with journals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACAykCfcjjUCffTo1gDfKC4s4d-adTavM4_OhOxXnhvXrGEa7Kf_1_NkY_KIQoseu0jO27rH4fQ8zCa9UpHeR0GUA1CgZ0WmeimCgD7FYrs8VS1QJa9Y98bmGqasZoSefPzlf3att0mCQdXQ7BMG9KAl99yTEuhqcEFTWGiXJLA3lZ2usyajB1dSRIFH3uVJoCn7w3vPbUgcjisqmtzniGv5IK9FnUF6WYMGYjhLg">
+<img loading="lazy" decoding="async" class="w-full h-[440px] object-cover" alt="Musafir Cafe outdoor wooden terrace deck overlooking lush green misty pine forest valley in Dehradun at sunset with warm fairy string lights and travelers with journals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACAykCfcjjUCffTo1gDfKC4s4d-adTavM4_OhOxXnhvXrGEa7Kf_1_NkY_KIQoseu0jO27rH4fQ8zCa9UpHeR0GUA1CgZ0WmeimCgD7FYrs8VS1QJa9Y98bmGqasZoSefPzlf3att0mCQdXQ7BMG9KAl99yTEuhqcEFTWGiXJLA3lZ2usyajB1dSRIFH3uVJoCn7w3vPbUgcjisqmtzniGv5IK9FnUF6WYMGYjhLg">
 </div>
 <div class="absolute -bottom-6 -right-6 hidden sm:block bg-surface-container-high p-space-md rounded-xl shadow-xl max-w-xs">
 <span class="font-label-stamp text-label-stamp text-primary uppercase">FOUNDER NOTE</span>
@@ -1070,7 +953,7 @@
           Every beam of salvaged pine, every hand-thrown ceramic tumbler, and every postcard pinned to our cork archive carries the collective memory of this valley.
         </p>
 <div class="pt-space-xs">
-<a class="inline-flex items-center gap-space-sm text-primary font-label-lg text-label-lg group hover:underline" href="#">
+<a class="inline-flex items-center gap-space-sm text-primary font-label-lg text-label-lg group hover:underline" href="menu.html">
             Read our complete story
             <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </a>
@@ -1089,7 +972,7 @@
 <!-- Chef 1 -->
 <div class="bg-surface-container-low rounded-xl overflow-hidden shadow-lg flex flex-col group">
 <div class="h-72 overflow-hidden relative">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Portrait of passionate executive chef in dark apron dusting flour onto artisan sourdough bread loaf in warm rustic kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoesBSW91UGjr09uLw3RGqZ6rATpJXD2KlOesmsjpX2fsrKgFAQjp5uScX9TWQoqRx0wd_u6mLq2dSkrp7nr_ojjrEtU1FzTlDlJ4tJWLC13Dptrip1sW29GnmDYdoZYVuH36pMN_KcNzXnEAQf57FqUZy_5Wj8G1Vzw60Cx1vXevBRDPYFMJtowDUtGko4hM3DT_ZTaJ-iii9k-iT_yfNeRLTcmjV40y7Z-1w7Kt9M19AmLvtbxZutYxx2AAVUABn5-LR3guC6PfSIw">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Portrait of passionate executive chef in dark apron dusting flour onto artisan sourdough bread loaf in warm rustic kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoesBSW91UGjr09uLw3RGqZ6rATpJXD2KlOesmsjpX2fsrKgFAQjp5uScX9TWQoqRx0wd_u6mLq2dSkrp7nr_ojjrEtU1FzTlDlJ4tJWLC13Dptrip1sW29GnmDYdoZYVuH36pMN_KcNzXnEAQf57FqUZy_5Wj8G1Vzw60Cx1vXevBRDPYFMJtowDUtGko4hM3DT_ZTaJ-iii9k-iT_yfNeRLTcmjV40y7Z-1w7Kt9M19AmLvtbxZutYxx2AAVUABn5-LR3guC6PfSIw">
 <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
 <span class="absolute top-4 right-4 bg-surface-container-lowest/80 text-primary font-label-stamp text-label-stamp px-2.5 py-1 rounded">HEAD OF HEARTH</span>
 </div>
@@ -1107,7 +990,7 @@
 </div>
 <!-- Chef 2 -->
 <div class="bg-surface-container-low rounded-xl overflow-hidden shadow-lg flex flex-col group">
-<div class="h-72 overflow-hidden relative"><img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwVSDdLZ8p-89LWTVkyVI1HnrrjvCia7heefCgydJ4Bnnk4bb6C_Vw7Jn9369b0YZlVHNnCUN9tSeqOmWynn2Ozr4EozxnKKIohhRXKoVWydT2Y639FBhySLPhEBZO-lmtw9nndGx-j-rCF0S1R-WzYPY9nOEKu3y9IapbyYgBpJLMFXm2PGkX9Xk8Q3Qo8luIeR34wPEEKSfc4nScOdMdzfm5HAUGN4pmYZXreQMElXUvYTFT9FcT" alt="Chef Ananya Joshi, Roast &amp; Patisserie Lead at Musafir Café">
+<div class="h-72 overflow-hidden relative"><img loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwVSDdLZ8p-89LWTVkyVI1HnrrjvCia7heefCgydJ4Bnnk4bb6C_Vw7Jn9369b0YZlVHNnCUN9tSeqOmWynn2Ozr4EozxnKKIohhRXKoVWydT2Y639FBhySLPhEBZO-lmtw9nndGx-j-rCF0S1R-WzYPY9nOEKu3y9IapbyYgBpJLMFXm2PGkX9Xk8Q3Qo8luIeR34wPEEKSfc4nScOdMdzfm5HAUGN4pmYZXreQMElXUvYTFT9FcT" alt="Chef Ananya Joshi, Roast &amp; Patisserie Lead at Musafir Café">
 
 <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
 <span class="absolute top-4 right-4 bg-surface-container-lowest/80 text-secondary font-label-stamp text-label-stamp px-2.5 py-1 rounded">ROAST &amp; PATISSERIE LEAD</span>
@@ -1347,7 +1230,7 @@
 <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Events &amp; Offerings</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mt-1">Live strings, poetry readings, and student hours by the fireplace.</p>
 </div>
-<a class="inline-flex items-center gap-1 text-primary font-label-lg text-label-lg group" href="#">
+<a class="inline-flex items-center gap-1 text-primary font-label-lg text-label-lg group" href="menu.html">
         View monthly calendar
         <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </a>
@@ -1523,7 +1406,7 @@
 <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Scenes from the Bidholi Ridge</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mt-1">A glimpse into our quiet mornings and fire-lit evenings.</p>
 </div>
-<a class="inline-flex items-center gap-space-sm bg-surface-container text-on-surface font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:text-primary transition-all shadow-md" href="#">
+<a class="inline-flex items-center gap-space-sm bg-surface-container text-on-surface font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:text-primary transition-all shadow-md" href="menu.html">
 <span class="material-symbols-outlined text-base">photo_library</span>
         View Full Gallery (48+ Photos)
       </a>
@@ -1532,42 +1415,42 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
 <!-- Photo 1: Coffee Pour -->
 <div class="relative h-64 rounded-xl overflow-hidden group shadow-lg">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisanal specialty coffee pour over extraction with water flowing from gooseneck kettle into V60 glass decanter on wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDojjxX9cr10QzFOaOPbQpDKncOzzSJMpl-DqTHoqs-FzglbQNwpDx7CEB1og0rOR8EaJ5OXcgeACjReQtFgalZxvMr3mnr2tO1oy2AbWRGgE4ckjD093MvCRqneDt1NRBykIbCYcMKQSfb6Artvt6ucoQaNuqc0nyrNF59Tm6TB8lxMGGcm26HBH0tzl7OKmsXa9JqvdYST7XGup_guYUSPpdxgEJSFCLunYYY4MaYOptgdLiVWdQwkur1w5CdSjU6iE3ioxR1GoCdBA">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Artisanal specialty coffee pour over extraction with water flowing from gooseneck kettle into V60 glass decanter on wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDojjxX9cr10QzFOaOPbQpDKncOzzSJMpl-DqTHoqs-FzglbQNwpDx7CEB1og0rOR8EaJ5OXcgeACjReQtFgalZxvMr3mnr2tO1oy2AbWRGgE4ckjD093MvCRqneDt1NRBykIbCYcMKQSfb6Artvt6ucoQaNuqc0nyrNF59Tm6TB8lxMGGcm26HBH0tzl7OKmsXa9JqvdYST7XGup_guYUSPpdxgEJSFCLunYYY4MaYOptgdLiVWdQwkur1w5CdSjU6iE3ioxR1GoCdBA">
 <div class="absolute inset-0 bg-gradient-to-t from-[#0d0a08]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-space-md">
 <span class="font-label-stamp text-label-stamp uppercase text-primary">V60 Pour Over Bar</span>
 </div>
 </div>
 <!-- Photo 2: Mountain Sunset View -->
 <div class="relative h-64 rounded-xl overflow-hidden group shadow-lg">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Breathtaking golden hour mountain sunset over Uttarakhand Dehradun valley with rolling green ridges and amber mist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz0bYdpkDlmNJsysF1L4c1LIrPzrJryUVJo8UQoJNRShtFEiMpR3ZUxWuQ2xruZ3e-WJglxiDPPwQNsoE2-zInjyBunv6vOaeqko2nHKBXyWbFpRfcQej7acVlYZSXjoZxbDiByBJGEfMNCLxapcukAwH3al1JZK6awNHOJSsvuMdqXgfVn3SheuB6XlIXKURAQFsDOkPgFk0usjP7gcy9OISNmrVq4GiRmTT1B0XU0Eeu_OMII7wA2RL5BCGcBijQ7kFHFW6o1dscZg">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Breathtaking golden hour mountain sunset over Uttarakhand Dehradun valley with rolling green ridges and amber mist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz0bYdpkDlmNJsysF1L4c1LIrPzrJryUVJo8UQoJNRShtFEiMpR3ZUxWuQ2xruZ3e-WJglxiDPPwQNsoE2-zInjyBunv6vOaeqko2nHKBXyWbFpRfcQej7acVlYZSXjoZxbDiByBJGEfMNCLxapcukAwH3al1JZK6awNHOJSsvuMdqXgfVn3SheuB6XlIXKURAQFsDOkPgFk0usjP7gcy9OISNmrVq4GiRmTT1B0XU0Eeu_OMII7wA2RL5BCGcBijQ7kFHFW6o1dscZg">
 <div class="absolute inset-0 bg-gradient-to-t from-[#0d0a08]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-space-md">
 <span class="font-label-stamp text-label-stamp uppercase text-primary">Mussoorie Ridge Sunset</span>
 </div>
 </div>
 <!-- Photo 3: Wooden Veranda -->
 <div class="relative h-64 rounded-xl overflow-hidden group shadow-lg">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Cozy wooden veranda patio with warm lantern lighting, handcrafted chairs and panoramic mountain view at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFjVDIKa6DQHT_xbq7dREx_PBpxv_ISSiLm1VRTBtQwht-NV9Pjg8Sj7PhbZ_fZ2mDKEWomW3UEYwrGsEPVSoglQtU74DLi8D3yvseSsAkLfhncxc4Z4MUVWNtGks7U-BYB-OqM3p_8ZMiIj2Fmg76omUc7LTnM6rb5AQ00_vg9e9bbENKgXhXpRCWaT7iWpatrXpoKpchm9jh99sKijbqdDKmTZNg0JdvDO-yiCs9_f9hhii78syVi8jBxr61tWJLSoXIdCSasTu59w">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Cozy wooden veranda patio with warm lantern lighting, handcrafted chairs and panoramic mountain view at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFjVDIKa6DQHT_xbq7dREx_PBpxv_ISSiLm1VRTBtQwht-NV9Pjg8Sj7PhbZ_fZ2mDKEWomW3UEYwrGsEPVSoglQtU74DLi8D3yvseSsAkLfhncxc4Z4MUVWNtGks7U-BYB-OqM3p_8ZMiIj2Fmg76omUc7LTnM6rb5AQ00_vg9e9bbENKgXhXpRCWaT7iWpatrXpoKpchm9jh99sKijbqdDKmTZNg0JdvDO-yiCs9_f9hhii78syVi8jBxr61tWJLSoXIdCSasTu59w">
 <div class="absolute inset-0 bg-gradient-to-t from-[#0d0a08]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-space-md">
 <span class="font-label-stamp text-label-stamp uppercase text-primary">The Outer Veranda</span>
 </div>
 </div>
 <!-- Photo 4: Book Nook -->
 <div class="relative h-64 rounded-xl overflow-hidden group shadow-lg">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Cozy corner library with floor to ceiling wooden bookshelves loaded with travel literature and poetry beside plush armchair and warm lamp" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa0cZvSbe3jJfjyz_LeQOfCSv5hjaezLk2SBZ_1Hexme1v2Icq7bPnRiE08tnlIXRi0Z0uLbeX2VcgMxkSd-iImQn7i0yUZjb0c-6VB87BB9mjMthZx5hG0mxYdRJPR5Q2X4aXLkAVio4A3nxhPsqX-mFvrbSqOkJvFOdtCxXfgW3N3YDe4leXuIx2Nyra0tejUcx6Q3M9VqE_MSqi_zjr_Dj9LeEU8Vc2BYhratI">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Cozy corner library with floor to ceiling wooden bookshelves loaded with travel literature and poetry beside plush armchair and warm lamp" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa0cZvSbe3jJfjyz_LeQOfCSv5hjaezLk2SBZ_1Hexme1v2Icq7bPnRiE08tnlIXRi0Z0uLbeX2VcgMxkSd-iImQn7i0yUZjb0c-6VB87BB9mjMthZx5hG0mxYdRJPR5Q2X4aXLkAVio4A3nxhPsqX-mFvrbSqOkJvFOdtCxXfgW3N3YDe4leXuIx2Nyra0tejUcx6Q3M9VqE_MSqi_zjr_Dj9LeEU8Vc2BYhratI">
 <div class="absolute inset-0 bg-gradient-to-t from-[#0d0a08]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-space-md">
 <span class="font-label-stamp text-label-stamp uppercase text-primary">The Traveler Library</span>
 </div>
 </div>
 <!-- Photo 5: Dishes Plating -->
 <div class="relative h-64 rounded-xl overflow-hidden group shadow-lg">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Chef delicately garnishing hot wood fired gourmet pizza with fresh basil and cold pressed olive oil on rustic dark wooden counter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfbDYclOAqTKw12fsF7_p171Y7TfesAKxWMRCEJ05SjXs09O_GB-dgmT5INouX90pGPu4xF9900boWRcY8BFmQ0k5Es87VBEooRhvi3zRcpTMUpu8AvHC5Z6FqXZ6gCHf3CXanBRB81lmUEJf54saV6Ll4iq51Crb4O9DcgLokfonSqk_fsCQsGBc3hJFYgT6wrFYl2zxpYM7ZMreJbw_c-92JIHy-47bom14ApDfC9Uw_G8Q71kWJqhmPlVCpdEaa5s8lChRNjkW7Vw">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Chef delicately garnishing hot wood fired gourmet pizza with fresh basil and cold pressed olive oil on rustic dark wooden counter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfbDYclOAqTKw12fsF7_p171Y7TfesAKxWMRCEJ05SjXs09O_GB-dgmT5INouX90pGPu4xF9900boWRcY8BFmQ0k5Es87VBEooRhvi3zRcpTMUpu8AvHC5Z6FqXZ6gCHf3CXanBRB81lmUEJf54saV6Ll4iq51Crb4O9DcgLokfonSqk_fsCQsGBc3hJFYgT6wrFYl2zxpYM7ZMreJbw_c-92JIHy-47bom14ApDfC9Uw_G8Q71kWJqhmPlVCpdEaa5s8lChRNjkW7Vw">
 <div class="absolute inset-0 bg-gradient-to-t from-[#0d0a08]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-space-md">
 <span class="font-label-stamp text-label-stamp uppercase text-primary">Fresh From Hearth</span>
 </div>
 </div>
 <!-- Photo 6: Twilight Lanterns -->
 <div class="relative h-64 rounded-xl overflow-hidden group shadow-lg">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handcrafted brass amber lanterns glowing softly on dark wooden terrace railing overlooking sparkling lights of Dehradun valley below" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUzr45kS8ZMSLl16fT4l20Z3NqqRVFdUTe5_myhxKjngscnZomWyFHsgAcVVYIzCEMLWM4d7sfMVmtSiMik3T10gzRCLQ7BbfmmmPFQNU4GMXdk0rCNczuKvkYP4w7geWnzpaZ0gS2jVdwyYj8Z5mlg9SJ-1EYbhD-mYsRVBKJDyZ2wB3Edg_PlSUFTx4Omjv4odJA6gUS5AqsGN2x9FqEbgu1QZrcJX1Dc2nMs2w">
+<img loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Handcrafted brass amber lanterns glowing softly on dark wooden terrace railing overlooking sparkling lights of Dehradun valley below" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUzr45kS8ZMSLl16fT4l20Z3NqqRVFdUTe5_myhxKjngscnZomWyFHsgAcVVYIzCEMLWM4d7sfMVmtSiMik3T10gzRCLQ7BbfmmmPFQNU4GMXdk0rCNczuKvkYP4w7geWnzpaZ0gS2jVdwyYj8Z5mlg9SJ-1EYbhD-mYsRVBKJDyZ2wB3Edg_PlSUFTx4Omjv4odJA6gUS5AqsGN2x9FqEbgu1QZrcJX1Dc2nMs2w">
 <div class="absolute inset-0 bg-gradient-to-t from-[#0d0a08]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-space-md">
 <span class="font-label-stamp text-label-stamp uppercase text-primary">Lantern Vigil at 9 PM</span>
 </div>
@@ -1819,7 +1702,7 @@
     });
   }
 
-  </script></main><footer class="w-full bg-[#0d0a08] border-t border-[#33261c] text-on-surface-variant"><div class="w-full px-margin md:px-margin-tablet lg:px-margin-desktop pt-space-xl pb-space-lg"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-desktop mb-space-xl"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md text-primary tracking-tight">Musafir Café</span><span class="font-label-stamp text-label-stamp border border-dashed border-primary/50 text-primary px-space-xs py-0.5 rounded rotate-1">DEH-248007</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Handcrafted roasts and warm hearth tales nestled below the pine ridgeline of Bidholi. Slow brews for restless wanderers.</p><div class="flex flex-col gap-space-xs pt-space-xs border-t border-[#33261c]"><span class="font-tagline-devanagari text-tagline-devanagari text-primary/90 italic">हर कप एक सफ़र है</span><span class="font-label-stamp text-label-stamp tracking-wider text-outline uppercase">Every cup is a journey</span></div><div class="flex items-center gap-space-sm pt-space-xs"><span class="material-symbols-outlined text-primary text-[18px]">explore</span><span class="font-label-stamp text-label-stamp text-on-surface-variant tracking-widest uppercase">30.4168° N, 77.9678° E · EL. 840M</span></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Expedition</span><ul class="flex flex-col gap-space-xs"><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="home" href="#">The Basecamp</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="coffee-corner" href="#">Pour-Over Ledger</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="menu" href="#">Pahadi Fare &amp; Bakes</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="our-story" href="#">Field Journal</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="gallery" href="#">Dusk Archive</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Camp Hours &amp; Hearth</span><div class="flex flex-col gap-space-xs text-body-md font-body-md"><div class="flex justify-between border-b border-[#33261c] pb-space-xs"><span class="text-on-surface">Monday – Friday</span><span class="text-primary">08:00 – 23:00</span></div><div class="flex justify-between border-b border-[#33261c] pb-space-xs"><span class="text-on-surface">Saturday – Sunday</span><span class="text-primary">07:30 – 23:30</span></div><div class="text-body-sm font-body-sm text-outline pt-space-xs">Bidholi Road, Near UPES Perimeter, Dehradun, Uttarakhand</div></div><div class="flex items-center gap-space-md pt-space-sm"><a class="w-9 h-9 rounded border border-[#33261c] bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">photo_camera</span></a><a class="w-9 h-9 rounded border border-[#33261c] bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">map</span></a><a class="w-9 h-9 rounded border border-[#33261c] bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">mail</span></a></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Musafir Postcard Dispatch</span><p class="font-body-sm text-body-sm text-on-surface-variant">Receive monthly field notes, fresh microlot harvests, and literary gatherings directly into your mailbox.</p><form class="flex flex-col gap-space-xs" onsubmit="return false;"><div class="flex rounded-lg overflow-hidden border border-[#33261c] focus-within:border-primary transition-colors"><input class="bg-[#140f0c] text-on-surface placeholder:text-outline text-body-sm font-body-sm px-space-md py-space-sm w-full outline-none" placeholder="wanderer@trailmail.com" type="email"><button class="bg-primary-container text-on-primary-container font-label-lg text-label-lg px-space-md hover:bg-primary transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">send</span></button></div><span class="font-label-stamp text-label-stamp text-outline">Dispatched from Dehradun post · No spam ever</span></form></div></div><div class="pt-space-md border-t border-[#33261c] flex flex-col sm:flex-row items-center justify-between gap-space-sm text-body-sm font-body-sm text-outline"><p class="">© 2025 Musafir Café (Bidholi, Dehradun). Hand-pressed in the Doon Valley.</p><div class="flex items-center gap-space-md font-label-stamp text-label-stamp uppercase tracking-wider"><a class="hover:text-primary transition-colors" href="#">Brew Privacy</a><a class="hover:text-primary transition-colors" href="#">Wanderer Terms</a><a class="hover:text-primary transition-colors" href="#">Barista Registry</a></div></div></div></footer>
+  </script></main><footer id="footer" class="w-full bg-[#0d0a08] border-t border-[#33261c] text-on-surface-variant"><div class="w-full px-margin md:px-margin-tablet lg:px-margin-desktop pt-space-xl pb-space-lg"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-desktop mb-space-xl"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md text-primary tracking-tight">Musafir Café</span><span class="font-label-stamp text-label-stamp border border-dashed border-primary/50 text-primary px-space-xs py-0.5 rounded rotate-1">DEH-248007</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Handcrafted roasts and warm hearth tales nestled below the pine ridgeline of Bidholi. Slow brews for restless wanderers.</p><div class="flex flex-col gap-space-xs pt-space-xs border-t border-[#33261c]"><span class="font-tagline-devanagari text-tagline-devanagari text-primary/90 italic">हर कप एक सफ़र है</span><span class="font-label-stamp text-label-stamp tracking-wider text-outline uppercase">Every cup is a journey</span></div><div class="flex items-center gap-space-sm pt-space-xs"><span class="material-symbols-outlined text-primary text-[18px]">explore</span><span class="font-label-stamp text-label-stamp text-on-surface-variant tracking-widest uppercase">30.4168° N, 77.9678° E · EL. 840M</span></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Expedition</span><ul class="flex flex-col gap-space-xs"><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="home" href="index.html">The Basecamp</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="coffee-corner" href="#coffee-corner">Pour-Over Ledger</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="menu" href="menu.html">Pahadi Fare &amp; Bakes</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="our-story" href="our-story.html">Field Journal</a></li><li class="leading-none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="gallery" href="gallery.html">Dusk Archive</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Camp Hours &amp; Hearth</span><div class="flex flex-col gap-space-xs text-body-md font-body-md"><div class="flex justify-between border-b border-[#33261c] pb-space-xs"><span class="text-on-surface">Monday – Friday</span><span class="text-primary">08:00 – 23:00</span></div><div class="flex justify-between border-b border-[#33261c] pb-space-xs"><span class="text-on-surface">Saturday – Sunday</span><span class="text-primary">07:30 – 23:30</span></div><div class="text-body-sm font-body-sm text-outline pt-space-xs">Bidholi Road, Near UPES Perimeter, Dehradun, Uttarakhand</div></div><div class="flex items-center gap-space-md pt-space-sm"><a aria-label="Musafir Café Gallery" class="w-9 h-9 rounded border border-[#33261c] bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors" href="gallery.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span></a><a aria-label="Musafir Café Location" class="w-9 h-9 rounded border border-[#33261c] bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors" href="reserve.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span></a><a aria-label="Contact Musafir Café" class="w-9 h-9 rounded border border-[#33261c] bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors" href="our-story.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span></a></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-label-stamp text-label-stamp uppercase tracking-widest text-primary">Musafir Postcard Dispatch</span><p class="font-body-sm text-body-sm text-on-surface-variant">Receive monthly field notes, fresh microlot harvests, and literary gatherings directly into your mailbox.</p><form class="flex flex-col gap-space-xs" onsubmit="return false;"><div class="flex rounded-lg overflow-hidden border border-[#33261c] focus-within:border-primary transition-colors"><input class="bg-[#140f0c] text-on-surface placeholder:text-outline text-body-sm font-body-sm px-space-md py-space-sm w-full outline-none" placeholder="wanderer@trailmail.com" type="email"><button class="bg-primary-container text-on-primary-container font-label-lg text-label-lg px-space-md hover:bg-primary transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">send</span></button></div><span class="font-label-stamp text-label-stamp text-outline">Dispatched from Dehradun post · No spam ever</span></form></div></div><div class="pt-space-md border-t border-[#33261c] flex flex-col sm:flex-row items-center justify-between gap-space-sm text-body-sm font-body-sm text-outline"><p class="">© 2025 Musafir Café (Bidholi, Dehradun). Hand-pressed in the Doon Valley.</p><div class="flex items-center gap-space-md font-label-stamp text-label-stamp uppercase tracking-wider"><a class="hover:text-primary transition-colors" href="our-story.html">Our Craft</a><a class="hover:text-primary transition-colors" href="reserve.html">Reservations</a><a class="hover:text-primary transition-colors" href="order.html">Order Online</a></div></div></div></footer>
 
 
 
@@ -1828,321 +1711,7 @@
 
 
 
-<script>
-// --- AURA ROASTERS & MUSAFIR CAFÉ SCROLL CINEMA ENGINE ---
-(function() {
-  const SHOT1_COUNT = 118;
-  const SHOT2_COUNT = 112;
-  const TOTAL_FRAMES = SHOT1_COUNT + SHOT2_COUNT;
-  const LERP_FACTOR = 0.14;
 
-  const SHOT1_PATH = (idx) => 'frames/shot1/ezgif-frame-' + String(idx).padStart(3, '0') + '.jpg';
-  const SHOT2_PATH = (idx) => 'frames/shot2/ezgif-frame-' + String(idx).padStart(3, '0') + '.jpg';
-
-  const scrollTrack = document.getElementById('scroll-track');
-  const canvasViewport = document.getElementById('canvas-viewport');
-  const canvas = document.getElementById('video-canvas');
-  if (!canvas || !scrollTrack) return;
-
-  const ctx = canvas.getContext('2d', { alpha: false });
-  const hudPhaseBadge = document.getElementById('phase-label');
-  const hudFrame = document.getElementById('hud-frame');
-  const storyCards = document.querySelectorAll('.story-card');
-  const scrubTrack = document.getElementById('scrub-track');
-  const scrubProgress = document.getElementById('scrub-progress');
-  const scrubHandle = document.getElementById('scrub-handle');
-  const timelineShotLabel = document.getElementById('timeline-shot-label');
-  const timelineFrameCounter = document.getElementById('timeline-frame-counter');
-  const autoplayBtn = document.getElementById('autoplay-btn');
-  const playIcon = document.getElementById('play-icon');
-  const playText = document.getElementById('play-text');
-  const speedBtn = document.getElementById('speed-btn');
-  const resetBtn = document.getElementById('reset-btn');
-  const audioToggle = document.getElementById('audio-toggle');
-  const audioText = document.getElementById('audio-text');
-  const restartScrollBtn = document.getElementById('restart-scroll-btn');
-  const tabAll = document.getElementById('tab-all');
-  const tabShot1 = document.getElementById('tab-shot1');
-  const tabShot2 = document.getElementById('tab-shot2');
-
-  const frames = [];
-  let loadedCount = 0;
-  let targetFrame = 0;
-  let currentFrame = 0;
-  let lastDrawnFrame = -1;
-  let activeMode = 'all';
-  let isAutoPlaying = false;
-  let autoPlaySpeed = 2.0;
-  let isAudioPlaying = false;
-  let isScrubbing = false;
-
-  // --- AUDIO SYNTHESIZER ---
-  let audioCtx = null, ambientGainNode = null, isAudioInitialized = false;
-  function initAmbientAudio() {
-    if (isAudioInitialized) return;
-    try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContext();
-      ambientGainNode = audioCtx.createGain();
-      ambientGainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      ambientGainNode.connect(audioCtx.destination);
-
-      const bufferSize = audioCtx.sampleRate * 2;
-      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + white * 0.0555179;
-        b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.96900 * b2 + white * 0.1538520;
-        b3 = 0.86650 * b3 + white * 0.3104856;
-        b4 = 0.55000 * b4 + white * 0.5329522;
-        b5 = -0.7616 * b5 - white * 0.0168980;
-        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.035;
-        b6 = white * 0.115926;
-      }
-      const whiteNoise = audioCtx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-      whiteNoise.loop = true;
-
-      const lowpass = audioCtx.createBiquadFilter();
-      lowpass.type = 'lowpass';
-      lowpass.frequency.setValueAtTime(380, audioCtx.currentTime);
-      whiteNoise.connect(lowpass);
-      lowpass.connect(ambientGainNode);
-      whiteNoise.start();
-
-      const osc = audioCtx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(110, audioCtx.currentTime);
-      const oscGain = audioCtx.createGain();
-      oscGain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-      osc.connect(oscGain);
-      oscGain.connect(ambientGainNode);
-      osc.start();
-
-      isAudioInitialized = true;
-    } catch(e) { console.warn('Audio not allowed:', e); }
-  }
-
-  function toggleAudio() {
-    if (!isAudioInitialized) initAmbientAudio();
-    if (!audioCtx) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    isAudioPlaying = !isAudioPlaying;
-    if (isAudioPlaying) {
-      ambientGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
-      ambientGainNode.gain.setTargetAtTime(0.18, audioCtx.currentTime, 0.5);
-      if (audioText) audioText.textContent = 'Sound: On';
-      if (audioToggle) audioToggle.classList.add('text-primary', 'border-primary');
-    } else {
-      ambientGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
-      ambientGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.3);
-      if (audioText) audioText.textContent = 'Sound: Muted';
-      if (audioToggle) audioToggle.classList.remove('text-primary', 'border-primary');
-    }
-  }
-
-  // --- PRELOAD FRAMES ---
-  function preloadFrames() {
-    for (let i = 1; i <= SHOT1_COUNT; i++) {
-      const img = new Image();
-      img.src = SHOT1_PATH(i);
-      img.onload = () => {
-        frames[i - 1] = img;
-        loadedCount++;
-        if (i === 1 && lastDrawnFrame === -1) drawFrame(0);
-      };
-    }
-    for (let i = 1; i <= SHOT2_COUNT; i++) {
-      const img = new Image();
-      img.src = SHOT2_PATH(i);
-      img.onload = () => {
-        frames[SHOT1_COUNT + i - 1] = img;
-        loadedCount++;
-      };
-    }
-  }
-
-  // --- RESIZE CANVAS & DRAW ---
-  function resizeCanvas() {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvasViewport.getBoundingClientRect();
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    ctx.scale(dpr, dpr);
-    if (frames[Math.round(currentFrame)]) {
-      renderImageCover(frames[Math.round(currentFrame)], rect.width, rect.height);
-    }
-  }
-
-  function renderImageCover(img, cw, ch) {
-    if (!img || !img.complete || img.naturalWidth === 0) return;
-    const ratio = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-    const rw = img.naturalWidth * ratio;
-    const rh = img.naturalHeight * ratio;
-    const ox = (cw - rw) / 2;
-    const oy = (ch - rh) / 2;
-    ctx.drawImage(img, ox, oy, rw, rh);
-  }
-
-  function drawFrame(idx) {
-    const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(idx)));
-    const img = frames[clamped];
-    if (img && img.complete) {
-      const rect = canvasViewport.getBoundingClientRect();
-      renderImageCover(img, rect.width, rect.height);
-      lastDrawnFrame = clamped;
-    }
-  }
-
-  // --- SCROLL CALCULATION ---
-  function calculateScroll() {
-    const rect = scrollTrack.getBoundingClientRect();
-    const total = scrollTrack.offsetHeight - window.innerHeight;
-    if (total <= 0) return 0;
-    const scrolled = -rect.top;
-    return Math.max(0, Math.min(1, scrolled / total));
-  }
-
-  function updateTimelineAndHUD(frameIdx, fraction) {
-    const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIdx)));
-    const isShot1 = clamped < SHOT1_COUNT;
-    const currentInShot = isShot1 ? (clamped + 1) : (clamped - SHOT1_COUNT + 1);
-    const maxInShot = isShot1 ? SHOT1_COUNT : SHOT2_COUNT;
-
-    if (timelineShotLabel) timelineShotLabel.textContent = isShot1 ? 'SHOT 1: BEAN BURST' : 'SHOT 2: ESPRESSO POUR';
-    if (timelineFrameCounter) timelineFrameCounter.textContent = 'Frame ' + String(currentInShot).padStart(3, '0') + ' of ' + maxInShot;
-    if (hudFrame) hudFrame.textContent = String(clamped + 1).padStart(3, '0') + ' / ' + TOTAL_FRAMES;
-
-    if (hudPhaseBadge) {
-      hudPhaseBadge.textContent = isShot1 ? 'SHOT 01 // HIMALAYAN HEIRLOOM FRACTURE' : 'SHOT 02 // 9-BAR EXTRACTION';
-    }
-
-    const pct = (clamped / (TOTAL_FRAMES - 1)) * 100;
-    if (scrubProgress) scrubProgress.style.width = pct + '%';
-    if (scrubHandle) scrubHandle.style.left = pct + '%';
-
-    storyCards.forEach(card => {
-      const start = parseFloat(card.dataset.start);
-      const end = parseFloat(card.dataset.end);
-      if (fraction >= start && fraction <= end) card.classList.add('active');
-      else card.classList.remove('active');
-    });
-  }
-
-  // --- ANIMATION LOOP ---
-  function animationLoop() {
-    const scrollFraction = calculateScroll();
-    if (activeMode === 'all') targetFrame = scrollFraction * (TOTAL_FRAMES - 1);
-    else if (activeMode === '1') targetFrame = scrollFraction * (SHOT1_COUNT - 1);
-    else if (activeMode === '2') targetFrame = SHOT1_COUNT + scrollFraction * (SHOT2_COUNT - 1);
-
-    const diff = targetFrame - currentFrame;
-    if (Math.abs(diff) > 0.001) currentFrame += diff * LERP_FACTOR;
-    else currentFrame = targetFrame;
-
-    const frameToDraw = Math.round(currentFrame);
-    if (frameToDraw !== lastDrawnFrame) {
-      drawFrame(frameToDraw);
-      updateTimelineAndHUD(frameToDraw, scrollFraction);
-    }
-
-    if (isAutoPlaying) {
-      const rect = scrollTrack.getBoundingClientRect();
-      const total = scrollTrack.offsetHeight - window.innerHeight;
-      if (-rect.top < total) {
-        window.scrollBy(0, autoPlaySpeed);
-      } else {
-        stopAutoPlay();
-      }
-    }
-
-    requestAnimationFrame(animationLoop);
-  }
-
-  function startAutoPlay() {
-    isAutoPlaying = true;
-    if (playIcon) playIcon.textContent = '❚❚';
-    if (playText) playText.textContent = 'Pause';
-    if (autoplayBtn) autoplayBtn.classList.add('bg-primary', 'text-on-primary');
-  }
-
-  function stopAutoPlay() {
-    isAutoPlaying = false;
-    if (playIcon) playIcon.textContent = '▶';
-    if (playText) playText.textContent = 'Auto Play';
-    if (autoplayBtn) autoplayBtn.classList.remove('bg-primary', 'text-on-primary');
-  }
-
-  function toggleAutoPlay() {
-    if (isAutoPlaying) stopAutoPlay();
-    else {
-      const rect = scrollTrack.getBoundingClientRect();
-      if (rect.top > 50 || rect.bottom < window.innerHeight) {
-        scrollTrack.scrollIntoView({ behavior: 'smooth' });
-      }
-      startAutoPlay();
-    }
-  }
-
-  function handleScrub(e) {
-    if (!scrubTrack) return;
-    const rect = scrubTrack.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clickX = Math.max(0, Math.min(rect.width, clientX - rect.left));
-    const fraction = clickX / rect.width;
-    const total = scrollTrack.offsetHeight - window.innerHeight;
-    const targetY = window.scrollY + scrollTrack.getBoundingClientRect().top + fraction * total;
-    window.scrollTo({ top: targetY, behavior: 'auto' });
-  }
-
-  function setMode(mode) {
-    activeMode = mode;
-    if (tabAll) tabAll.className = 'shot-tab font-mono text-xs px-3 py-1 rounded-full transition-all ' + (mode === 'all' ? 'bg-primary text-[#080605] font-semibold' : 'text-stone-300 hover:text-white');
-    if (tabShot1) tabShot1.className = 'shot-tab font-mono text-xs px-3 py-1 rounded-full transition-all ' + (mode === '1' ? 'bg-primary text-[#080605] font-semibold' : 'text-stone-300 hover:text-white');
-    if (tabShot2) tabShot2.className = 'shot-tab font-mono text-xs px-3 py-1 rounded-full transition-all ' + (mode === '2' ? 'bg-primary text-[#080605] font-semibold' : 'text-stone-300 hover:text-white');
-  }
-
-  // --- LISTENERS ---
-  window.addEventListener('resize', resizeCanvas);
-  window.addEventListener('wheel', () => { if (isAutoPlaying) stopAutoPlay(); }, { passive: true });
-  window.addEventListener('touchstart', () => { if (isAutoPlaying) stopAutoPlay(); }, { passive: true });
-
-  if (autoplayBtn) autoplayBtn.addEventListener('click', toggleAutoPlay);
-  if (speedBtn) {
-    const speeds = [1.5, 2.5, 4.0];
-    let spIdx = 0;
-    speedBtn.addEventListener('click', () => {
-      spIdx = (spIdx + 1) % speeds.length;
-      autoPlaySpeed = speeds[spIdx];
-      speedBtn.textContent = (autoPlaySpeed / 2.5).toFixed(1) + 'x';
-    });
-  }
-  if (resetBtn) resetBtn.addEventListener('click', () => scrollTrack.scrollIntoView({ behavior: 'smooth' }));
-  if (restartScrollBtn) restartScrollBtn.addEventListener('click', () => scrollTrack.scrollIntoView({ behavior: 'smooth' }));
-  if (audioToggle) audioToggle.addEventListener('click', toggleAudio);
-
-  if (tabAll) tabAll.addEventListener('click', () => setMode('all'));
-  if (tabShot1) tabShot1.addEventListener('click', () => setMode('1'));
-  if (tabShot2) tabShot2.addEventListener('click', () => setMode('2'));
-
-  if (scrubTrack) {
-    scrubTrack.addEventListener('mousedown', (e) => { isScrubbing = true; handleScrub(e); });
-    window.addEventListener('mousemove', (e) => { if (isScrubbing) handleScrub(e); });
-    window.addEventListener('mouseup', () => { isScrubbing = false; });
-    scrubTrack.addEventListener('touchstart', (e) => { isScrubbing = true; handleScrub(e); }, { passive: true });
-    window.addEventListener('touchmove', (e) => { if (isScrubbing) handleScrub(e); }, { passive: true });
-    window.addEventListener('touchend', () => { isScrubbing = false; });
-  }
-
-  // Init
-  resizeCanvas();
-  preloadFrames();
-  requestAnimationFrame(animationLoop);
-})();
-</script>
 
   <!-- Universal Cart & Real-time Floating Order Bar -->
   <script src="cart.js"></script>
@@ -2256,7 +1825,7 @@
 
     // 7 · Site top navigation bar smoothly reveals when p >= 0.88 or scrolled past
     if (siteNav) {
-      if (p >= 0.88) {
+      if (p >= 0.55) {
         siteNav.classList.remove('arch-nav-hidden');
       } else {
         siteNav.classList.add('arch-nav-hidden');
@@ -2276,7 +1845,7 @@
     target = clamp(-hero.getBoundingClientRect().top / total);
   };
   const tick = () => {
-    current += (target - current) * 0.14;
+    current += (target - current) * 0.30;
     if (Math.abs(target - current) < 0.0004) {
       current = target;
       running = false;

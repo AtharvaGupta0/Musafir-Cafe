@@ -46,7 +46,10 @@
       const img = document.createElement("img");
       img.className = "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500";
       img.alt = item.name;
+      img.width = 400;
+      img.height = 300;
       img.loading = "lazy";
+      img.decoding = "async";
       img.src = item.image_url;
       imgWrap.appendChild(img);
     } else {

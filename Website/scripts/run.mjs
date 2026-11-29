@@ -185,6 +185,9 @@ function ensureBuilds() {
     return;
   }
   const viteCli = join(WEBSITE_DIR, "node_modules", "vite", "bin", "vite.js");
+  const twCli = join(WEBSITE_DIR, "node_modules", "tailwindcss", "lib", "cli.js");
+  log("build", "Building Website CSS...");
+  runNodeScript(twCli, ["-i", "src/client/site.css", "-o", "public/css/site.css", "-c", "tailwind.site.config.js", "--minify"]);
   log("build", "Building Admin Dashboard SPA...");
   runNodeScript(viteCli, ["build", "--config", "src/client/admin/vite.config.ts"]);
   log("build", "Building ChatBot Shadow-DOM Widget...");

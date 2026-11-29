@@ -11,35 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            background: "#120e0b",
-            surface: "#1a1410",
-            "surface-container": "#241d18",
-            "surface-container-high": "#2f2620",
-            "surface-container-low": "#18130f",
-            primary: "#ffbf70",
-            "primary-container": "#e0a458",
-            "on-primary": "#472a00",
-            secondary: "#c86d51",
-            "on-surface": "#f5ece6",
-            "on-surface-variant": "#d4c3b7",
-            outline: "#8a7b70"
-          },
-          fontFamily: {
-            headline: ["EB Garamond", "serif"],
-            sans: ["DM Sans", "sans-serif"],
-            mono: ["Plus Jakarta Sans", "monospace"]
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="/css/site.css">
 
   <style>
     body {
@@ -87,6 +59,7 @@
       background: #241d18;
     }
   </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 
 <body class="min-h-screen flex flex-col bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
@@ -512,7 +485,7 @@
 
       <!-- STEP 1: QR CODE CONTAINER -->
       <div class="my-3 p-3 bg-white rounded-2xl inline-block shadow-2xl border-2 border-primary/60">
-        <img src="payment-qr.jpg" alt="Scan & Pay ₹500 PhonePe QR" class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-xl mx-auto block">
+        <img loading="lazy" decoding="async" src="payment-qr.jpg" alt="Scan & Pay ₹500 PhonePe QR" class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-xl mx-auto block">
         <div class="mt-2 pt-1.5 border-t border-stone-200 flex flex-col items-center">
           <span class="text-xs font-bold text-stone-900 tracking-wide font-sans">ARNAV SRIVASTAVA</span>
           <span class="text-[11px] font-mono text-purple-700 font-semibold">PhonePe · GPay · Paytm · Any UPI</span>
@@ -543,7 +516,7 @@
 
       <!-- STEP 2: WHATSAPP CONFIRMATION TAB -->
       <div class="flex flex-col gap-2">
-        <a id="modal-wa-link" href="#" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95 border border-emerald-400/40">
+        <a id="modal-wa-link" href="menu.html" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95 border border-emerald-400/40">
           <span class="material-symbols-outlined text-[20px]">chat</span>
           <span>Confirm &amp; Send Details on WhatsApp</span>
         </a>
