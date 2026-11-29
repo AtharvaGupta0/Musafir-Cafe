@@ -5,10 +5,10 @@
 This repository is shared by two independent development teams. Each team owns
 exactly one top-level directory and must not modify the other team's directory.
 
-| Directory | Owning team | Purpose |
-|-----------|-------------|---------|
+| Directory  | Owning team  | Purpose                                                                     |
+| ---------- | ------------ | --------------------------------------------------------------------------- |
 | `ChatBot/` | Chatbot team | AI-powered café chatbot: frontend, backend, database, inference, evaluation |
-| `Website/` | Website team | Café website (chatbot embeds here as a widget) |
+| `Website/` | Website team | Café website (chatbot embeds here as a widget)                              |
 
 ## Rules
 
@@ -25,6 +25,7 @@ exactly one top-level directory and must not modify the other team's directory.
 6. Use feature-based Conventional Commits (`feat`, `fix`, `test`, `docs`,
    `chore`, `refactor`, `security`, `perf`).
 7. Do not push to GitHub without explicit authorisation.
+8. Use Indian Ruppes (INR)
 
 ## Running the chatbot
 
