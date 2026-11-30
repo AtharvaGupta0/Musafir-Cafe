@@ -1,5 +1,9 @@
 # Musafir Café
 
+[![Musafir Café — Interactive Presentation](docs/Presentation_page.png)](https://atharvagupta0.github.io/Musafir-Cafe/presentation/index.html#slide-1)
+
+*Click the preview above to open the interactive presentation.*
+
 An AI-built café website, grounded chatbot, and AI failure-diagnosis study set around a Bidholi café in the foothills of Mussoorie.
 
 The point of this project wasn't just getting AI tools to ship a working café website (CS-1) and customer FAQ chatbot (CS-2). The harder and more important half was trying to break both of them, documenting where the models hallucinated, drifted, or leaned on biased defaults, and fixing the underlying engineering flaws.
