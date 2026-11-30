@@ -1,5 +1,5 @@
 /**
- * Cafe Musafir admin dashboard.
+ * Musafir Café admin dashboard.
  *
  * Single-page React admin interface for menu management and sales.
  * All calls go to the same-origin backend (HttpOnly session cookie is sent

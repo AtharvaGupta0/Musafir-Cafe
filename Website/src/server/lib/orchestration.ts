@@ -150,7 +150,7 @@ Do not output HTML or markdown code fences in your final answer.`;
       return `${base}
 
 You are running WITHOUT menu grounding. Answer from your own general knowledge.
-Be honest that you do not have access to Cafe Musafir's live menu and may be wrong about specifics.`;
+Be honest that you do not have access to Musafir Café's live menu and may be wrong about specifics.`;
     case "menu_context":
       return `${base}
 

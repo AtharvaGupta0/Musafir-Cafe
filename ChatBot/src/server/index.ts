@@ -301,7 +301,7 @@ export default {
       })
     );
 
-    app.get("/health", (c) => c.json({ status: "ok", service: "cafe-fernweh" }));
+    app.get("/health", (c) => c.json({ status: "ok", service: "musafir-cafe" }));
 
     // Protected preflight for the evaluation runner. It performs no model
     // inference and exposes only non-secret provenance needed to verify that

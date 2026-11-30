@@ -1,6 +1,6 @@
-# Café Musafir
+# Musafir Café
 
-An AI-built café website, grounded chatbot, and AI failure-diagnosis study set around a fictional Bidholi café in the foothills of Mussoorie.
+An AI-built café website, grounded chatbot, and AI failure-diagnosis study set around a Bidholi café in the foothills of Mussoorie.
 
 The point of this project wasn't just getting AI tools to ship a working café website (CS-1) and customer FAQ chatbot (CS-2). The harder and more important half was trying to break both of them, documenting where the models hallucinated, drifted, or leaned on biased defaults, and fixing the underlying engineering flaws.
 
@@ -11,7 +11,7 @@ The point of this project wasn't just getting AI tools to ship a working café w
 ## What's in This Repository
 
 ```text
-Cafe-Fernweh/
+Musafir-Cafe/
 ├── Website/        # Unified café site, Hono Node server, SQLite DB, admin portal & embedded widget
 ├── ChatBot/        # Standalone Cloudflare Worker + D1 chatbot and 24-case evaluation harness
 ├── presentation/   # Interactive spiral-bound scrapbook HTML deck (open index.html directly)

@@ -1,4 +1,4 @@
-# Café Fernweh — Agent & Contributor Guidelines
+# Musafir Café — Agent & Contributor Guidelines
 
 ## Team ownership boundaries
 
