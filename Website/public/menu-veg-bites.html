@@ -246,7 +246,11 @@
       // Toast notification feedback
       const toast = document.createElement('div');
       toast.className = 'fixed top-24 right-6 z-50 bg-primary text-surface px-4 py-2.5 rounded-lg shadow-xl text-body-sm font-medium flex items-center gap-2 transition-all transform duration-200';
-      toast.innerHTML = `<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span> Added "${itemName}" to Table 14`;
+      const toastIcon = document.createElement('span');
+      toastIcon.className = 'material-symbols-outlined text-[18px] text-secondary';
+      toastIcon.textContent = 'check_circle';
+      toast.appendChild(toastIcon);
+      toast.appendChild(document.createTextNode(` Added "${itemName}" to Table 14`));
       document.body.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';

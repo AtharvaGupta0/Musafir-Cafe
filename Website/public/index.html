@@ -1669,22 +1669,34 @@
         const container = document.getElementById('reviews-container');
         const newCard = document.createElement('div');
         newCard.className = 'bg-surface-container-low p-space-lg rounded-xl shadow-md flex flex-col justify-between';
-        newCard.innerHTML = `
-          <div>
-            <div class="flex text-primary mb-2">
-              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-            </div>
-            <p class="font-body-md text-body-md text-on-surface">"${text}"</p>
-          </div>
-          <div class="mt-space-md pt-space-xs flex justify-between text-outline font-label-stamp text-label-stamp">
-            <span class="text-on-surface font-semibold">${name}</span>
-            <span>Just now · Verified</span>
-          </div>
-        `;
+        const topWrap = document.createElement('div');
+        const stars = document.createElement('div');
+        stars.className = 'flex text-primary mb-2';
+        for (let i = 0; i < 5; i++) {
+          const star = document.createElement('span');
+          star.className = 'material-symbols-outlined text-sm';
+          star.style.fontVariationSettings = "'FILL' 1";
+          star.textContent = 'star';
+          stars.appendChild(star);
+        }
+        const quote = document.createElement('p');
+        quote.className = 'font-body-md text-body-md text-on-surface';
+        quote.textContent = `"${text}"`;
+        topWrap.appendChild(stars);
+        topWrap.appendChild(quote);
+
+        const meta = document.createElement('div');
+        meta.className = 'mt-space-md pt-space-xs flex justify-between text-outline font-label-stamp text-label-stamp';
+        const author = document.createElement('span');
+        author.className = 'text-on-surface font-semibold';
+        author.textContent = name;
+        const badge = document.createElement('span');
+        badge.textContent = 'Just now · Verified';
+        meta.appendChild(author);
+        meta.appendChild(badge);
+
+        newCard.appendChild(topWrap);
+        newCard.appendChild(meta);
         if (container) container.prepend(newCard);
         revModal.classList.add('hidden');
         revForm.reset();

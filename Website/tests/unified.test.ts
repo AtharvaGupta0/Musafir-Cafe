@@ -332,5 +332,58 @@ describe("Musafir Café Unified App — Security & Integration", () => {
     expect(loginRes.headers.get("Access-Control-Allow-Origin")).toBe("https://musafir-cafe.onrender.com");
     const setCookies = loginRes.headers.getSetCookie?.() ?? [];
     expect(setCookies.some((c) => c.includes("; Secure"))).toBe(true);
+    expect(loginRes.headers.get("Strict-Transport-Security")).toContain("max-age=31536000");
+  });
+
+  it("sets Content-Security-Policy, COOP, and CORP headers on responses", async () => {
+    const res = await app.request("/health");
+    expect(res.status).toBe(200);
+    const csp = res.headers.get("Content-Security-Policy") ?? "";
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("frame-ancestors 'self'");
+    expect(res.headers.get("Cross-Origin-Opener-Policy")).toBe("same-origin");
+    expect(res.headers.get("Cross-Origin-Resource-Policy")).toBe("same-origin");
+  });
+
+  it("ignores client-tampered prices/discounts and returns authoritative breakdown on POST /api/orders", async () => {
+    const orderRes = await app.request("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customer_name: "Tamper Test",
+        phone: "9876543210",
+        order_type: "delivery",
+        address: "Bidholi Road, Dehradun",
+        items: [{ name: "Atelier Signature Cortado", quantity: 1, price: 1 }],
+        coupon_code: "MUSAFIR10",
+        grand_total_cents: 100,
+        discount_cents: 99999,
+      }),
+    });
+    expect(orderRes.status).toBe(201);
+    const body = await orderRes.json();
+    // Cortado = 29500 paise; delivery (<79900) = 4900; 5% tax = 1475; MUSAFIR10 10% off subtotal = 2950
+    // Grand total = 29500 + 4900 + 1475 - 2950 = 32925 paise
+    expect(body.subtotal_cents).toBe(29500);
+    expect(body.delivery_fee_cents).toBe(4900);
+    expect(body.tax_cents).toBe(1475);
+    expect(body.discount_cents).toBe(2950);
+    expect(body.grand_total_cents).toBe(32925);
+    expect(body.items).toEqual([
+      {
+        product_id: 1,
+        name: "Atelier Signature Cortado",
+        quantity: 1,
+        unit_price_cents: 29500,
+      },
+    ]);
+  });
+
+  it("has no unsafe innerHTML interpolation in cart.js or order.html", () => {
+    const cartJs = readFileSync(resolve(__dirname, "../public/cart.js"), "utf8");
+    const orderHtml = readFileSync(resolve(__dirname, "../public/order.html"), "utf8");
+    expect(cartJs).not.toContain(".innerHTML");
+    expect(orderHtml).not.toContain(".innerHTML");
   });
 });

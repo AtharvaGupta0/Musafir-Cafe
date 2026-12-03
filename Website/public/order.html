@@ -452,6 +452,13 @@
 
       let currentOrderMode = 'delivery'; // 'delivery' or 'dinein'
       let activeDiscount = 0; // percentage
+      let appliedCouponCode = '';
+      function createEl(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = String(text);
+        return el;
+      }
       const WHATSAPP_NUMBER = '919119882669'; // Owner WhatsApp
 
       // DOM Elements
@@ -496,16 +503,16 @@
       // Render Cart
       function renderCart() {
         const cart = getCart();
-        itemsContainer.innerHTML = '';
+        itemsContainer.textContent = '';
 
         if (cart.length === 0) {
-          itemsContainer.innerHTML = `
-            <div class="py-8 text-center text-on-surface-variant">
-              <span class="material-symbols-outlined text-4xl text-stone-600 block mb-2">shopping_bag</span>
-              <p class="text-sm">Your order is empty.</p>
-              <a href="menu.html" class="inline-block mt-3 text-xs text-primary underline underline-offset-4 font-semibold uppercase">Browse Menus to Add Dishes</a>
-            </div>
-          `;
+          const emptyBox = createEl('div', 'py-8 text-center text-on-surface-variant');
+          emptyBox.appendChild(createEl('span', 'material-symbols-outlined text-4xl text-stone-600 block mb-2', 'shopping_bag'));
+          emptyBox.appendChild(createEl('p', 'text-sm', 'Your order is empty.'));
+          const browseLink = createEl('a', 'inline-block mt-3 text-xs text-primary underline underline-offset-4 font-semibold uppercase', 'Browse Menus to Add Dishes');
+          browseLink.href = 'menu.html';
+          emptyBox.appendChild(browseLink);
+          itemsContainer.appendChild(emptyBox);
           itemsBadge.textContent = '0 Items';
           subtotalEl.textContent = '₹0';
           deliveryEl.textContent = '₹0';
@@ -522,35 +529,47 @@
           subtotal += itemSub;
           totalItems += item.qty;
 
-          const row = document.createElement('div');
-          row.className = 'py-3.5 flex items-center justify-between gap-3 group';
-          row.innerHTML = `
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2 mb-0.5">
-                <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-surface-container text-primary border border-[#382c23]">
-                  ${item.category || 'Dish'}
-                </span>
-                <span class="text-xs text-stone-400 font-mono">₹${item.price} each</span>
-              </div>
-              <h4 class="text-sm md:text-base font-medium text-on-surface truncate">${item.name}</h4>
-              <span class="text-xs font-mono font-semibold text-primary sm:hidden block mt-1">₹${itemSub}</span>
-            </div>
+          const row = createEl('div', 'py-3.5 flex items-center justify-between gap-3 group');
+          const infoCol = createEl('div', 'flex-1 min-w-0');
+          const metaRow = createEl('div', 'flex items-center gap-2 mb-0.5');
+          metaRow.appendChild(createEl('span', 'text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-surface-container text-primary border border-[#382c23]', item.category || 'Dish'));
+          metaRow.appendChild(createEl('span', 'text-xs text-stone-400 font-mono', `₹${item.price} each`));
+          infoCol.appendChild(metaRow);
+          infoCol.appendChild(createEl('h4', 'text-sm md:text-base font-medium text-on-surface truncate', item.name));
+          infoCol.appendChild(createEl('span', 'text-xs font-mono font-semibold text-primary sm:hidden block mt-1', `₹${itemSub}`));
 
-            <!-- Swiggy-Style Qty controls -->
-            <div class="flex items-center gap-3 shrink-0">
-              <div class="musafir-qty-ctrl inline-flex items-center bg-[#ffbf70] text-[#120e0b] rounded-lg shadow-sm border border-[#e0a458] overflow-hidden select-none font-bold">
-                <button type="button" class="btn-dec px-2.5 sm:px-3 py-1 hover:bg-[#e0a458] active:bg-[#c86d51] active:text-white transition-colors text-base font-bold flex items-center justify-center leading-none" data-index="${index}" title="Decrease quantity">−</button>
-                <span class="px-2 sm:px-2.5 py-1 text-xs sm:text-sm font-mono font-bold leading-none min-w-[20px] text-center">${item.qty}</span>
-                <button type="button" class="btn-inc px-2.5 sm:px-3 py-1 hover:bg-[#e0a458] active:bg-[#c86d51] active:text-white transition-colors text-base font-bold flex items-center justify-center leading-none" data-index="${index}" title="Increase quantity">+</button>
-              </div>
+          const ctrlWrap = createEl('div', 'flex items-center gap-3 shrink-0');
+          const qtyPill = createEl('div', 'musafir-qty-ctrl inline-flex items-center bg-[#ffbf70] text-[#120e0b] rounded-lg shadow-sm border border-[#e0a458] overflow-hidden select-none font-bold');
 
-              <span class="hidden sm:inline-block w-16 text-right font-mono text-sm font-semibold text-primary">₹${itemSub}</span>
+          const decBtn = createEl('button', 'btn-dec px-2.5 sm:px-3 py-1 hover:bg-[#e0a458] active:bg-[#c86d51] active:text-white transition-colors text-base font-bold flex items-center justify-center leading-none', '−');
+          decBtn.type = 'button';
+          decBtn.dataset.index = String(index);
+          decBtn.title = 'Decrease quantity';
 
-              <button type="button" class="btn-del text-stone-500 hover:text-rose-400 transition-colors p-1" data-index="${index}" title="Remove dish">
-                <span class="material-symbols-outlined text-[18px]">close</span>
-              </button>
-            </div>
-          `;
+          const qtyText = createEl('span', 'px-2 sm:px-2.5 py-1 text-xs sm:text-sm font-mono font-bold leading-none min-w-[20px] text-center', item.qty);
+
+          const incBtn = createEl('button', 'btn-inc px-2.5 sm:px-3 py-1 hover:bg-[#e0a458] active:bg-[#c86d51] active:text-white transition-colors text-base font-bold flex items-center justify-center leading-none', '+');
+          incBtn.type = 'button';
+          incBtn.dataset.index = String(index);
+          incBtn.title = 'Increase quantity';
+
+          qtyPill.appendChild(decBtn);
+          qtyPill.appendChild(qtyText);
+          qtyPill.appendChild(incBtn);
+
+          const desktopSub = createEl('span', 'hidden sm:inline-block w-16 text-right font-mono text-sm font-semibold text-primary', `₹${itemSub}`);
+          const delBtn = createEl('button', 'btn-del text-stone-500 hover:text-rose-400 transition-colors p-1');
+          delBtn.type = 'button';
+          delBtn.dataset.index = String(index);
+          delBtn.title = 'Remove dish';
+          delBtn.appendChild(createEl('span', 'material-symbols-outlined text-[18px]', 'close'));
+
+          ctrlWrap.appendChild(qtyPill);
+          ctrlWrap.appendChild(desktopSub);
+          ctrlWrap.appendChild(delBtn);
+
+          row.appendChild(infoCol);
+          row.appendChild(ctrlWrap);
           itemsContainer.appendChild(row);
         });
 
@@ -587,7 +606,7 @@
         });
 
         // Calculate Totals
-        const deliveryFee = (currentOrderMode === 'delivery' && subtotal < 500 && subtotal > 0) ? 30 : 0;
+        const deliveryFee = (currentOrderMode === 'delivery' && subtotal < 799 && subtotal > 0) ? 49 : 0;
         const tax = Math.round(subtotal * 0.05); // 5% GST
         let discount = 0;
         if (activeDiscount > 0) {
@@ -624,13 +643,16 @@
         const val = (couponInput.value || '').trim().toUpperCase();
         if (val === 'MUSAFIR10') {
           activeDiscount = 10;
+          appliedCouponCode = 'MUSAFIR10';
           couponMsg.textContent = '🎉 Coupon MUSAFIR10 applied! 10% discount subtracted.';
           couponMsg.className = 'text-xs font-mono mt-1 text-emerald-400 block';
         } else if (val === '') {
           activeDiscount = 0;
+          appliedCouponCode = '';
           couponMsg.classList.add('hidden');
         } else {
           activeDiscount = 0;
+          appliedCouponCode = '';
           couponMsg.textContent = '❌ Invalid coupon code. Try: MUSAFIR10';
           couponMsg.className = 'text-xs font-mono mt-1 text-rose-400 block';
         }
@@ -678,20 +700,7 @@
           return;
         }
 
-        // Calculate Totals for Message
-        let subtotal = 0;
-        let itemsText = '';
-        cart.forEach((item, idx) => {
-          const itemTotal = item.price * item.qty;
-          subtotal += itemTotal;
-          itemsText += `• ${item.qty}x ${item.name} - ₹${itemTotal}\n`;
-        });
-
-        const deliveryFee = (currentOrderMode === 'delivery' && subtotal < 500) ? 30 : 0;
-        const tax = Math.round(subtotal * 0.05);
-        const discount = activeDiscount > 0 ? Math.round(subtotal * (activeDiscount / 100)) : 0;
-        const grandTotal = Math.max(0, subtotal + deliveryFee + tax - discount);
-        let orderId = 'MUS-' + Math.floor(1000 + Math.random() * 9000);
+        let apiData;
         try {
           const apiRes = await fetch('/api/orders', {
             method: 'POST',
@@ -705,19 +714,34 @@
               notes: notes,
               items: cart.map(i => ({ name: i.name, quantity: i.qty })),
               payment_method: paymentMethod === 'upi-qr' ? 'upi-qr' : 'pay-at-cafe',
-              payment_utr: utr
+              payment_utr: utr,
+              coupon_code: appliedCouponCode
             })
           });
-          const apiData = await apiRes.json();
+          apiData = await apiRes.json();
           if (!apiRes.ok) {
             alert(apiData.error || 'Failed to place order. Please check your items.');
             return;
           }
-          if (apiData.order_ref) orderId = apiData.order_ref;
         } catch (err) {
           alert('Network error saving order. Please try again.');
           return;
         }
+
+        // Authoritative totals & items from server response (immune to client-side DOM/localStorage tampering)
+        const orderId = apiData.order_ref;
+        const resolvedItems = Array.isArray(apiData.items) ? apiData.items : [];
+        let itemsText = '';
+        resolvedItems.forEach((item) => {
+          const lineTotal = Math.round((item.unit_price_cents * item.quantity) / 100);
+          itemsText += `• ${item.quantity}x ${item.name} - ₹${lineTotal}\n`;
+        });
+        const subtotal = Math.round((apiData.subtotal_cents || 0) / 100);
+        const deliveryFee = Math.round((apiData.delivery_fee_cents || 0) / 100);
+        const tax = Math.round((apiData.tax_cents || 0) / 100);
+        const discount = Math.round((apiData.discount_cents || 0) / 100);
+        const grandTotal = Math.round((apiData.grand_total_cents || 0) / 100);
+        upiLink.href = `upi://pay?pa=9119882669@ybl&pn=ARNAV%20SRIVASTAVA&am=${grandTotal}&cu=INR&tn=${encodeURIComponent('Order ' + orderId + ' at Musafir Cafe')}`;
         const now = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
         const paymentDesc = paymentMethod === 'upi-qr' 

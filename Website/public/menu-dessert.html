@@ -292,22 +292,53 @@
         grandTotalEl.textContent = `₹${grandTotal}`;
 
         if (cart.length === 0) {
-          itemsContainer.innerHTML = '<p class="font-body-md text-body-md text-on-surface-variant text-center py-6">Your dessert order is currently empty.</p>';
+          itemsContainer.textContent = '';
+          const emptyP = document.createElement('p');
+          emptyP.className = 'font-body-md text-body-md text-on-surface-variant text-center py-6';
+          emptyP.textContent = 'Your dessert order is currently empty.';
+          itemsContainer.appendChild(emptyP);
         } else {
-          itemsContainer.innerHTML = cart.map((item, index) => `
-            <div class="flex items-center justify-between p-2 bg-surface rounded">
-              <div class="flex flex-col">
-                <span class="font-body-md text-body-md font-semibold text-primary">${item.name}</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">₹${item.price} each</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button class="qty-btn decrement w-6 h-6 rounded bg-surface-container flex items-center justify-center font-bold text-primary" data-index="${index}">-</button>
-                <span class="font-label-sm text-label-sm px-1.5">${item.quantity}</span>
-                <button class="qty-btn increment w-6 h-6 rounded bg-surface-container flex items-center justify-center font-bold text-primary" data-index="${index}">+</button>
-                <span class="font-title-md text-title-md font-semibold text-primary ml-2">₹${item.price * item.quantity}</span>
-              </div>
-            </div>
-          `).join('');
+          itemsContainer.textContent = '';
+          cart.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between p-2 bg-surface rounded';
+
+            const info = document.createElement('div');
+            info.className = 'flex flex-col';
+            const nameEl = document.createElement('span');
+            nameEl.className = 'font-body-md text-body-md font-semibold text-primary';
+            nameEl.textContent = item.name;
+            const priceEl = document.createElement('span');
+            priceEl.className = 'font-body-sm text-body-sm text-on-surface-variant';
+            priceEl.textContent = `₹${item.price} each`;
+            info.appendChild(nameEl);
+            info.appendChild(priceEl);
+
+            const ctrls = document.createElement('div');
+            ctrls.className = 'flex items-center gap-2';
+            const dec = document.createElement('button');
+            dec.className = 'qty-btn decrement w-6 h-6 rounded bg-surface-container flex items-center justify-center font-bold text-primary';
+            dec.dataset.index = String(index);
+            dec.textContent = '-';
+            const qty = document.createElement('span');
+            qty.className = 'font-label-sm text-label-sm px-1.5';
+            qty.textContent = String(item.quantity);
+            const inc = document.createElement('button');
+            inc.className = 'qty-btn increment w-6 h-6 rounded bg-surface-container flex items-center justify-center font-bold text-primary';
+            inc.dataset.index = String(index);
+            inc.textContent = '+';
+            const lineTotal = document.createElement('span');
+            lineTotal.className = 'font-title-md text-title-md font-semibold text-primary ml-2';
+            lineTotal.textContent = `₹${item.price * item.quantity}`;
+            ctrls.appendChild(dec);
+            ctrls.appendChild(qty);
+            ctrls.appendChild(inc);
+            ctrls.appendChild(lineTotal);
+
+            row.appendChild(info);
+            row.appendChild(ctrls);
+            itemsContainer.appendChild(row);
+          });
         }
       }
 

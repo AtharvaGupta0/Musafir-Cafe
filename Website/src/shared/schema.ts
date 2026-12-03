@@ -167,6 +167,7 @@ export const createOrderSchema = z.object({
   items: z.array(orderItemInputSchema).min(1).max(50),
   payment_method: z.enum(["upi-qr", "card", "cash", "pay-at-cafe"]).default("upi-qr"),
   payment_utr: z.string().trim().max(80).default(""),
+  coupon_code: z.string().trim().max(40).default(""),
 });
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;
 

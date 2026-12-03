@@ -194,6 +194,28 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
     c.header("X-Frame-Options", "SAMEORIGIN");
     c.header("Referrer-Policy", "strict-origin-when-cross-origin");
     c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    c.header("Cross-Origin-Opener-Policy", "same-origin");
+    c.header("Cross-Origin-Resource-Policy", "same-origin");
+    c.header(
+      "Content-Security-Policy",
+      [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-ancestors 'self'",
+        "form-action 'self'",
+        "script-src 'self' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com data:",
+        "img-src 'self' data: https:",
+        "connect-src 'self'",
+      ].join("; ")
+    );
+    const proto = c.req.header("x-forwarded-proto")?.split(",")[0]?.trim() ||
+      (c.req.url.startsWith("https://") ? "https" : "http");
+    if (proto === "https") {
+      c.header("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
   });
 
   // Strict CORS (same-origin by default; optional explicit allowlist)
@@ -372,7 +394,13 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
     const deliveryFeeCents =
       input.order_type === "delivery" && subtotalCents < 79900 ? 4900 : 0;
     const taxCents = Math.round(subtotalCents * 0.05);
-    const grandTotalCents = subtotalCents + deliveryFeeCents + taxCents;
+    const normalizedCoupon = input.coupon_code.trim().toUpperCase();
+    const discountCents =
+      normalizedCoupon === "MUSAFIR10" ? Math.round(subtotalCents * 0.1) : 0;
+    const grandTotalCents = Math.max(
+      0,
+      subtotalCents + deliveryFeeCents + taxCents - discountCents
+    );
     const orderRef = `MUS-${randomBytes(3).toString("hex").toUpperCase()}`;
 
     sqlite.exec("BEGIN");
@@ -383,7 +411,7 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
              order_ref, customer_name, phone, order_type, address, table_number,
              notes, items_json, subtotal_cents, delivery_fee_cents, tax_cents,
              discount_cents, grand_total_cents, payment_method, payment_utr, status
-           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, 'pending')`
+           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`
         )
         .run(
           orderRef,
@@ -397,6 +425,7 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
           subtotalCents,
           deliveryFeeCents,
           taxCents,
+          discountCents,
           grandTotalCents,
           input.payment_method,
           input.payment_utr
@@ -423,6 +452,11 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
           success: true,
           order_id: orderId,
           order_ref: orderRef,
+          items: resolvedItems,
+          subtotal_cents: subtotalCents,
+          delivery_fee_cents: deliveryFeeCents,
+          tax_cents: taxCents,
+          discount_cents: discountCents,
           grand_total_cents: grandTotalCents,
           grand_total_inr: formatPriceInr(grandTotalCents),
         },
@@ -466,6 +500,8 @@ export function createUnifiedApp(sqliteOverride?: DatabaseSync, envOverride?: Ap
         success: true,
         reservation_id: Number(info.lastInsertRowid),
         res_ref: resRef,
+        advance_fee_cents: 50000,
+        advance_fee_inr: formatPriceInr(50000),
       },
       201
     );

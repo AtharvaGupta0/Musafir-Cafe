@@ -250,21 +250,49 @@
         drawerTotal.textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
 
         if (cart.length === 0) {
-          drawerList.innerHTML = `<div class="text-center py-2 text-surface-dim/70 italic text-body-sm">Select hearth cuts or curries to queue for your table.</div>`;
+          drawerList.textContent = '';
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'text-center py-2 text-surface-dim/70 italic text-body-sm';
+          emptyDiv.textContent = 'Select hearth cuts or curries to queue for your table.';
+          drawerList.appendChild(emptyDiv);
         } else {
-          drawerList.innerHTML = cart.map((item, index) => `
-            <div class="flex items-center justify-between py-1.5 gap-2">
-              <div class="truncate flex-1">
-                <div class="text-surface font-medium truncate text-body-sm">${item.name}</div>
-                <div class="text-[11px] text-surface-dim">₹${item.price.toLocaleString('en-IN')} &times; ${item.quantity}</div>
-              </div>
-              <div class="flex items-center gap-1">
-                <button class="remove-cart-item text-secondary-container hover:text-surface px-1 text-sm" data-index="${index}">&minus;</button>
-                <span class="text-surface font-semibold text-xs">${item.quantity}</span>
-                <button class="add-cart-item text-secondary-container hover:text-surface px-1 text-sm" data-index="${index}">&plus;</button>
-              </div>
-            </div>
-          `).join('');
+          drawerList.textContent = '';
+          cart.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between py-1.5 gap-2';
+
+            const info = document.createElement('div');
+            info.className = 'truncate flex-1';
+            const nameEl = document.createElement('div');
+            nameEl.className = 'text-surface font-medium truncate text-body-sm';
+            nameEl.textContent = item.name;
+            const metaEl = document.createElement('div');
+            metaEl.className = 'text-[11px] text-surface-dim';
+            metaEl.textContent = `₹${item.price.toLocaleString('en-IN')} × ${item.quantity}`;
+            info.appendChild(nameEl);
+            info.appendChild(metaEl);
+
+            const ctrls = document.createElement('div');
+            ctrls.className = 'flex items-center gap-1';
+            const dec = document.createElement('button');
+            dec.className = 'remove-cart-item text-secondary-container hover:text-surface px-1 text-sm';
+            dec.dataset.index = String(index);
+            dec.textContent = '−';
+            const qty = document.createElement('span');
+            qty.className = 'text-surface font-semibold text-xs';
+            qty.textContent = String(item.quantity);
+            const inc = document.createElement('button');
+            inc.className = 'add-cart-item text-secondary-container hover:text-surface px-1 text-sm';
+            inc.dataset.index = String(index);
+            inc.textContent = '+';
+            ctrls.appendChild(dec);
+            ctrls.appendChild(qty);
+            ctrls.appendChild(inc);
+
+            row.appendChild(info);
+            row.appendChild(ctrls);
+            drawerList.appendChild(row);
+          });
 
           // Bind cart increment/decrement
           drawerList.querySelectorAll('.add-cart-item').forEach(b => {
